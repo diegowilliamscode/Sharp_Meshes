@@ -1,0 +1,1 @@
+December 3, 2026: original-chain reconstructions (openmvs, gs3d, e2e) for group1 4ms_400_slow (ref), T02, T16, which were prepared only. recon-gpu-g1o (A100) and recon-gpu-g1o-g (generic Ampere+) share the 6 GPU tasks via the status lock.

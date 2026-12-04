@@ -1,0 +1,3 @@
+{"setup_seconds": 139, "train_seconds": 1965, "mesh_seconds": 72,
+ "peak_gpu_mem_mib": "2037", "depth_trunc_m": 1.0, "voxel_size_m": 0.002, "sdf_trunc_m": 0.01,
+ "test_every": 8, "input": "/content/bundle/data/nafnet_reds_fixed", "gsplat_tag": "v1.5.3"}

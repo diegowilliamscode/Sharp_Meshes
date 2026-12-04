@@ -1,0 +1,36 @@
+{
+  "mesh": "pilot/results/progresso/dim_T05/openmvs/scene_dense_mesh.ply",
+  "faces": 209520,
+  "surface_samples": 2000000,
+  "seed": 1234,
+  "object_min_mm": 8.0,
+  "footprint_margin_mm": 10.0,
+  "band_mm": 20.0,
+  "object": {
+    "shape": "cylinder",
+    "diameter_mm": 87.49284413023007,
+    "height_mm": 112.51419445584125,
+    "wall_samples": 448778,
+    "wall_inlier_fraction": 0.9516175035318131,
+    "wall_radial_rms_mm": 0.585175270981766,
+    "wall_radial_p95_abs_mm": 1.4951171737159048,
+    "centre_uv_mm": [
+      -4.345603154943024,
+      -4.729459586125884
+    ],
+    "note": "Circle fitted in the board plane to side-wall samples between 15% and 85% of the object height; height = 95th percentile of samples within 0.7 radius of the axis. Assumes the axis is normal to the board."
+  },
+  "board": {
+    "scored_samples": 389807,
+    "masked_footprint_fraction_of_board": 0.3375968992248062,
+    "coverage_fraction_outside_footprint": 0.9723034913204603,
+    "rms_mm": 1.5130973955980258,
+    "median_abs_mm": 0.7880396759164712,
+    "p95_abs_mm": 3.154341696591935,
+    "fraction_within_mm": {
+      "1": 0.5779885943556683,
+      "2": 0.8207779747413464,
+      "5": 0.9956029522302062
+    }
+  }
+}

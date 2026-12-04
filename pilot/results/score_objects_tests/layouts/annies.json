@@ -1,0 +1,3 @@
+{"match_radius_mm": 40,
+ "objects": [{"name": "annies_box", "uv_mm": [0, 0],
+              "reference": {"type": "box", "dims_mm": [38, 93, 188]}}]}

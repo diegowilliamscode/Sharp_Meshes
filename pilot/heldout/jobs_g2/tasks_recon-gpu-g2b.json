@@ -1,0 +1,116 @@
+[
+  {
+    "scene": "group2",
+    "pass": "T04",
+    "chain": "bm3d",
+    "id": "group2.T04.bm3d.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/restoration.json'; }; mkdir -p /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/images /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group2/T04/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && export GSPLAT_WHL=jit TORCH_EXTENSIONS_DIR=/data/sharp_meshes/heldout_20261202/envs/torch_ext TORCH_CUDA_ARCH_LIST='7.0;7.5;8.0;8.6;8.9+PTX' MAX_JOBS=3 && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/gs3d_input /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T04",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T04",
+    "chain": "bm3d",
+    "id": "group2.T04.bm3d.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/restoration.json'; }; mkdir /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/openmvs && cd /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group2/T04/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T04",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T08",
+    "chain": "bm3d",
+    "id": "group2.T08.bm3d.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/restoration.json'; }; mkdir -p /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/images /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group2/T08/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && export GSPLAT_WHL=jit TORCH_EXTENSIONS_DIR=/data/sharp_meshes/heldout_20261202/envs/torch_ext TORCH_CUDA_ARCH_LIST='7.0;7.5;8.0;8.6;8.9+PTX' MAX_JOBS=3 && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/gs3d_input /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T08",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T08",
+    "chain": "bm3d",
+    "id": "group2.T08.bm3d.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/restoration.json'; }; mkdir /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/openmvs && cd /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group2/T08/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T08",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T30",
+    "chain": "bm3d",
+    "id": "group2.T30.bm3d.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/restoration.json'; }; mkdir -p /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/images /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group2/T30/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && export GSPLAT_WHL=jit TORCH_EXTENSIONS_DIR=/data/sharp_meshes/heldout_20261202/envs/torch_ext TORCH_CUDA_ARCH_LIST='7.0;7.5;8.0;8.6;8.9+PTX' MAX_JOBS=3 && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/gs3d_input /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T30",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T30",
+    "chain": "bm3d",
+    "id": "group2.T30.bm3d.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/restoration.json'; }; mkdir /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/openmvs && cd /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group2/T30/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T30",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

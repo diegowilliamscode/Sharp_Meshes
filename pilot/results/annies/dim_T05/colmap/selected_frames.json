@@ -1,0 +1,377 @@
+[
+  {
+    "image": "frame_000000.png",
+    "frame_index": 0,
+    "sensor_sec": 496708.207388
+  },
+  {
+    "image": "frame_000010.png",
+    "frame_index": 10,
+    "sensor_sec": 496708.540725
+  },
+  {
+    "image": "frame_000020.png",
+    "frame_index": 20,
+    "sensor_sec": 496708.874063
+  },
+  {
+    "image": "frame_000030.png",
+    "frame_index": 30,
+    "sensor_sec": 496709.2074
+  },
+  {
+    "image": "frame_000040.png",
+    "frame_index": 40,
+    "sensor_sec": 496709.540737
+  },
+  {
+    "image": "frame_000050.png",
+    "frame_index": 50,
+    "sensor_sec": 496709.874075
+  },
+  {
+    "image": "frame_000060.png",
+    "frame_index": 60,
+    "sensor_sec": 496710.207412
+  },
+  {
+    "image": "frame_000070.png",
+    "frame_index": 70,
+    "sensor_sec": 496710.54075
+  },
+  {
+    "image": "frame_000080.png",
+    "frame_index": 80,
+    "sensor_sec": 496710.874087
+  },
+  {
+    "image": "frame_000090.png",
+    "frame_index": 90,
+    "sensor_sec": 496711.207425
+  },
+  {
+    "image": "frame_000100.png",
+    "frame_index": 100,
+    "sensor_sec": 496711.540762
+  },
+  {
+    "image": "frame_000110.png",
+    "frame_index": 110,
+    "sensor_sec": 496711.874099
+  },
+  {
+    "image": "frame_000120.png",
+    "frame_index": 120,
+    "sensor_sec": 496712.207437
+  },
+  {
+    "image": "frame_000130.png",
+    "frame_index": 130,
+    "sensor_sec": 496712.540774
+  },
+  {
+    "image": "frame_000140.png",
+    "frame_index": 140,
+    "sensor_sec": 496712.874112
+  },
+  {
+    "image": "frame_000150.png",
+    "frame_index": 150,
+    "sensor_sec": 496713.207449
+  },
+  {
+    "image": "frame_000160.png",
+    "frame_index": 160,
+    "sensor_sec": 496713.540787
+  },
+  {
+    "image": "frame_000170.png",
+    "frame_index": 170,
+    "sensor_sec": 496713.874124
+  },
+  {
+    "image": "frame_000180.png",
+    "frame_index": 180,
+    "sensor_sec": 496714.207462
+  },
+  {
+    "image": "frame_000190.png",
+    "frame_index": 190,
+    "sensor_sec": 496714.540799
+  },
+  {
+    "image": "frame_000200.png",
+    "frame_index": 200,
+    "sensor_sec": 496714.874137
+  },
+  {
+    "image": "frame_000210.png",
+    "frame_index": 210,
+    "sensor_sec": 496715.207474
+  },
+  {
+    "image": "frame_000220.png",
+    "frame_index": 220,
+    "sensor_sec": 496715.540812
+  },
+  {
+    "image": "frame_000230.png",
+    "frame_index": 230,
+    "sensor_sec": 496715.874149
+  },
+  {
+    "image": "frame_000240.png",
+    "frame_index": 240,
+    "sensor_sec": 496716.207486
+  },
+  {
+    "image": "frame_000250.png",
+    "frame_index": 250,
+    "sensor_sec": 496716.540824
+  },
+  {
+    "image": "frame_000260.png",
+    "frame_index": 260,
+    "sensor_sec": 496716.874161
+  },
+  {
+    "image": "frame_000270.png",
+    "frame_index": 270,
+    "sensor_sec": 496717.207499
+  },
+  {
+    "image": "frame_000280.png",
+    "frame_index": 280,
+    "sensor_sec": 496717.540836
+  },
+  {
+    "image": "frame_000290.png",
+    "frame_index": 290,
+    "sensor_sec": 496717.874174
+  },
+  {
+    "image": "frame_000300.png",
+    "frame_index": 300,
+    "sensor_sec": 496718.207511
+  },
+  {
+    "image": "frame_000310.png",
+    "frame_index": 310,
+    "sensor_sec": 496718.540849
+  },
+  {
+    "image": "frame_000320.png",
+    "frame_index": 320,
+    "sensor_sec": 496718.874186
+  },
+  {
+    "image": "frame_000330.png",
+    "frame_index": 330,
+    "sensor_sec": 496719.207523
+  },
+  {
+    "image": "frame_000340.png",
+    "frame_index": 340,
+    "sensor_sec": 496719.540861
+  },
+  {
+    "image": "frame_000350.png",
+    "frame_index": 350,
+    "sensor_sec": 496719.874198
+  },
+  {
+    "image": "frame_000360.png",
+    "frame_index": 360,
+    "sensor_sec": 496720.207536
+  },
+  {
+    "image": "frame_000370.png",
+    "frame_index": 370,
+    "sensor_sec": 496720.540873
+  },
+  {
+    "image": "frame_000380.png",
+    "frame_index": 380,
+    "sensor_sec": 496720.874211
+  },
+  {
+    "image": "frame_000390.png",
+    "frame_index": 390,
+    "sensor_sec": 496721.207548
+  },
+  {
+    "image": "frame_000400.png",
+    "frame_index": 400,
+    "sensor_sec": 496721.540886
+  },
+  {
+    "image": "frame_000410.png",
+    "frame_index": 410,
+    "sensor_sec": 496721.874223
+  },
+  {
+    "image": "frame_000420.png",
+    "frame_index": 420,
+    "sensor_sec": 496722.207561
+  },
+  {
+    "image": "frame_000430.png",
+    "frame_index": 430,
+    "sensor_sec": 496722.540898
+  },
+  {
+    "image": "frame_000440.png",
+    "frame_index": 440,
+    "sensor_sec": 496722.874236
+  },
+  {
+    "image": "frame_000450.png",
+    "frame_index": 450,
+    "sensor_sec": 496723.207573
+  },
+  {
+    "image": "frame_000460.png",
+    "frame_index": 460,
+    "sensor_sec": 496723.540911
+  },
+  {
+    "image": "frame_000470.png",
+    "frame_index": 470,
+    "sensor_sec": 496723.874248
+  },
+  {
+    "image": "frame_000480.png",
+    "frame_index": 480,
+    "sensor_sec": 496724.207586
+  },
+  {
+    "image": "frame_000490.png",
+    "frame_index": 490,
+    "sensor_sec": 496724.540923
+  },
+  {
+    "image": "frame_000500.png",
+    "frame_index": 500,
+    "sensor_sec": 496724.874261
+  },
+  {
+    "image": "frame_000510.png",
+    "frame_index": 510,
+    "sensor_sec": 496725.207598
+  },
+  {
+    "image": "frame_000520.png",
+    "frame_index": 520,
+    "sensor_sec": 496725.540936
+  },
+  {
+    "image": "frame_000530.png",
+    "frame_index": 530,
+    "sensor_sec": 496725.874273
+  },
+  {
+    "image": "frame_000540.png",
+    "frame_index": 540,
+    "sensor_sec": 496726.207611
+  },
+  {
+    "image": "frame_000550.png",
+    "frame_index": 550,
+    "sensor_sec": 496726.540948
+  },
+  {
+    "image": "frame_000560.png",
+    "frame_index": 560,
+    "sensor_sec": 496726.874285
+  },
+  {
+    "image": "frame_000570.png",
+    "frame_index": 570,
+    "sensor_sec": 496727.207623
+  },
+  {
+    "image": "frame_000580.png",
+    "frame_index": 580,
+    "sensor_sec": 496727.54096
+  },
+  {
+    "image": "frame_000590.png",
+    "frame_index": 590,
+    "sensor_sec": 496727.874298
+  },
+  {
+    "image": "frame_000600.png",
+    "frame_index": 600,
+    "sensor_sec": 496728.207635
+  },
+  {
+    "image": "frame_000610.png",
+    "frame_index": 610,
+    "sensor_sec": 496728.540973
+  },
+  {
+    "image": "frame_000620.png",
+    "frame_index": 620,
+    "sensor_sec": 496728.87431
+  },
+  {
+    "image": "frame_000630.png",
+    "frame_index": 630,
+    "sensor_sec": 496729.207648
+  },
+  {
+    "image": "frame_000640.png",
+    "frame_index": 640,
+    "sensor_sec": 496729.540985
+  },
+  {
+    "image": "frame_000650.png",
+    "frame_index": 650,
+    "sensor_sec": 496729.874323
+  },
+  {
+    "image": "frame_000660.png",
+    "frame_index": 660,
+    "sensor_sec": 496730.20766
+  },
+  {
+    "image": "frame_000670.png",
+    "frame_index": 670,
+    "sensor_sec": 496730.540998
+  },
+  {
+    "image": "frame_000680.png",
+    "frame_index": 680,
+    "sensor_sec": 496730.874335
+  },
+  {
+    "image": "frame_000690.png",
+    "frame_index": 690,
+    "sensor_sec": 496731.207673
+  },
+  {
+    "image": "frame_000700.png",
+    "frame_index": 700,
+    "sensor_sec": 496731.54101
+  },
+  {
+    "image": "frame_000710.png",
+    "frame_index": 710,
+    "sensor_sec": 496731.874348
+  },
+  {
+    "image": "frame_000720.png",
+    "frame_index": 720,
+    "sensor_sec": 496732.207685
+  },
+  {
+    "image": "frame_000730.png",
+    "frame_index": 730,
+    "sensor_sec": 496732.541023
+  },
+  {
+    "image": "frame_000740.png",
+    "frame_index": 740,
+    "sensor_sec": 496732.87436
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "images": "../pilot/results/SR_2026-11-18_15-06-00/variants/nafnet_reds/images",
+  "attempted_frames": 63,
+  "pycolmap": "4.2.1",
+  "initial_camera_params_half_resolution": [
+    649.155151367,
+    649.155151367,
+    480.76420593275,
+    272.27935791025
+  ],
+  "durations": {
+    "extract_seconds": 14.076039999956265,
+    "match_seconds": 8.754761790973134,
+    "map_seconds": 11.125283917062916
+  },
+  "models": [
+    {
+      "model_id": 0,
+      "registered_frames": 63,
+      "points3D": 5350,
+      "mean_reprojection_error_px": 0.5761527214810498
+    }
+  ]
+}

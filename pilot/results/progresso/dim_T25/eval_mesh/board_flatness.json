@@ -1,0 +1,32 @@
+{
+  "mesh": "pilot/results/progresso/dim_T25/openmvs/scene_dense_mesh.ply",
+  "vertices": 90617,
+  "faces": 181152,
+  "surface_samples": 2000000,
+  "seed": 1234,
+  "band_mm": 20.0,
+  "board_hull_area_cm2": 310.94204279614854,
+  "in_hull_samples": 1503795,
+  "scored_samples": 552881,
+  "in_hull_outside_band_fraction": 0.63234283928328,
+  "coverage_fraction_2mm_cells": 0.5225051440329218,
+  "signed_mean_mm": -1.262561298138458,
+  "median_abs_mm": 2.7871384436031,
+  "rms_mm": 8.212398785417419,
+  "p95_abs_mm": 17.855898738930946,
+  "fraction_within_mm": {
+    "1": 0.30212287996874554,
+    "2": 0.4412052503160716,
+    "5": 0.6021856421182858
+  },
+  "corner_to_mesh_mm": {
+    "mean": 15.025340144863884,
+    "median": 0.8750383126484871,
+    "max": 84.24104093443171
+  },
+  "reference": {
+    "source": "pilot/results/progresso/dim_T25/metric/scale.json",
+    "corner_plane_rms_mm": 0.46950610734794745,
+    "note": "Plane and hull from triangulated marker corners in the same metric frame; assumes the printed board was flat. Corner-to-mesh distance uses nearest surface sample."
+  }
+}

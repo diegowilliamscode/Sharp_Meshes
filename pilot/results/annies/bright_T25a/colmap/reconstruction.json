@@ -1,0 +1,25 @@
+{
+  "source": "/Users/diegowilliams/Sharp_Meshes/data/raw/annies/bright_T25a/SR_2026-11-19_18-30-37",
+  "selected_frames": 83,
+  "pycolmap": "4.2.1",
+  "initial_camera_params_half_resolution": [
+    699.1169433595,
+    699.1169433595,
+    480.488922119,
+    363.338470459
+  ],
+  "durations": {
+    "extract_seconds": 14.099659208000958,
+    "match_seconds": 8.105514625000069,
+    "map_seconds": 11.85407912500159
+  },
+  "assumption": "Shared pinhole camera initialized from median recorded intrinsics, with focal refinement. Physical scale is unresolved.",
+  "models": [
+    {
+      "model_id": 0,
+      "registered_frames": 82,
+      "points3D": 7460,
+      "mean_reprojection_error_px": 0.6403858707175597
+    }
+  ]
+}

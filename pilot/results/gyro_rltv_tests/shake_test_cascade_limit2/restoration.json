@@ -1,0 +1,385 @@
+{
+  "status": "ok",
+  "method": "Gyro RL-TV: global-window rotation-only PSF from bias-corrected gyro integrated over each exposure, 4x4 overlapping tiles, Richardson-Lucy with total-variation regularization in linear light (inverse sRGB), feathered blending, sRGB output",
+  "motion_model": "gyro rotation with its 9-pair low band replaced by the low band of the frame-to-frame homography rotation (shake band from the gyro, slow motion from the image)",
+  "assumptions": [
+    "global-window exposure: every row integrates over the same [t+d-e/2, t+d+e/2]; rolling-shutter readout time is unknown and not modelled",
+    "rotation only: camera translation and depth parallax are ignored in the PSF; with --motion-model complementary the slow (< ~3 Hz) part of the rotation is replaced by the frame-to-frame homography rotation of the dominant scene structure, which absorbs slow translation (orbiting) for that structure only",
+    "constant camera-gyro clock offset d over the recording (mean of start and end segment estimates)",
+    "constant gyro bias (zero if no still window is found)",
+    "inverse sRGB curve used as the linearization of the phone's video transfer",
+    "flow rotations come from homography inliers; translation-induced flow biases them and appears in the residual"
+  ],
+  "parameters": {
+    "flow_scale": 0.5,
+    "sync_coarse_s": [
+      -0.25,
+      0.25,
+      0.001
+    ],
+    "sync_fine_s": [
+      0.02,
+      0.00025
+    ],
+    "segment_fraction": 0.4,
+    "hf_window_pairs": 9,
+    "flick_speed_rad_s": 2.0,
+    "bias_still_std_rad_s": 0.02,
+    "tiles": "4x4, overlap 1/4 tile each side (linear feathering)",
+    "psf_substeps": 64,
+    "psf_raster": "bilinear splat, path densified to <= 0.2 px steps, uniform in time",
+    "rl_iterations": 30,
+    "tv_lambda": "clip(0.2 * relative noise std, (0.002, 0.02))",
+    "tv_eps": 0.0001,
+    "tv_denominator_clamp": [
+      0.5,
+      1.5
+    ],
+    "saturated_srgb_excluded": 0.98,
+    "tile_margin": "2 * max kernel radius + 16 px, reflect padding at frame borders",
+    "rl_init": "observed tile",
+    "gate": {
+      "speed_corr_min": 0.85,
+      "vector_rel_residual_max": 0.5,
+      "trimmed_fraction_max": 0.15,
+      "segment_offset_disagreement_max_s": 0.005,
+      "valid_pair_fraction_min": 0.5,
+      "segment_valid_pairs_min": 30
+    }
+  },
+  "sync": {
+    "offset_s": 0.003055087318474915,
+    "convention": "camera sensor_sec + offset_s = gyro-clock time of the frame's effective (mid-exposure) instant",
+    "applied": "mean of segment A and B vector-refined offsets",
+    "signal": "high-passed frame-pair rotations (each series minus its 9-pair moving average): slow pitch/yaw is partly cancelled by translation in close-range orbits, so only the shake band is used for sync",
+    "segments": {
+      "A": {
+        "window_s_from_first_frame": [
+          0.38333899999270216,
+          8.38343900005566
+        ],
+        "valid_pairs": 241,
+        "flick_peaks_over_2rad_s": 0,
+        "offset_speed_xcorr_s": 0.0033262805528320584,
+        "speed_xcorr_peak": 0.9892694859902672,
+        "offset_vector_s": 0.0038786764890358775,
+        "vector_rel_sse_min": 0.018779476916284794
+      },
+      "B": {
+        "window_s_from_first_frame": [
+          12.583492000005208,
+          20.650259000016376
+        ],
+        "valid_pairs": 243,
+        "flick_peaks_over_2rad_s": 0,
+        "offset_speed_xcorr_s": 0.0030074331650907318,
+        "speed_xcorr_peak": 0.9781762477933497,
+        "offset_vector_s": 0.0022314981479139525,
+        "vector_rel_sse_min": 0.019310697246901008
+      }
+    },
+    "whole_recording": {
+      "offset_speed_xcorr_s": 0.00325726661226885,
+      "speed_xcorr_peak": 0.9822378994407641,
+      "offset_vector_s": 0.003450841905761626,
+      "vector_rel_sse_min": 0.020850638998428525
+    },
+    "segment_definition": "A: frame pairs in the first 40% of the recording, B: last 40%",
+    "flow": {
+      "scale": 0.5,
+      "pairs": 629,
+      "valid_pairs": 609,
+      "median_inliers": 407.0,
+      "estimator": "Shi-Tomasi + pyramidal LK (forward-backward < 1 px) -> RANSAC homography inliers -> Kabsch on bearings"
+    },
+    "seconds": 25.27742812500037
+  },
+  "camera_imu": {
+    "R_cam_from_imu": [
+      [
+        -0.0007328264287917144,
+        -0.9995176637722697,
+        -0.031046783611974483
+      ],
+      [
+        -0.9999487996771107,
+        0.0010457794253707939,
+        -0.010065007188247365
+      ],
+      [
+        0.010092620558173372,
+        0.03103781810335539,
+        -0.9994672545199524
+      ]
+    ],
+    "sign": -1.0,
+    "sign_meaning": "flow rotation vector = sign * R_cam_from_imu * gyro integral; expected -1 (homography rotation is the inverse body rotation)",
+    "fitted_on": "high-passed series (minus 9-pair moving average)",
+    "nearest_signed_permutation": [
+      [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ],
+    "angle_to_nearest_signed_permutation_deg": 1.871018038299921,
+    "residual_rms_rad_per_pair_hf": 0.0009526945044689712,
+    "residual_rms_rad_per_pair_hf_trimmed": 0.0007744267423238514,
+    "trimmed_out_pairs": 29,
+    "pairs": 609
+  },
+  "bias": {
+    "bias_rad_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source": "none found; bias = 0",
+    "still_threshold_max_axis_std_rad_s": 0.02,
+    "windows": [
+      {
+        "start_s": 0.0,
+        "end_s": 0.986559999990277,
+        "max_axis_std": 0.04924214104998751,
+        "mean": [
+          0.0037318529799999995,
+          0.009583523530000002,
+          0.013018165000000002
+        ],
+        "accepted": false
+      },
+      {
+        "start_s": 18.086936999985483,
+        "end_s": 19.07349899999099,
+        "max_axis_std": 0.07995875222828172,
+        "mean": [
+          -0.013831489489999998,
+          0.0049972061399999965,
+          -0.030965745480000032
+        ],
+        "accepted": false
+      }
+    ],
+    "disagreement_rad_s": null,
+    "note": "a residual bias b shifts a kernel by about b * exposure * fx px (0.005 rad/s, 30 ms, fx 1400: 0.2 px)"
+  },
+  "gate": {
+    "passed": true,
+    "statistics": {
+      "speed_corr": 0.9822618259210062,
+      "vector_rel_residual": 0.15906265212352302,
+      "vector_rel_residual_untrimmed": 0.18279862781684952,
+      "trimmed_fraction": 0.047619047619047616,
+      "hf_per_axis_corr": [
+        0.9851892585275573,
+        0.9850140729089183,
+        0.9767094540225513
+      ],
+      "hf_per_axis_gain": [
+        1.0758157745115626,
+        1.0183046382166794,
+        0.9896941098131223
+      ],
+      "segment_offset_disagreement_s": 0.001647178341121925,
+      "valid_pair_fraction": 1.0,
+      "full_band": {
+        "vector_rel_residual": 1.2122443113075918,
+        "speed_corr": 0.5859234121171976,
+        "per_axis_corr": [
+          0.5120983094665481,
+          0.35294478440273197,
+          0.82145930489108
+        ],
+        "per_axis_gain": [
+          0.48324278742167104,
+          0.2184680875642805,
+          1.0818036446734112
+        ]
+      },
+      "low_frequency": {
+        "vector_rel_residual": 1.5617451525571384,
+        "speed_corr": 0.555668183617861,
+        "per_axis_corr": [
+          0.2524620429231832,
+          0.07491328714243294,
+          0.7778730140114061
+        ],
+        "per_axis_gain": [
+          0.22249239611058733,
+          0.03404931635728529,
+          1.132284370424071
+        ]
+      },
+      "median_flow_rotation_rad_per_pair": 0.006675063430056359,
+      "complementary_correction_median_rad_s": 0.27872526492994987,
+      "gyro_rate_median_rad_s": 0.29939229852303784
+    },
+    "thresholds": {
+      "speed_corr_min": 0.85,
+      "vector_rel_residual_max": 0.5,
+      "trimmed_fraction_max": 0.15,
+      "segment_offset_disagreement_max_s": 0.005,
+      "valid_pair_fraction_min": 0.5,
+      "segment_valid_pairs_min": 30
+    },
+    "reasons": [],
+    "primary_statistic": "vector_rel_residual: high-passed gyro vs flow rotation after clock offset and camera<-IMU fit, over pairs kept by the fit's 3x-median trim (the untrimmed value is recorded too)",
+    "history": "trim added after the first 25 ms test (bright_T25a): untrimmed 0.518 vs threshold 0.5, driven by flow underestimating rotation in the few heavily blurred violent-motion pairs; thresholds were not changed"
+  },
+  "noise_model": "estimated per frame: restore_bm3d.estimate_sigma on sRGB, converted to relative linear std at the median level; uncalibrated",
+  "calibration": null,
+  "input_dir": "/private/tmp/claude-501/-Users-diegowilliams-Sharp-Meshes/374a9929-6872-4bcd-be72-0d33ebfe273a/scratchpad/shake_sh/full",
+  "input_restoration": "Gyro RL-TV: global-window rotation-only PSF from bias-corrected gyro integrated over each exposure, 4x4 overlapping tiles, Richardson-Lucy with total-variation regularization in linear light (inverse sRGB), feathered blending, sRGB output",
+  "device": "mps",
+  "torch": "2.15.0",
+  "versions": {
+    "numpy": "2.4.4",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "opencv-python": "4.13.0.92",
+    "opencv-python-headless": "5.0.0.93",
+    "matplotlib": "3.10.8"
+  },
+  "host": {
+    "machine": "arm64",
+    "node": "Diegos-MacBook-Air.local",
+    "python": "3.13.12"
+  },
+  "source": "data/raw/pilot/shake_test/SR_2026-11-18_15-06-00",
+  "colmap": "pilot/results/SR_2026-11-18_15-06-00/colmap",
+  "resolution": "restored at capture resolution, saved full/ and 0.5x INTER_AREA images/",
+  "checks": {
+    "identity": {
+      "delta_kernel_lambda0_max_abs_8bit": 0.00019073486328125,
+      "delta_kernel_lambda_max_mean_abs_8bit": 2.799452543258667,
+      "lambda_max": 0.02,
+      "passed": true,
+      "note": "with lambda > 0 the TV term smooths even under a delta kernel; the identity is exact only at lambda = 0",
+      "zero_rotation_kernel_centre_mass": 1.0
+    },
+    "streak_overlay": {
+      "frame": "frame_000010.png",
+      "crop_centre_xy": [
+        1084,
+        616
+      ],
+      "crop_size": 160,
+      "predicted": {
+        "extent_px": 0.2399183091669072,
+        "angle_deg": 116.33844296726946,
+        "arc_length_px": 0.23992150157203995
+      },
+      "image_weakest_gradient_deg_before": 17.7564697265625,
+      "image_weakest_gradient_deg_after": 14.863082885742188,
+      "angle_error_deg": 81.41802675929304,
+      "crop_anisotropy_before": 0.7830107808113098,
+      "crop_anisotropy_after": 0.7560033798217773,
+      "png": "check_streak_overlay.png"
+    },
+    "before_after_png": "check_before_after.png",
+    "gyro_flow_trace_png": "check_gyro_flow_trace.png",
+    "streak_direction": {
+      "rule": "per tile with predicted kernel extent >= 3 px: predicted kernel angle vs the direction of weakest mean squared Sobel gradient in that tile of the input",
+      "tiles": 0,
+      "median_angle_error_deg": null,
+      "fraction_within_20deg": null,
+      "chance_median_deg": 45.0,
+      "median_tile_anisotropy_before": null,
+      "median_tile_anisotropy_after": null
+    }
+  },
+  "frames": [
+    {
+      "image": "frame_000000.png",
+      "frame_index": 0,
+      "sensor_sec": 414969.884149,
+      "exposure_ms": 5.007000000000001,
+      "iso": 426.8,
+      "seconds": 0.0,
+      "passthrough": "gyro record does not cover this exposure; input written unchanged"
+    },
+    {
+      "image": "frame_000010.png",
+      "frame_index": 10,
+      "sensor_sec": 414970.217487,
+      "exposure_ms": 5.007000000000001,
+      "iso": 426.8,
+      "kernel_centre_length_px": 0.23246698601878135,
+      "kernel_centre_angle_deg": 116.26018675338783,
+      "kernel_centre_arc_px": 0.23247029665073346,
+      "kernel_max_length_px": 0.3220777437662266,
+      "tile_length_px": [
+        0.19,
+        0.22,
+        0.27,
+        0.32,
+        0.2,
+        0.22,
+        0.25,
+        0.29,
+        0.24,
+        0.23,
+        0.25,
+        0.28,
+        0.28,
+        0.26,
+        0.26,
+        0.28
+      ],
+      "tile_angle_deg": [
+        113.8,
+        109.0,
+        111.4,
+        117.7,
+        124.6,
+        115.8,
+        114.6,
+        118.7,
+        130.7,
+        120.4,
+        116.3,
+        118.1,
+        132.7,
+        122.2,
+        116.2,
+        115.7
+      ],
+      "kernel_max_radius_px": 2,
+      "tile_margin_px": 20,
+      "rotation_during_exposure_deg": 0.010724641905623515,
+      "tv_lambda": [
+        0.002,
+        0.002,
+        0.002
+      ],
+      "noise": {
+        "mode": "estimated",
+        "sigma_srgb_8bit": 0.34369890698268424,
+        "median_srgb": 0.4869411764705882,
+        "relative_std": [
+          0.0059689379265417866,
+          0.0059689379265417866,
+          0.0059689379265417866
+        ]
+      },
+      "data_fit_rms_linear": 0.0010716470424085855,
+      "mean_abs_change_8bit": 0.06816888600587845,
+      "seconds": 19.214182583000365
+    }
+  ],
+  "seconds_per_frame_mean": 19.214182583000365,
+  "passthrough_frames": [
+    "frame_000000.png"
+  ],
+  "total_seconds": 53.4564382919998
+}

@@ -1,0 +1,23 @@
+# Raw captures (archived with SHA256SUMS under data/raw, mirrored on the Nautilus PVC) are not versioned.
+data/
+.venv/
+__pycache__/
+.DS_Store
+# Third-party code and weights: pinned by commit and sha256 in env/versions.txt instead.
+pilot/vendor/
+*.pth
+# Results: keep the small, human-readable records (metrics, manifests, reports, scripts); drop frames, meshes, models.
+pilot/results/**
+!pilot/results/**/
+!pilot/results/**/*.json
+!pilot/results/**/*.csv
+!pilot/results/**/*.md
+!pilot/results/**/*.py
+!pilot/results/**/*.sh
+!pilot/results/**/report_*.png
+*.ply
+*.npz
+*.db
+
+# The final noise calibration's spectra are needed to reproduce BM3D.
+!pilot/results/noise_calib_2026-12-02_levels_detrend/*.npz

@@ -1,0 +1,28 @@
+# CPU-only helper pod for copying code/data to and from the ddw004-datasets PVC with kubectl cp.
+# kubectl --context nautilus apply -f pilot/sync-pod.yaml; delete it when the transfers are done.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sharp-meshes-sync
+  namespace: ucsdarclab
+  labels:
+    app: sharp-meshes
+    owner: ddw004
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 21600
+  automountServiceAccountToken: false
+  containers:
+    - name: sync
+      image: python:3.11-slim
+      command: ["bash", "-lc", "sleep 21600"]
+      resources:
+        requests: {cpu: "1", memory: 2Gi}
+        limits: {cpu: "1", memory: 2400Mi}
+      volumeMounts:
+        - name: datasets
+          mountPath: /data
+  volumes:
+    - name: datasets
+      persistentVolumeClaim:
+        claimName: ddw004-datasets

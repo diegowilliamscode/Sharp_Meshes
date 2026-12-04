@@ -1,0 +1,24 @@
+{
+  "images": "../pilot/results/SR_2026-11-18_15-06-00/colmap/images",
+  "attempted_frames": 63,
+  "pycolmap": "4.2.1",
+  "initial_camera_params_half_resolution": [
+    649.155151367,
+    649.155151367,
+    480.76420593275,
+    272.27935791025
+  ],
+  "durations": {
+    "extract_seconds": 33.22961554094218,
+    "match_seconds": 12.318666416918859,
+    "map_seconds": 20.297250708099455
+  },
+  "models": [
+    {
+      "model_id": 0,
+      "registered_frames": 63,
+      "points3D": 6434,
+      "mean_reprojection_error_px": 0.5892632351530872
+    }
+  ]
+}

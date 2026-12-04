@@ -1,0 +1,122 @@
+[
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "gopro",
+    "after": null,
+    "id": "group1.8ms_run1.gopro",
+    "kind": "restore",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/deblur_nafnet.py /data/sharp_meshes/heldout_20261202/group1/8ms_run1/session /data/sharp_meshes/heldout_20261202/group1/8ms_run1/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro --device cuda --checkpoint gopro --decoded-frames /data/sharp_meshes/heldout_20261202/group1/8ms_run1/decoded/full",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "gopro",
+      "pose_mode": "fixed",
+      "backend": "restore",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "sidd",
+    "after": null,
+    "id": "group1.8ms_run1.sidd",
+    "kind": "restore",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/deblur_nafnet.py /data/sharp_meshes/heldout_20261202/group1/8ms_run1/session /data/sharp_meshes/heldout_20261202/group1/8ms_run1/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd --device cuda --checkpoint sidd --decoded-frames /data/sharp_meshes/heldout_20261202/group1/8ms_run1/decoded/full",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "sidd",
+      "pose_mode": "fixed",
+      "backend": "restore",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "rltv",
+    "after": null,
+    "id": "group1.8ms_run1.rltv",
+    "kind": "restore",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/deblur_gyro_rltv.py /data/sharp_meshes/heldout_20261202/group1/8ms_run1/session /data/sharp_meshes/heldout_20261202/group1/8ms_run1/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv --device cuda --input-dir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/decoded/full $( [ -s /data/sharp_meshes/heldout_20261202/calib/calibration.json ] && echo --calibration /data/sharp_meshes/heldout_20261202/calib/calibration.json )",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "rltv",
+      "pose_mode": "fixed",
+      "backend": "restore",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "gopro",
+    "after": null,
+    "id": "group1.8ms_run2.gopro",
+    "kind": "restore",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/deblur_nafnet.py /data/sharp_meshes/heldout_20261202/group1/8ms_run2/session /data/sharp_meshes/heldout_20261202/group1/8ms_run2/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro --device cuda --checkpoint gopro --decoded-frames /data/sharp_meshes/heldout_20261202/group1/8ms_run2/decoded/full",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "gopro",
+      "pose_mode": "fixed",
+      "backend": "restore",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "sidd",
+    "after": null,
+    "id": "group1.8ms_run2.sidd",
+    "kind": "restore",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/deblur_nafnet.py /data/sharp_meshes/heldout_20261202/group1/8ms_run2/session /data/sharp_meshes/heldout_20261202/group1/8ms_run2/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd --device cuda --checkpoint sidd --decoded-frames /data/sharp_meshes/heldout_20261202/group1/8ms_run2/decoded/full",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "sidd",
+      "pose_mode": "fixed",
+      "backend": "restore",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "rltv",
+    "after": null,
+    "id": "group1.8ms_run2.rltv",
+    "kind": "restore",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/deblur_gyro_rltv.py /data/sharp_meshes/heldout_20261202/group1/8ms_run2/session /data/sharp_meshes/heldout_20261202/group1/8ms_run2/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv --device cuda --input-dir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/decoded/full $( [ -s /data/sharp_meshes/heldout_20261202/calib/calibration.json ] && echo --calibration /data/sharp_meshes/heldout_20261202/calib/calibration.json )",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "rltv",
+      "pose_mode": "fixed",
+      "backend": "restore",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

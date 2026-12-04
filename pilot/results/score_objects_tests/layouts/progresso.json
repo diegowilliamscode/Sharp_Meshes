@@ -1,0 +1,4 @@
+{"match_radius_mm": 40,
+ "objects": [{"name": "progresso_can", "uv_mm": [0, 0],
+              "reference": {"type": "cylinder", "diameter_mm": 88.6, "height_mm": 112.1},
+              "note": "nominal = earlier object_on_board fit, no caliper value yet"}]}

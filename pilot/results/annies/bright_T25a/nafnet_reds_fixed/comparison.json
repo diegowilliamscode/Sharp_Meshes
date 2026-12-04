@@ -1,0 +1,89 @@
+{
+  "subject": "Annie\u2019s pasta box",
+  "capture": "bright_T25a",
+  "capture_reference_mm": {
+    "depth": 38,
+    "width": 93,
+    "height": 188,
+    "approximate_dimension_variation_mm": 1
+  },
+  "selected_frames": 83,
+  "registered_frames": 82,
+  "exposure_ms": 25,
+  "independent_captures": 1,
+  "reconstructions_per_input": 2,
+  "scores": {
+    "fixed": {
+      "original": {
+        "height_mm": 193.6836894325259,
+        "abs_height_error_mm": 5.6836894325259095,
+        "depth_mm": 40.180697126026516,
+        "width_mm": 94.81614177259347,
+        "wall_rms_mm": 1.7787665636917485,
+        "board_rms_mm": 0.8579975406482031,
+        "board_coverage_percent": 39.760616494507296,
+        "mesh_faces": 255954
+      },
+      "reds": {
+        "height_mm": 193.56440084283585,
+        "abs_height_error_mm": 5.564400842835852,
+        "depth_mm": 40.19015169273775,
+        "width_mm": 94.80083325924932,
+        "wall_rms_mm": 1.79414134738808,
+        "board_rms_mm": 1.775502323296053,
+        "board_coverage_percent": 39.772164437840516,
+        "mesh_faces": 265474
+      },
+      "reds_minus_original": {
+        "height_mm": -0.11928858969005773,
+        "abs_height_error_mm": -0.11928858969005773,
+        "depth_mm": 0.009454566711234236,
+        "width_mm": -0.015308513344152175,
+        "wall_rms_mm": 0.015374783696331606,
+        "board_rms_mm": 0.9175047826478498,
+        "board_coverage_percent": 0.011547943333219735
+      }
+    },
+    "repeat": {
+      "original": {
+        "height_mm": 193.7341430735867,
+        "abs_height_error_mm": 5.734143073586694,
+        "depth_mm": 40.05758425877694,
+        "width_mm": 94.93165392907251,
+        "wall_rms_mm": 1.6808720858838806,
+        "board_rms_mm": 1.005273490769119,
+        "board_coverage_percent": 39.746752178917944,
+        "mesh_faces": 255702
+      },
+      "reds": {
+        "height_mm": 193.6768225838199,
+        "abs_height_error_mm": 5.676822583819899,
+        "depth_mm": 40.20143097544526,
+        "width_mm": 94.84474409259957,
+        "wall_rms_mm": 1.7311388287814886,
+        "board_rms_mm": 1.5906419082682928,
+        "board_coverage_percent": 39.87175271292338,
+        "mesh_faces": 264752
+      },
+      "reds_minus_original": {
+        "height_mm": -0.057320489766794935,
+        "abs_height_error_mm": -0.057320489766794935,
+        "depth_mm": 0.14384671666832105,
+        "width_mm": -0.08690983647294104,
+        "wall_rms_mm": 0.05026674289760802,
+        "board_rms_mm": 0.5853684174991738,
+        "board_coverage_percent": 0.1250005340054372
+      }
+    }
+  },
+  "previous_mac_baseline": {
+    "height_mm": 193.8249984735102,
+    "abs_height_error_mm": 5.824998473510192,
+    "depth_mm": 40.06741960801684,
+    "width_mm": 94.8859768326363,
+    "wall_rms_mm": 1.7528238525775441,
+    "board_rms_mm": 0.9455187272484381,
+    "board_coverage_percent": 39.60605567312388,
+    "mesh_faces": 241720
+  }
+}

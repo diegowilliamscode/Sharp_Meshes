@@ -1,0 +1,36 @@
+{
+  "mesh": "pilot/results/nautilus_runs3/2dgs_cans_ref_unbounded/model/train/ours_30000/fuse_post.ply",
+  "faces": 1044962,
+  "surface_samples": 2000000,
+  "seed": 1234,
+  "object_min_mm": 8.0,
+  "footprint_margin_mm": 10.0,
+  "band_mm": 20.0,
+  "object": {
+    "shape": "cylinder",
+    "diameter_mm": 71.37778700983046,
+    "height_mm": 164.72537572879224,
+    "wall_samples": 96584,
+    "wall_inlier_fraction": 0.950095253872277,
+    "wall_radial_rms_mm": 12.568284893111517,
+    "wall_radial_p95_abs_mm": 32.219170115353656,
+    "centre_uv_mm": [
+      -1.4498652928121827,
+      -1.6214889269020227
+    ],
+    "note": "Circle fitted in the board plane to side-wall samples between 15% and 85% of the object height; height = 95th percentile of samples within 0.7 radius of the axis. Assumes the axis is normal to the board."
+  },
+  "board": {
+    "scored_samples": 60003,
+    "masked_footprint_fraction_of_board": 0.3706445437141034,
+    "coverage_fraction_outside_footprint": 1.0,
+    "rms_mm": 8.669595190967648,
+    "median_abs_mm": 6.0116909237771,
+    "p95_abs_mm": 16.981067141376915,
+    "fraction_within_mm": {
+      "1": 0.09452860690298819,
+      "2": 0.2737863106844658,
+      "5": 0.47815942536206524
+    }
+  }
+}

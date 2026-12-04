@@ -1,0 +1,79 @@
+{
+ "note": "Held-out scene 1 (group1 / scene A). Sizes are nominal web values, not caliper measurements. Positions (board frame: +u marker 0->2, +v marker 0->1, mm from the board centre) read off the 8ms_run2 sparse SfM points (sparse_preview_8ms_run2.png); remove uv_mm from an object to fall back to size+fit matching.",
+ "auto_max_cost": 0.4,
+ "objects": [
+  {
+   "name": "baseball",
+   "reference": {
+    "type": "sphere",
+    "diameter_mm": 73.8
+   },
+   "source": "Rawlings Official League (ROLB): regulation circumference 9-9.25 in (229-235 mm), i.e. diameter 72.8-74.8 mm; midpoint 9.125 in -> 73.8 mm. Seams/leather make it not a perfect sphere.",
+   "uv_mm": [
+    73,
+    4
+   ]
+  },
+  {
+   "name": "rubiks_cube",
+   "reference": {
+    "type": "box",
+    "dims_mm": [
+     57.0,
+     57.0,
+     57.0
+    ]
+   },
+   "source": "standard Rubik's 3x3: 5.7 cm per side (Rubik's wiki; some listings say 5.6 cm). Rounded edges + stickers.",
+   "uv_mm": [
+    -18,
+    0
+   ]
+  },
+  {
+   "name": "golf_ball",
+   "reference": {
+    "type": "sphere",
+    "diameter_mm": 42.67
+   },
+   "source": "yellow golf ball, also on the board: USGA minimum diameter 1.68 in = 42.67 mm. Dimples make the surface read slightly small.",
+   "uv_mm": [
+    -88,
+    -3
+   ]
+  },
+  {
+   "name": "die_1",
+   "reference": {
+    "type": "box",
+    "dims_mm": [
+     16.0,
+     16.0,
+     16.0
+    ]
+   },
+   "source": "Bicycle dice: 16 mm, corners slightly rounded",
+   "uv_mm": [
+    -8,
+    -87
+   ]
+  },
+  {
+   "name": "die_2",
+   "reference": {
+    "type": "box",
+    "dims_mm": [
+     16.0,
+     16.0,
+     16.0
+    ]
+   },
+   "source": "Bicycle dice: 16 mm, corners slightly rounded",
+   "uv_mm": [
+    -1,
+    81
+   ]
+  }
+ ],
+ "match_radius_mm": 25
+}

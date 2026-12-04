@@ -1,0 +1,520 @@
+{
+  "method": "BM3D (bm3d_rgb, sRGB domain, Gaussian noise assumption)",
+  "noise_model": "per-frame MAD of finest Haar diagonal band of luminance; uncalibrated",
+  "sigma_scale": 1.0,
+  "resolution": "denoised at 1920x1080, saved full/ and 0.5x INTER_AREA images/",
+  "versions": {
+    "bm3d": "4.0.3",
+    "bm4d": "4.2.5",
+    "opencv-python": "4.13.0.92",
+    "numpy": "2.4.4"
+  },
+  "source": "data/raw/pilot/shake_test/SR_2026-11-18_15-06-00",
+  "frames": [
+    {
+      "image": "frame_000000.png",
+      "frame_index": 0,
+      "sigma_est_8bit": 0.2889740829822245,
+      "sigma_used_8bit": 0.2889740829822245,
+      "residual_rms_8bit": 0.06445542385678392,
+      "seconds": 67.26240391600004
+    },
+    {
+      "image": "frame_000010.png",
+      "frame_index": 10,
+      "sigma_est_8bit": 0.34109920629200974,
+      "sigma_used_8bit": 0.34109920629200974,
+      "residual_rms_8bit": 0.11495659928353492,
+      "seconds": 76.71723737499997
+    },
+    {
+      "image": "frame_000020.png",
+      "frame_index": 20,
+      "sigma_est_8bit": 0.33997109761278393,
+      "sigma_used_8bit": 0.33997109761278393,
+      "residual_rms_8bit": 0.11719204164071167,
+      "seconds": 83.57658233299935
+    },
+    {
+      "image": "frame_000030.png",
+      "frame_index": 30,
+      "sigma_est_8bit": 0.31551868244233894,
+      "sigma_used_8bit": 0.31551868244233894,
+      "residual_rms_8bit": 0.07717143222122623,
+      "seconds": 77.16903520800042
+    },
+    {
+      "image": "frame_000040.png",
+      "frame_index": 40,
+      "sigma_est_8bit": 0.23783163520093378,
+      "sigma_used_8bit": 0.23783163520093378,
+      "residual_rms_8bit": 0.05761677176081222,
+      "seconds": 173.31934199999978
+    },
+    {
+      "image": "frame_000050.png",
+      "frame_index": 50,
+      "sigma_est_8bit": 0.25978712676485627,
+      "sigma_used_8bit": 0.25978712676485627,
+      "residual_rms_8bit": 0.06875149366910527,
+      "seconds": 245.89894466700025
+    },
+    {
+      "image": "frame_000060.png",
+      "frame_index": 60,
+      "sigma_est_8bit": 0.31184911010271377,
+      "sigma_used_8bit": 0.31184911010271377,
+      "residual_rms_8bit": 0.0727683955168682,
+      "seconds": 104.96253533299932
+    },
+    {
+      "image": "frame_000070.png",
+      "frame_index": 70,
+      "sigma_est_8bit": 0.3000793491613291,
+      "sigma_used_8bit": 0.3000793491613291,
+      "residual_rms_8bit": 0.0868578398043872,
+      "seconds": 86.01109649999944
+    },
+    {
+      "image": "frame_000080.png",
+      "frame_index": 80,
+      "sigma_est_8bit": 0.30279803276475364,
+      "sigma_used_8bit": 0.30279803276475364,
+      "residual_rms_8bit": 0.0927197076836242,
+      "seconds": 75.12576450000051
+    },
+    {
+      "image": "frame_000090.png",
+      "frame_index": 90,
+      "sigma_est_8bit": 0.3044167134186489,
+      "sigma_used_8bit": 0.3044167134186489,
+      "residual_rms_8bit": 0.07094940304645536,
+      "seconds": 77.3269782919997
+    },
+    {
+      "image": "frame_000100.png",
+      "frame_index": 100,
+      "sigma_est_8bit": 0.2691388972496059,
+      "sigma_used_8bit": 0.2691388972496059,
+      "residual_rms_8bit": 0.07531365656299853,
+      "seconds": 85.51542037499985
+    },
+    {
+      "image": "frame_000110.png",
+      "frame_index": 110,
+      "sigma_est_8bit": 0.27070082723351746,
+      "sigma_used_8bit": 0.27070082723351746,
+      "residual_rms_8bit": 0.07923911232343861,
+      "seconds": 97.28136433399959
+    },
+    {
+      "image": "frame_000120.png",
+      "frame_index": 120,
+      "sigma_est_8bit": 0.27760071682730597,
+      "sigma_used_8bit": 0.27760071682730597,
+      "residual_rms_8bit": 0.05992802922819244,
+      "seconds": 82.42055420899942
+    },
+    {
+      "image": "frame_000130.png",
+      "frame_index": 130,
+      "sigma_est_8bit": 0.24554539622714705,
+      "sigma_used_8bit": 0.24554539622714705,
+      "residual_rms_8bit": 0.06253978526006712,
+      "seconds": 77.66739016700012
+    },
+    {
+      "image": "frame_000140.png",
+      "frame_index": 140,
+      "sigma_est_8bit": 0.2443298596206751,
+      "sigma_used_8bit": 0.2443298596206751,
+      "residual_rms_8bit": 0.0630515602018547,
+      "seconds": 84.22820358299941
+    },
+    {
+      "image": "frame_000150.png",
+      "frame_index": 150,
+      "sigma_est_8bit": 0.22884006191807307,
+      "sigma_used_8bit": 0.22884006191807307,
+      "residual_rms_8bit": 0.04277729701881068,
+      "seconds": 80.88893679100056
+    },
+    {
+      "image": "frame_000160.png",
+      "frame_index": 160,
+      "sigma_est_8bit": 0.2241060560001713,
+      "sigma_used_8bit": 0.2241060560001713,
+      "residual_rms_8bit": 0.053757375814173884,
+      "seconds": 86.1032699160005
+    },
+    {
+      "image": "frame_000170.png",
+      "frame_index": 170,
+      "sigma_est_8bit": 0.2552178253004272,
+      "sigma_used_8bit": 0.2552178253004272,
+      "residual_rms_8bit": 0.06404447119472834,
+      "seconds": 78.67277541699968
+    },
+    {
+      "image": "frame_000180.png",
+      "frame_index": 180,
+      "sigma_est_8bit": 0.27231091922666756,
+      "sigma_used_8bit": 0.27231091922666756,
+      "residual_rms_8bit": 0.062117032792683366,
+      "seconds": 79.5734309999998
+    },
+    {
+      "image": "frame_000190.png",
+      "frame_index": 190,
+      "sigma_est_8bit": 0.3186845266747432,
+      "sigma_used_8bit": 0.3186845266747432,
+      "residual_rms_8bit": 0.10050145458152424,
+      "seconds": 82.69534145800026
+    },
+    {
+      "image": "frame_000200.png",
+      "frame_index": 200,
+      "sigma_est_8bit": 0.3241446418798955,
+      "sigma_used_8bit": 0.3241446418798955,
+      "residual_rms_8bit": 0.10579621944805821,
+      "seconds": 83.21374800000012
+    },
+    {
+      "image": "frame_000210.png",
+      "frame_index": 210,
+      "sigma_est_8bit": 0.3056294950213744,
+      "sigma_used_8bit": 0.3056294950213744,
+      "residual_rms_8bit": 0.0686491016753427,
+      "seconds": 93.96837887499987
+    },
+    {
+      "image": "frame_000220.png",
+      "frame_index": 220,
+      "sigma_est_8bit": 0.1936585200040479,
+      "sigma_used_8bit": 0.1936585200040479,
+      "residual_rms_8bit": 0.03797406466338603,
+      "seconds": 83.09852450000017
+    },
+    {
+      "image": "frame_000230.png",
+      "frame_index": 230,
+      "sigma_est_8bit": 0.20192540131922498,
+      "sigma_used_8bit": 0.20192540131922498,
+      "residual_rms_8bit": 0.04592367640158377,
+      "seconds": 85.37670962500033
+    },
+    {
+      "image": "frame_000240.png",
+      "frame_index": 240,
+      "sigma_est_8bit": 0.19365549400310725,
+      "sigma_used_8bit": 0.19365549400310725,
+      "residual_rms_8bit": 0.029999782520268806,
+      "seconds": 90.30538299999989
+    },
+    {
+      "image": "frame_000250.png",
+      "frame_index": 250,
+      "sigma_est_8bit": 0.20582475303195644,
+      "sigma_used_8bit": 0.20582475303195644,
+      "residual_rms_8bit": 0.045717675960671424,
+      "seconds": 97.02256520799983
+    },
+    {
+      "image": "frame_000260.png",
+      "frame_index": 260,
+      "sigma_est_8bit": 0.23208513078263052,
+      "sigma_used_8bit": 0.23208513078263052,
+      "residual_rms_8bit": 0.05647169295694628,
+      "seconds": 113.1439819999996
+    },
+    {
+      "image": "frame_000270.png",
+      "frame_index": 270,
+      "sigma_est_8bit": 0.23838863583897169,
+      "sigma_used_8bit": 0.23838863583897169,
+      "residual_rms_8bit": 0.04851180671925787,
+      "seconds": 128.0409562089999
+    },
+    {
+      "image": "frame_000280.png",
+      "frame_index": 280,
+      "sigma_est_8bit": 0.2509186436884569,
+      "sigma_used_8bit": 0.2509186436884569,
+      "residual_rms_8bit": 0.06601935639254006,
+      "seconds": 133.11999862499943
+    },
+    {
+      "image": "frame_000290.png",
+      "frame_index": 290,
+      "sigma_est_8bit": 0.24989824663868537,
+      "sigma_used_8bit": 0.24989824663868537,
+      "residual_rms_8bit": 0.06712043349219889,
+      "seconds": 116.29432045800058
+    },
+    {
+      "image": "frame_000300.png",
+      "frame_index": 300,
+      "sigma_est_8bit": 0.28852108166761364,
+      "sigma_used_8bit": 0.28852108166761364,
+      "residual_rms_8bit": 0.0642382014532159,
+      "seconds": 100.97724141700019
+    },
+    {
+      "image": "frame_000310.png",
+      "frame_index": 310,
+      "sigma_est_8bit": 0.33763851404543344,
+      "sigma_used_8bit": 0.33763851404543344,
+      "residual_rms_8bit": 0.11294685196388017,
+      "seconds": 92.89795958299965
+    },
+    {
+      "image": "frame_000320.png",
+      "frame_index": 320,
+      "sigma_est_8bit": 0.3653578590990395,
+      "sigma_used_8bit": 0.3653578590990395,
+      "residual_rms_8bit": 0.1341029693239698,
+      "seconds": 87.63998316699963
+    },
+    {
+      "image": "frame_000330.png",
+      "frame_index": 330,
+      "sigma_est_8bit": 0.34148066166996305,
+      "sigma_used_8bit": 0.34148066166996305,
+      "residual_rms_8bit": 0.08331252282144522,
+      "seconds": 94.7725435830007
+    },
+    {
+      "image": "frame_000340.png",
+      "frame_index": 340,
+      "sigma_est_8bit": 0.34611446836115184,
+      "sigma_used_8bit": 0.34611446836115184,
+      "residual_rms_8bit": 0.11162011287699201,
+      "seconds": 84.85874116700143
+    },
+    {
+      "image": "frame_000350.png",
+      "frame_index": 350,
+      "sigma_est_8bit": 0.2639001780133775,
+      "sigma_used_8bit": 0.2639001780133775,
+      "residual_rms_8bit": 0.06877813961814733,
+      "seconds": 86.71161874999962
+    },
+    {
+      "image": "frame_000360.png",
+      "frame_index": 360,
+      "sigma_est_8bit": 0.29062473725497084,
+      "sigma_used_8bit": 0.29062473725497084,
+      "residual_rms_8bit": 0.06868908710081793,
+      "seconds": 89.25437270799921
+    },
+    {
+      "image": "frame_000370.png",
+      "frame_index": 370,
+      "sigma_est_8bit": 0.34769708188984555,
+      "sigma_used_8bit": 0.34769708188984555,
+      "residual_rms_8bit": 0.11869455390191438,
+      "seconds": 85.26152391600044
+    },
+    {
+      "image": "frame_000380.png",
+      "frame_index": 380,
+      "sigma_est_8bit": 0.3547039347056507,
+      "sigma_used_8bit": 0.3547039347056507,
+      "residual_rms_8bit": 0.1256316422139997,
+      "seconds": 88.71512262499891
+    },
+    {
+      "image": "frame_000390.png",
+      "frame_index": 390,
+      "sigma_est_8bit": 0.3521511265352515,
+      "sigma_used_8bit": 0.3521511265352515,
+      "residual_rms_8bit": 0.08911345104371828,
+      "seconds": 90.804512875
+    },
+    {
+      "image": "frame_000400.png",
+      "frame_index": 400,
+      "sigma_est_8bit": 0.3564370159848042,
+      "sigma_used_8bit": 0.3564370159848042,
+      "residual_rms_8bit": 0.12362349713327231,
+      "seconds": 91.36228166699948
+    },
+    {
+      "image": "frame_000410.png",
+      "frame_index": 410,
+      "sigma_est_8bit": 0.33437800254363137,
+      "sigma_used_8bit": 0.33437800254363137,
+      "residual_rms_8bit": 0.11056680336641911,
+      "seconds": 85.79717004099984
+    },
+    {
+      "image": "frame_000420.png",
+      "frame_index": 420,
+      "sigma_est_8bit": 0.2960922408349382,
+      "sigma_used_8bit": 0.2960922408349382,
+      "residual_rms_8bit": 0.06996843561902948,
+      "seconds": 85.78407812499972
+    },
+    {
+      "image": "frame_000430.png",
+      "frame_index": 430,
+      "sigma_est_8bit": 0.2844076672029952,
+      "sigma_used_8bit": 0.2844076672029952,
+      "residual_rms_8bit": 0.08239095933315886,
+      "seconds": 85.0861185419999
+    },
+    {
+      "image": "frame_000440.png",
+      "frame_index": 440,
+      "sigma_est_8bit": 0.24793397235401304,
+      "sigma_used_8bit": 0.24793397235401304,
+      "residual_rms_8bit": 0.06663928614987351,
+      "seconds": 85.4309443330003
+    },
+    {
+      "image": "frame_000450.png",
+      "frame_index": 450,
+      "sigma_est_8bit": 0.28540662086029944,
+      "sigma_used_8bit": 0.28540662086029944,
+      "residual_rms_8bit": 0.06300068094050619,
+      "seconds": 93.74894300000051
+    },
+    {
+      "image": "frame_000460.png",
+      "frame_index": 460,
+      "sigma_est_8bit": 0.3082374632938515,
+      "sigma_used_8bit": 0.3082374632938515,
+      "residual_rms_8bit": 0.0947339333691064,
+      "seconds": 86.13301016699916
+    },
+    {
+      "image": "frame_000470.png",
+      "frame_index": 470,
+      "sigma_est_8bit": 0.30482986279064933,
+      "sigma_used_8bit": 0.30482986279064933,
+      "residual_rms_8bit": 0.09538312311935315,
+      "seconds": 100.29195829200034
+    },
+    {
+      "image": "frame_000480.png",
+      "frame_index": 480,
+      "sigma_est_8bit": 0.2536904850089053,
+      "sigma_used_8bit": 0.2536904850089053,
+      "residual_rms_8bit": 0.05113887948116117,
+      "seconds": 92.50464566700066
+    },
+    {
+      "image": "frame_000490.png",
+      "frame_index": 490,
+      "sigma_est_8bit": 0.27338393131702665,
+      "sigma_used_8bit": 0.27338393131702665,
+      "residual_rms_8bit": 0.07582268091519906,
+      "seconds": 105.31828737500109
+    },
+    {
+      "image": "frame_000500.png",
+      "frame_index": 500,
+      "sigma_est_8bit": 0.29257810448703075,
+      "sigma_used_8bit": 0.29257810448703075,
+      "residual_rms_8bit": 0.0861190184606242,
+      "seconds": 91.17071245800071
+    },
+    {
+      "image": "frame_000510.png",
+      "frame_index": 510,
+      "sigma_est_8bit": 0.32808235902131194,
+      "sigma_used_8bit": 0.32808235902131194,
+      "residual_rms_8bit": 0.07842639607370602,
+      "seconds": 89.98641829199914
+    },
+    {
+      "image": "frame_000520.png",
+      "frame_index": 520,
+      "sigma_est_8bit": 0.27965507414839,
+      "sigma_used_8bit": 0.27965507414839,
+      "residual_rms_8bit": 0.07599504813279358,
+      "seconds": 94.99196499999925
+    },
+    {
+      "image": "frame_000530.png",
+      "frame_index": 530,
+      "sigma_est_8bit": 0.3189935641537658,
+      "sigma_used_8bit": 0.3189935641537658,
+      "residual_rms_8bit": 0.0999074202745272,
+      "seconds": 87.9197605419995
+    },
+    {
+      "image": "frame_000540.png",
+      "frame_index": 540,
+      "sigma_est_8bit": 0.30358522496816764,
+      "sigma_used_8bit": 0.30358522496816764,
+      "residual_rms_8bit": 0.07299531638830377,
+      "seconds": 78.75500850000026
+    },
+    {
+      "image": "frame_000550.png",
+      "frame_index": 550,
+      "sigma_est_8bit": 0.3229338987681467,
+      "sigma_used_8bit": 0.3229338987681467,
+      "residual_rms_8bit": 0.10252026242236609,
+      "seconds": 78.694063500001
+    },
+    {
+      "image": "frame_000560.png",
+      "frame_index": 560,
+      "sigma_est_8bit": 0.37147807133840516,
+      "sigma_used_8bit": 0.37147807133840516,
+      "residual_rms_8bit": 0.1353208613256973,
+      "seconds": 81.26129154099908
+    },
+    {
+      "image": "frame_000570.png",
+      "frame_index": 570,
+      "sigma_est_8bit": 0.3648790709735849,
+      "sigma_used_8bit": 0.3648790709735849,
+      "residual_rms_8bit": 0.09304598028122882,
+      "seconds": 78.0644950829992
+    },
+    {
+      "image": "frame_000580.png",
+      "frame_index": 580,
+      "sigma_est_8bit": 0.3314029121326874,
+      "sigma_used_8bit": 0.3314029121326874,
+      "residual_rms_8bit": 0.10010604971397602,
+      "seconds": 78.09030941700075
+    },
+    {
+      "image": "frame_000590.png",
+      "frame_index": 590,
+      "sigma_est_8bit": 0.3061478132073432,
+      "sigma_used_8bit": 0.3061478132073432,
+      "residual_rms_8bit": 0.09081008573247296,
+      "seconds": 85.79327579200071
+    },
+    {
+      "image": "frame_000600.png",
+      "frame_index": 600,
+      "sigma_est_8bit": 0.3177666310327188,
+      "sigma_used_8bit": 0.3177666310327188,
+      "residual_rms_8bit": 0.08121830787044398,
+      "seconds": 91.96527137500016
+    },
+    {
+      "image": "frame_000610.png",
+      "frame_index": 610,
+      "sigma_est_8bit": 0.2897047703816502,
+      "sigma_used_8bit": 0.2897047703816502,
+      "residual_rms_8bit": 0.08580529186261039,
+      "seconds": 82.57337091699992
+    },
+    {
+      "image": "frame_000620.png",
+      "frame_index": 620,
+      "sigma_est_8bit": 0.2981486933795664,
+      "sigma_used_8bit": 0.2981486933795664,
+      "residual_rms_8bit": 0.09348940977925024,
+      "seconds": 81.53955533299995
+    }
+  ],
+  "total_seconds": 5840.157728623998
+}

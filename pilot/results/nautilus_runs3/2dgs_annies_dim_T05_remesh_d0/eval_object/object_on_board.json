@@ -1,0 +1,23 @@
+{
+  "mesh": "pilot/results/nautilus_runs3/2dgs_annies_dim_T05_remesh_d0/model/train/ours_30000/fuse_post.ply",
+  "faces": 1429198,
+  "surface_samples": 2000000,
+  "seed": 1234,
+  "object_min_mm": 8.0,
+  "footprint_margin_mm": 10.0,
+  "band_mm": 20.0,
+  "object": null,
+  "board": {
+    "scored_samples": 56868,
+    "masked_footprint_fraction_of_board": 0.0,
+    "coverage_fraction_outside_footprint": 0.999224405377456,
+    "rms_mm": 9.584934156941557,
+    "median_abs_mm": 4.2918364058590965,
+    "p95_abs_mm": 18.190983021178504,
+    "fraction_within_mm": {
+      "1": 0.0,
+      "2": 0.027959485123443765,
+      "5": 0.5677885629879722
+    }
+  }
+}

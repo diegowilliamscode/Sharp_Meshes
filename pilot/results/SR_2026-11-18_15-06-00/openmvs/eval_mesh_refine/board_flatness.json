@@ -1,0 +1,32 @@
+{
+  "mesh": "pilot/results/SR_2026-11-18_15-06-00/openmvs/scene_dense_mesh_refine.ply",
+  "vertices": 21538,
+  "faces": 42776,
+  "surface_samples": 2000000,
+  "seed": 1234,
+  "band_mm": 20.0,
+  "board_hull_area_cm2": 310.1008206327598,
+  "in_hull_samples": 132587,
+  "scored_samples": 132587,
+  "in_hull_outside_band_fraction": 0.0,
+  "coverage_fraction_2mm_cells": 1.0,
+  "signed_mean_mm": -0.3251861318880125,
+  "median_abs_mm": 0.4976572977023535,
+  "rms_mm": 0.6691047981178184,
+  "p95_abs_mm": 1.2789661051577634,
+  "fraction_within_mm": {
+    "1": 0.8804030561065564,
+    "2": 0.9991854405032168,
+    "5": 1.0
+  },
+  "corner_to_mesh_mm": {
+    "mean": 0.5547032427426555,
+    "median": 0.5087772455004759,
+    "max": 1.1078608387660063
+  },
+  "reference": {
+    "source": "pilot/results/SR_2026-11-18_15-06-00/metric/scale.json",
+    "corner_plane_rms_mm": 0.381870428253617,
+    "note": "Plane and hull from triangulated marker corners in the same metric frame; assumes the printed board was flat. Corner-to-mesh distance uses nearest surface sample."
+  }
+}

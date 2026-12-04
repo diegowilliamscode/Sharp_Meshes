@@ -1,0 +1,3 @@
+{"setup_seconds": 20, "train_seconds": 1105, "mesh_seconds": 147,
+ "peak_gpu_mem_mib": "4273", "eval_holdout": 1, "depth_trunc_m": 1.0, "voxel_size_m": 0.002, "sdf_trunc_m": 0.01,
+ "input": "/data/sharp_meshes/scenes/data/annies_dim_T05", "commit": "f3e3b9fa67bbd1c75e05167ff37391d8dab2a678"}

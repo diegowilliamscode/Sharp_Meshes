@@ -1,0 +1,59 @@
+[
+  {
+    "scene": "group2",
+    "pass": "T04",
+    "chain": "bm3d",
+    "id": "group2.T04.bm3d.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/restoration.json'; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group2/T04/session /data/sharp_meshes/heldout_20261202/group2/T04/variants/bm3d/images /data/sharp_meshes/heldout_20261202/group2/T04/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/e2e/colmap /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group2/T04/recon/bm3d/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T04",
+      "chain": "bm3d",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T08",
+    "chain": "bm3d",
+    "id": "group2.T08.bm3d.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/restoration.json'; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group2/T08/session /data/sharp_meshes/heldout_20261202/group2/T08/variants/bm3d/images /data/sharp_meshes/heldout_20261202/group2/T08/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/e2e/colmap /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group2/T08/recon/bm3d/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T08",
+      "chain": "bm3d",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T30",
+    "chain": "bm3d",
+    "id": "group2.T30.bm3d.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/restoration.json'; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group2/T30/session /data/sharp_meshes/heldout_20261202/group2/T30/variants/bm3d/images /data/sharp_meshes/heldout_20261202/group2/T30/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/e2e/colmap /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group2/T30/recon/bm3d/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T30",
+      "chain": "bm3d",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

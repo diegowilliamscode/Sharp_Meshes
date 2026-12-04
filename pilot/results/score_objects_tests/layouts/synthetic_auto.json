@@ -1,0 +1,79 @@
+{
+ "match_radius_mm": 40,
+ "objects": [
+  {
+   "name": "golf_ball",
+   "reference": {
+    "type": "sphere",
+    "diameter_mm": 42.67
+   }
+  },
+  {
+   "name": "cube",
+   "reference": {
+    "type": "box",
+    "dims_mm": [
+     40,
+     40,
+     40
+    ]
+   }
+  },
+  {
+   "name": "box",
+   "reference": {
+    "type": "box",
+    "dims_mm": [
+     30,
+     70,
+     25
+    ]
+   }
+  },
+  {
+   "name": "can",
+   "reference": {
+    "type": "cylinder",
+    "diameter_mm": 40,
+    "height_mm": 60
+   }
+  },
+  {
+   "name": "lying_cyl",
+   "reference": {
+    "type": "cylinder",
+    "diameter_mm": 20,
+    "height_mm": 60,
+    "lying": true
+   }
+  },
+  {
+   "name": "die",
+   "reference": {
+    "type": "box",
+    "dims_mm": [
+     16,
+     16,
+     16
+    ]
+   }
+  },
+  {
+   "name": "prism",
+   "reference": {
+    "type": "mesh",
+    "path": "../synthetic_inputs/prism_mm_yup.ply",
+    "units": "mm",
+    "up_axis": "+y"
+   }
+  },
+  {
+   "name": "missing_object",
+   "reference": {
+    "type": "sphere",
+    "diameter_mm": 73
+   }
+  }
+ ],
+ "note": "synthetic layout with all positions removed: tests size-based matching"
+}

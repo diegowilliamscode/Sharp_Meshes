@@ -1,0 +1,32 @@
+{
+  "mesh": "pilot/results/nautilus_runs3/2dgs_laptop_nafnet_reds_fixed/model/train/ours_30000/fuse_post.ply",
+  "vertices": 522753,
+  "faces": 1005827,
+  "surface_samples": 2000000,
+  "seed": 1234,
+  "band_mm": 20.0,
+  "board_hull_area_cm2": 310.1008206327598,
+  "in_hull_samples": 46712,
+  "scored_samples": 46712,
+  "in_hull_outside_band_fraction": 0.0,
+  "coverage_fraction_2mm_cells": 0.9997419354838709,
+  "signed_mean_mm": -1.595843249237811,
+  "median_abs_mm": 1.6966949293731424,
+  "rms_mm": 1.8783107741316813,
+  "p95_abs_mm": 2.550169857889777,
+  "fraction_within_mm": {
+    "1": 0.04395016269909231,
+    "2": 0.7202646001027573,
+    "5": 0.9943697550950505
+  },
+  "corner_to_mesh_mm": {
+    "mean": 1.8710232603307326,
+    "median": 1.938865483617485,
+    "max": 2.402267490621016
+  },
+  "reference": {
+    "source": "pilot/results/SR_2026-11-18_15-06-00/metric/scale.json",
+    "corner_plane_rms_mm": 0.381870428253617,
+    "note": "Plane and hull from triangulated marker corners in the same metric frame; assumes the printed board was flat. Corner-to-mesh distance uses nearest surface sample."
+  }
+}

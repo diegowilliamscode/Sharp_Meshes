@@ -1,0 +1,82 @@
+[
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "bm3d",
+    "after": null,
+    "id": "group1.8ms_run2.bm3d.merge",
+    "kind": "merge",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/restore_bm3d.py /data/sharp_meshes/heldout_20261202/group1/8ms_run2/session /data/sharp_meshes/heldout_20261202/group1/8ms_run2/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d --merge",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "merge",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "T04",
+    "chain": "bm3d",
+    "after": null,
+    "id": "group1.T04.bm3d.merge",
+    "kind": "merge",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/T04/variants/bm3d/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/restore_bm3d.py /data/sharp_meshes/heldout_20261202/group1/T04/session /data/sharp_meshes/heldout_20261202/group1/T04/colmap /data/sharp_meshes/heldout_20261202/group1/T04/variants/bm3d --merge",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "T04",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "merge",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "T30",
+    "chain": "bm3d",
+    "after": null,
+    "id": "group1.T30.bm3d.merge",
+    "kind": "merge",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/T30/variants/bm3d/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/restore_bm3d.py /data/sharp_meshes/heldout_20261202/group1/T30/session /data/sharp_meshes/heldout_20261202/group1/T30/colmap /data/sharp_meshes/heldout_20261202/group1/T30/variants/bm3d --merge",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "T30",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "merge",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "dim_8ms_1600",
+    "chain": "bm3d",
+    "after": null,
+    "id": "group1.dim_8ms_1600.bm3d.merge",
+    "kind": "merge",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/dim_8ms_1600/variants/bm3d/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/restore_bm3d.py /data/sharp_meshes/heldout_20261202/group1/dim_8ms_1600/session /data/sharp_meshes/heldout_20261202/group1/dim_8ms_1600/colmap /data/sharp_meshes/heldout_20261202/group1/dim_8ms_1600/variants/bm3d --merge",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "dim_8ms_1600",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "merge",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

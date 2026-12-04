@@ -1,0 +1,82 @@
+[
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "rltv+bm3d",
+    "after": "rltv",
+    "id": "group1.8ms_run1.rltv+bm3d.merge",
+    "kind": "merge",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+bm3d/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/restore_bm3d.py /data/sharp_meshes/heldout_20261202/group1/8ms_run1/session /data/sharp_meshes/heldout_20261202/group1/8ms_run1/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+bm3d --merge",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "rltv+bm3d",
+      "pose_mode": "fixed",
+      "backend": "merge",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "gopro+bm3d",
+    "after": "gopro",
+    "id": "group1.8ms_run1.gopro+bm3d.merge",
+    "kind": "merge",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+bm3d/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/restore_bm3d.py /data/sharp_meshes/heldout_20261202/group1/8ms_run1/session /data/sharp_meshes/heldout_20261202/group1/8ms_run1/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+bm3d --merge",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "gopro+bm3d",
+      "pose_mode": "fixed",
+      "backend": "merge",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "rltv+bm3d",
+    "after": "rltv",
+    "id": "group1.8ms_run2.rltv+bm3d.merge",
+    "kind": "merge",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+bm3d/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/restore_bm3d.py /data/sharp_meshes/heldout_20261202/group1/8ms_run2/session /data/sharp_meshes/heldout_20261202/group1/8ms_run2/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+bm3d --merge",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "rltv+bm3d",
+      "pose_mode": "fixed",
+      "backend": "merge",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "gopro+bm3d",
+    "after": "gopro",
+    "id": "group1.8ms_run2.gopro+bm3d.merge",
+    "kind": "merge",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+bm3d/restoration.json",
+    "cmd": "/data/sharp_meshes/heldout_20261202/envs/py/bin/python -u /data/sharp_meshes/heldout_20261202/code/pilot/restore_bm3d.py /data/sharp_meshes/heldout_20261202/group1/8ms_run2/session /data/sharp_meshes/heldout_20261202/group1/8ms_run2/colmap /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+bm3d --merge",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "gopro+bm3d",
+      "pose_mode": "fixed",
+      "backend": "merge",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

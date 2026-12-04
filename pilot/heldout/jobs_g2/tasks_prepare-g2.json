@@ -1,0 +1,116 @@
+[
+  {
+    "id": "group2.T02.prepare",
+    "kind": "prepare",
+    "device": "cpu4",
+    "scene": "group2",
+    "pass": "T02",
+    "chain": "original",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T02/decoded/decode.json",
+    "cmd": "set -euo pipefail; command -v ffprobe > /dev/null || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg > /dev/null; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && export MPLCONFIGDIR=/tmp/mpl OMP_NUM_THREADS=4 && { test -s /data/sharp_meshes/heldout_20261202/group2/T02/check/quality.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u check_recording.py /data/sharp_meshes/heldout_20261202/group2/T02/session /data/sharp_meshes/heldout_20261202/group2/T02/check; } && { test -s /data/sharp_meshes/heldout_20261202/group2/T02/colmap/reconstruction.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u reconstruct_pilot.py /data/sharp_meshes/heldout_20261202/group2/T02/session /data/sharp_meshes/heldout_20261202/group2/T02/colmap; } && { test -s /data/sharp_meshes/heldout_20261202/group2/T02/metric/scale.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/T02/colmap /data/sharp_meshes/heldout_20261202/group2/T02/metric --marker-side-mm 42; } && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u decode_frames.py /data/sharp_meshes/heldout_20261202/group2/T02/session /data/sharp_meshes/heldout_20261202/group2/T02/colmap /data/sharp_meshes/heldout_20261202/group2/T02/decoded",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T02",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "prepare",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "id": "group2.T04.prepare",
+    "kind": "prepare",
+    "device": "cpu4",
+    "scene": "group2",
+    "pass": "T04",
+    "chain": "original",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T04/decoded/decode.json",
+    "cmd": "set -euo pipefail; command -v ffprobe > /dev/null || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg > /dev/null; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && export MPLCONFIGDIR=/tmp/mpl OMP_NUM_THREADS=4 && { test -s /data/sharp_meshes/heldout_20261202/group2/T04/check/quality.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u check_recording.py /data/sharp_meshes/heldout_20261202/group2/T04/session /data/sharp_meshes/heldout_20261202/group2/T04/check; } && { test -s /data/sharp_meshes/heldout_20261202/group2/T04/colmap/reconstruction.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u reconstruct_pilot.py /data/sharp_meshes/heldout_20261202/group2/T04/session /data/sharp_meshes/heldout_20261202/group2/T04/colmap; } && { test -s /data/sharp_meshes/heldout_20261202/group2/T04/metric/scale.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/T04/colmap /data/sharp_meshes/heldout_20261202/group2/T04/metric --marker-side-mm 42; } && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u decode_frames.py /data/sharp_meshes/heldout_20261202/group2/T04/session /data/sharp_meshes/heldout_20261202/group2/T04/colmap /data/sharp_meshes/heldout_20261202/group2/T04/decoded",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T04",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "prepare",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "id": "group2.T08.prepare",
+    "kind": "prepare",
+    "device": "cpu4",
+    "scene": "group2",
+    "pass": "T08",
+    "chain": "original",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T08/decoded/decode.json",
+    "cmd": "set -euo pipefail; command -v ffprobe > /dev/null || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg > /dev/null; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && export MPLCONFIGDIR=/tmp/mpl OMP_NUM_THREADS=4 && { test -s /data/sharp_meshes/heldout_20261202/group2/T08/check/quality.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u check_recording.py /data/sharp_meshes/heldout_20261202/group2/T08/session /data/sharp_meshes/heldout_20261202/group2/T08/check; } && { test -s /data/sharp_meshes/heldout_20261202/group2/T08/colmap/reconstruction.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u reconstruct_pilot.py /data/sharp_meshes/heldout_20261202/group2/T08/session /data/sharp_meshes/heldout_20261202/group2/T08/colmap; } && { test -s /data/sharp_meshes/heldout_20261202/group2/T08/metric/scale.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/T08/colmap /data/sharp_meshes/heldout_20261202/group2/T08/metric --marker-side-mm 42; } && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u decode_frames.py /data/sharp_meshes/heldout_20261202/group2/T08/session /data/sharp_meshes/heldout_20261202/group2/T08/colmap /data/sharp_meshes/heldout_20261202/group2/T08/decoded",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T08",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "prepare",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "id": "group2.T16.prepare",
+    "kind": "prepare",
+    "device": "cpu4",
+    "scene": "group2",
+    "pass": "T16",
+    "chain": "original",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T16/decoded/decode.json",
+    "cmd": "set -euo pipefail; command -v ffprobe > /dev/null || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg > /dev/null; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && export MPLCONFIGDIR=/tmp/mpl OMP_NUM_THREADS=4 && { test -s /data/sharp_meshes/heldout_20261202/group2/T16/check/quality.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u check_recording.py /data/sharp_meshes/heldout_20261202/group2/T16/session /data/sharp_meshes/heldout_20261202/group2/T16/check; } && { test -s /data/sharp_meshes/heldout_20261202/group2/T16/colmap/reconstruction.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u reconstruct_pilot.py /data/sharp_meshes/heldout_20261202/group2/T16/session /data/sharp_meshes/heldout_20261202/group2/T16/colmap; } && { test -s /data/sharp_meshes/heldout_20261202/group2/T16/metric/scale.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/T16/colmap /data/sharp_meshes/heldout_20261202/group2/T16/metric --marker-side-mm 42; } && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u decode_frames.py /data/sharp_meshes/heldout_20261202/group2/T16/session /data/sharp_meshes/heldout_20261202/group2/T16/colmap /data/sharp_meshes/heldout_20261202/group2/T16/decoded",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T16",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "prepare",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "id": "group2.T30.prepare",
+    "kind": "prepare",
+    "device": "cpu4",
+    "scene": "group2",
+    "pass": "T30",
+    "chain": "original",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T30/decoded/decode.json",
+    "cmd": "set -euo pipefail; command -v ffprobe > /dev/null || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg > /dev/null; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && export MPLCONFIGDIR=/tmp/mpl OMP_NUM_THREADS=4 && { test -s /data/sharp_meshes/heldout_20261202/group2/T30/check/quality.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u check_recording.py /data/sharp_meshes/heldout_20261202/group2/T30/session /data/sharp_meshes/heldout_20261202/group2/T30/check; } && { test -s /data/sharp_meshes/heldout_20261202/group2/T30/colmap/reconstruction.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u reconstruct_pilot.py /data/sharp_meshes/heldout_20261202/group2/T30/session /data/sharp_meshes/heldout_20261202/group2/T30/colmap; } && { test -s /data/sharp_meshes/heldout_20261202/group2/T30/metric/scale.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/T30/colmap /data/sharp_meshes/heldout_20261202/group2/T30/metric --marker-side-mm 42; } && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u decode_frames.py /data/sharp_meshes/heldout_20261202/group2/T30/session /data/sharp_meshes/heldout_20261202/group2/T30/colmap /data/sharp_meshes/heldout_20261202/group2/T30/decoded",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T30",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "prepare",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "id": "group2.4ms_400_long.prepare",
+    "kind": "prepare",
+    "device": "cpu4",
+    "scene": "group2",
+    "pass": "4ms_400_long",
+    "chain": "original",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/4ms_400_long/decoded/decode.json",
+    "cmd": "set -euo pipefail; command -v ffprobe > /dev/null || { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg > /dev/null; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && export MPLCONFIGDIR=/tmp/mpl OMP_NUM_THREADS=4 && { test -s /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/check/quality.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u check_recording.py /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/session /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/check; } && { test -s /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/colmap/reconstruction.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u reconstruct_pilot.py /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/session /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/colmap; } && { test -s /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/metric/scale.json || /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/colmap /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/metric --marker-side-mm 42; } && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u decode_frames.py /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/session /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/colmap /data/sharp_meshes/heldout_20261202/group2/4ms_400_long/decoded",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "4ms_400_long",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "prepare",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

@@ -1,0 +1,1191 @@
+{
+  "inputs": {
+    "mesh": "pilot/results/score_objects_tests/group1/meshes/dim_8ms_1600/original/gs3d/mesh/fuse_opaque_post.ply",
+    "scale_json": "pilot/results/score_objects_tests/group1/metric/dim_8ms_1600/scale.json",
+    "model": "pilot/results/score_objects_tests/group1/metric/dim_8ms_1600/sparse/0",
+    "layout": "pilot/results/score_objects_tests/group1/layout_scene1.json",
+    "layout_content": {
+      "note": "Held-out scene 1 (group1 / scene A). Sizes are nominal web values, not caliper measurements. Positions (board frame: +u marker 0->2, +v marker 0->1, mm from the board centre) read off the 8ms_run2 sparse SfM points (sparse_preview_8ms_run2.png); remove uv_mm from an object to fall back to size+fit matching.",
+      "auto_max_cost": 0.4,
+      "objects": [
+        {
+          "name": "baseball",
+          "reference": {
+            "type": "sphere",
+            "diameter_mm": 73.8
+          },
+          "source": "Rawlings Official League (ROLB): regulation circumference 9-9.25 in (229-235 mm), i.e. diameter 72.8-74.8 mm; midpoint 9.125 in -> 73.8 mm. Seams/leather make it not a perfect sphere.",
+          "uv_mm": [
+            73,
+            4
+          ]
+        },
+        {
+          "name": "rubiks_cube",
+          "reference": {
+            "type": "box",
+            "dims_mm": [
+              57.0,
+              57.0,
+              57.0
+            ]
+          },
+          "source": "standard Rubik's 3x3: 5.7 cm per side (Rubik's wiki; some listings say 5.6 cm). Rounded edges + stickers.",
+          "uv_mm": [
+            -18,
+            0
+          ]
+        },
+        {
+          "name": "golf_ball",
+          "reference": {
+            "type": "sphere",
+            "diameter_mm": 42.67
+          },
+          "source": "yellow golf ball, also on the board: USGA minimum diameter 1.68 in = 42.67 mm. Dimples make the surface read slightly small.",
+          "uv_mm": [
+            -88,
+            -3
+          ]
+        },
+        {
+          "name": "die_1",
+          "reference": {
+            "type": "box",
+            "dims_mm": [
+              16.0,
+              16.0,
+              16.0
+            ]
+          },
+          "source": "Bicycle dice: 16 mm, corners slightly rounded",
+          "uv_mm": [
+            -8,
+            -87
+          ]
+        },
+        {
+          "name": "die_2",
+          "reference": {
+            "type": "box",
+            "dims_mm": [
+              16.0,
+              16.0,
+              16.0
+            ]
+          },
+          "source": "Bicycle dice: 16 mm, corners slightly rounded",
+          "uv_mm": [
+            -1,
+            81
+          ]
+        }
+      ],
+      "match_radius_mm": 25
+    },
+    "faces": 1227419
+  },
+  "config": {
+    "mesh": "pilot/results/score_objects_tests/group1/meshes/dim_8ms_1600/original/gs3d/mesh/fuse_opaque_post.ply",
+    "scale_json": "pilot/results/score_objects_tests/group1/metric/dim_8ms_1600/scale.json",
+    "model": "pilot/results/score_objects_tests/group1/metric/dim_8ms_1600/sparse/0",
+    "layout": "pilot/results/score_objects_tests/group1/layout_scene1.json",
+    "out_dir": "pilot/results/score_objects_tests/group1/runs_v2/dim__original__gs3d_tsdf_opaque",
+    "samples": 2000000,
+    "seed": 1234,
+    "min_height_mm": 2.0,
+    "noise_k": 1.5,
+    "max_height_mm": 400.0,
+    "contact_mm": 3.0,
+    "region_margin_mm": 30.0,
+    "cell_mm": 2.0,
+    "min_cell_samples": 2,
+    "min_area_mm2": 100.0,
+    "board_band_mm": 20.0,
+    "ground_mm": 10.0,
+    "no_floater_filter": false,
+    "min_peak_mm": 6.0,
+    "yaw_step_deg": 5.0,
+    "icp_iters": 60,
+    "icp_points": 60000,
+    "trim_floor_mm": 1.5,
+    "ref_density": 10.0,
+    "neighbourhood_mm": 10.0,
+    "max_object_samples": 500000,
+    "fscore_mm": [
+      2.0,
+      5.0
+    ],
+    "no_visibility": false,
+    "vis_scale": 0.5,
+    "vis_tol_mm": 3.0,
+    "min_views": 1,
+    "clim_mm": 5.0
+  },
+  "board_frame": {
+    "origin_world_m": [
+      -0.0025358946865814812,
+      0.07726783112660099,
+      0.15774126044343706
+    ],
+    "axes_world_rows_u_v_normal": [
+      [
+        -0.9960508222833112,
+        -0.053926094203578356,
+        -0.07053180695747706
+      ],
+      [
+        0.03051565478193109,
+        0.5380815313234686,
+        -0.842340228447996
+      ],
+      [
+        0.08337598120544085,
+        -0.8411660014601985,
+        -0.5343109616557496
+      ]
+    ],
+    "u_anchor": "marker 0 -> marker 2",
+    "marker_centres_uv_mm": {
+      "0": [
+        -66.58270382295136,
+        -66.30164662664336
+      ],
+      "1": [
+        -67.41005412155128,
+        66.09760332938696
+      ],
+      "2": [
+        66.7595331198154,
+        -66.30164662664336
+      ],
+      "3": [
+        67.23322482468721,
+        66.50568992389971
+      ]
+    },
+    "object_on_board_svd_frame_det": 1.0000000000000007,
+    "note": "Layout positions are in this frame: origin = mean of the 16 marker corners, +u from marker 0 toward marker 2, +v = normal x u, +h toward the cameras."
+  },
+  "reconstructed_board": {
+    "fitted": true,
+    "offset_at_centre_mm": 3.7034826138615955,
+    "tilt_deg": 0.774034216663012,
+    "inlier_fraction": 0.8075027295180148,
+    "inlier_rms_mm": 3.2585953739367306,
+    "samples": 94339,
+    "note": "robust plane through reconstructed samples within +-band of the marker plane; segmentation, the reconstruction's contact cut and the floating rule use heights above this plane, references rest on the marker plane",
+    "segmentation_height_mm": 4.887893060905096,
+    "min_peak_mm": 6.887893060905096,
+    "segmentation_samples_dropped_as_ungrounded": 0
+  },
+  "clusters": [
+    {
+      "id": 0,
+      "centroid_uv_mm": [
+        -102.82452858823328,
+        -7.827852768871015
+      ],
+      "area_mm2": 1260.0,
+      "peak_height_mm": 38.93290009056066,
+      "peak_p995_mm": 42.01388502736827,
+      "assigned_to": [
+        "golf_ball"
+      ]
+    },
+    {
+      "id": 1,
+      "centroid_uv_mm": [
+        -108.23354601933656,
+        64.24325444702147
+      ],
+      "area_mm2": 1304.0,
+      "peak_height_mm": 10.138264362168668,
+      "peak_p995_mm": 14.56098063668566,
+      "assigned_to": []
+    },
+    {
+      "id": 2,
+      "centroid_uv_mm": [
+        -17.98237468025658,
+        -1.2047665723670962
+      ],
+      "area_mm2": 3792.0,
+      "peak_height_mm": 56.26201943903601,
+      "peak_p995_mm": 59.49715729986273,
+      "assigned_to": [
+        "rubiks_cube"
+      ]
+    },
+    {
+      "id": 3,
+      "centroid_uv_mm": [
+        -8.015950405186995,
+        -86.5638203473918
+      ],
+      "area_mm2": 376.0,
+      "peak_height_mm": 13.5877964596411,
+      "peak_p995_mm": 16.02184214310764,
+      "assigned_to": [
+        "die_1"
+      ]
+    },
+    {
+      "id": 4,
+      "centroid_uv_mm": [
+        -0.8462157649766222,
+        78.58798457730342
+      ],
+      "area_mm2": 356.0,
+      "peak_height_mm": 12.63487045312421,
+      "peak_p995_mm": 17.27753235789285,
+      "assigned_to": [
+        "die_2"
+      ]
+    },
+    {
+      "id": 5,
+      "centroid_uv_mm": [
+        78.2557307455472,
+        12.673488612752058
+      ],
+      "area_mm2": 5680.0,
+      "peak_height_mm": 68.91405896461498,
+      "peak_p995_mm": 72.06815859257539,
+      "assigned_to": [
+        "baseball"
+      ]
+    }
+  ],
+  "scorer_version": "2026-12-03 sphere-shell",
+  "objects": [
+    {
+      "name": "baseball",
+      "reference": {
+        "type": "sphere",
+        "diameter_mm": 73.8
+      },
+      "align": "yaw",
+      "expected_uv_mm": [
+        73.0,
+        4.0
+      ],
+      "match": {
+        "mode": "position"
+      },
+      "cluster_id": 5,
+      "status": "detected",
+      "alignment": {
+        "yaw_search_best_deg": 0.0,
+        "yaw_search_cost_mm": 2.4729504052295104,
+        "yaw_search": [
+          [
+            0.0,
+            2.4729504052295104
+          ]
+        ],
+        "dofs": [
+          "tu",
+          "tv"
+        ],
+        "stages": {
+          "yaw_plane": {
+            "iterations": 17,
+            "inliers": 16625,
+            "trim_threshold_mm": 1.6984415483309772,
+            "median_pair_distance_mm": 0.5661471827769924
+          }
+        },
+        "final_yaw_deg": 0.0,
+        "translation_mm": [
+          72.03906952118771,
+          5.1794208199669045,
+          0.0
+        ],
+        "T_board_from_model": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.07203906952118772
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.005179420819966905
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "dense_reference_samples": 171092,
+        "icp_points": 28588
+      },
+      "initial_centre_uv_mm": [
+        78.2557307455472,
+        12.673488612752058
+      ],
+      "metrics": {
+        "samples_each": 27891,
+        "object_samples_before_cap": 27891,
+        "chamfer_mm": 3.5409733642854015,
+        "recon_to_ref_mean_mm": 5.92183406994625,
+        "ref_to_recon_mean_mm": 1.160112658624553,
+        "recon_to_ref_median_mm": 1.1829714312883035,
+        "ref_to_recon_median_mm": 0.6841744410212138,
+        "recon_to_ref_signed_mean_mm": -3.897229682619678,
+        "fscore": {
+          "2.0": {
+            "precision": 0.622566419275035,
+            "recall": 0.8710695206338962,
+            "fscore": 0.7261456663043748
+          },
+          "5.0": {
+            "precision": 0.6760245240400129,
+            "recall": 0.9588039152414758,
+            "fscore": 0.7929577744973584
+          }
+        },
+        "normal_consistency": 0.8669166282777715,
+        "normal_consistency_recon_to_ref": 0.8072920350364978,
+        "normal_consistency_ref_to_recon": 0.9265412215190452,
+        "reference_visible_fraction_above_contact": 0.9740097646929261,
+        "floating": {
+          "floating_area_fraction": 0.0,
+          "floating_area_mm2": 0.0,
+          "area_above_contact_mm2": 22503.671942122848,
+          "components": 1,
+          "floating_components": 0,
+          "rule": "faces with centroid in the reference bounding box grown by --neighbourhood-mm (down to -neighbourhood below the board), minus faces above the contact height in cells of other labelled objects; vertex-connected components; a component is supported if it has a face at or below the contact height or is the largest component above it; fraction = unsupported area above the contact height / all area above the contact height"
+        }
+      },
+      "dimensions": {
+        "diameter_mm": 74.5521006027424,
+        "nominal_diameter_mm": 73.8,
+        "diameter_error_mm": 0.7521006027424022,
+        "centre_height_mm": 35.80017492123974,
+        "inlier_fraction": 0.8249446772446913,
+        "radial_rms_mm": 0.6402454847139302,
+        "shell_fraction": 0.7615001254885089,
+        "rule": "least-squares sphere (algebraic init, 2.5-sigma MAD trimming, geometric refinement) to reconstruction samples above the contact band within min(10 mm, 0.3 r) of the aligned nominal sphere (drops inner surfaces)"
+      },
+      "timing_s": 4.97739577293396,
+      "timing_stages_s": {
+        "align_s": 0.5123748779296875,
+        "reference_samples_and_visibility_s": 3.359822988510132,
+        "distances_s": 0.9617550373077393,
+        "floating_and_dimensions_s": 0.14344096183776855
+      }
+    },
+    {
+      "name": "rubiks_cube",
+      "reference": {
+        "type": "box",
+        "dims_mm": [
+          57.0,
+          57.0,
+          57.0
+        ]
+      },
+      "align": "yaw",
+      "expected_uv_mm": [
+        -18.0,
+        0.0
+      ],
+      "match": {
+        "mode": "position"
+      },
+      "cluster_id": 2,
+      "status": "detected",
+      "alignment": {
+        "yaw_search_best_deg": 0.0,
+        "yaw_search_cost_mm": 2.5567239626604237,
+        "yaw_search": [
+          [
+            0.0,
+            2.5567239626604237
+          ],
+          [
+            5.0,
+            2.6855138724187255
+          ],
+          [
+            10.0,
+            3.091596949453863
+          ],
+          [
+            15.0,
+            3.3783033563747473
+          ],
+          [
+            20.0,
+            3.5365070612662732
+          ],
+          [
+            25.0,
+            3.6554819763903574
+          ],
+          [
+            30.0,
+            3.723513828854283
+          ],
+          [
+            35.0,
+            3.752469726453948
+          ],
+          [
+            40.0,
+            3.7622111408921257
+          ],
+          [
+            45.0,
+            3.759083733784622
+          ],
+          [
+            50.0,
+            3.763118576196697
+          ],
+          [
+            55.0,
+            3.7624632771783237
+          ],
+          [
+            60.0,
+            3.731394803439943
+          ],
+          [
+            65.0,
+            3.6702697788490046
+          ],
+          [
+            70.0,
+            3.5757510110319677
+          ],
+          [
+            75.0,
+            3.4155460973541443
+          ],
+          [
+            80.0,
+            3.186698433770512
+          ],
+          [
+            85.0,
+            2.8626593950926096
+          ]
+        ],
+        "dofs": [
+          "rz",
+          "tu",
+          "tv"
+        ],
+        "stages": {
+          "yaw_plane": {
+            "iterations": 16,
+            "inliers": 18741,
+            "trim_threshold_mm": 2.668978810815046,
+            "median_pair_distance_mm": 0.8896596036050153
+          }
+        },
+        "final_yaw_deg": 1.2247438809442301,
+        "translation_mm": [
+          -17.911447353696968,
+          -1.1277188295366432,
+          2.775557561562891e-14
+        ],
+        "T_board_from_model": [
+          [
+            0.9997715460037423,
+            -0.021374185394686294,
+            0.0,
+            -0.017911447353696968
+          ],
+          [
+            0.021374185394686294,
+            0.9997715460037423,
+            0.0,
+            -0.0011277188295366431
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999999999999996,
+            2.775557561562891e-17
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "dense_reference_samples": 194940,
+        "icp_points": 29778
+      },
+      "initial_centre_uv_mm": [
+        -17.98237468025658,
+        -1.2047665723670962
+      ],
+      "metrics": {
+        "samples_each": 29778,
+        "object_samples_before_cap": 29778,
+        "chamfer_mm": 2.663939373057428,
+        "recon_to_ref_mean_mm": 4.182906563535614,
+        "ref_to_recon_mean_mm": 1.1449721825792418,
+        "recon_to_ref_median_mm": 1.6071379214726162,
+        "ref_to_recon_median_mm": 0.8815853378019954,
+        "recon_to_ref_signed_mean_mm": -3.3034198540428124,
+        "fscore": {
+          "2.0": {
+            "precision": 0.5689099335079589,
+            "recall": 0.8591241856404057,
+            "fscore": 0.6845274587966378
+          },
+          "5.0": {
+            "precision": 0.7010880515817046,
+            "recall": 0.9883471018872994,
+            "fscore": 0.8202958752524906
+          }
+        },
+        "normal_consistency": 0.7999972154040749,
+        "normal_consistency_recon_to_ref": 0.7378663361938371,
+        "normal_consistency_ref_to_recon": 0.8621280946143126,
+        "reference_visible_fraction_above_contact": 1.0,
+        "floating": {
+          "floating_area_fraction": 0.0,
+          "floating_area_mm2": 0.0,
+          "area_above_contact_mm2": 24301.427499275447,
+          "components": 1,
+          "floating_components": 0,
+          "rule": "faces with centroid in the reference bounding box grown by --neighbourhood-mm (down to -neighbourhood below the board), minus faces above the contact height in cells of other labelled objects; vertex-connected components; a component is supported if it has a face at or below the contact height or is the largest component above it; fraction = unsupported area above the contact height / all area above the contact height"
+        }
+      },
+      "dimensions": {
+        "extents_mm": [
+          53.221163663142086,
+          53.86854269386929,
+          58.37118051020844
+        ],
+        "nominal_mm": [
+          57.0,
+          57.0,
+          57.0
+        ],
+        "errors_mm": [
+          -3.778836336857914,
+          -3.131457306130713,
+          1.3711805102084398
+        ],
+        "sorted_extents_mm": [
+          53.221163663142086,
+          53.86854269386929,
+          58.37118051020844
+        ],
+        "face_samples": {
+          "x-": 2237,
+          "x+": 3711,
+          "y-": 3593,
+          "y+": 2700,
+          "z-": 179,
+          "z+": 2728
+        },
+        "rule": "each face = median coordinate of samples within min(10 mm, 0.4 x dim) of the fitted face and inside the central 70% of the other two dimensions; resting face = board plane; extents in the order of dims_mm (a, b, c = vertical)"
+      },
+      "timing_s": 4.872198820114136,
+      "timing_stages_s": {
+        "align_s": 1.0642907619476318,
+        "reference_samples_and_visibility_s": 3.295107126235962,
+        "distances_s": 0.4270479679107666,
+        "floating_and_dimensions_s": 0.08575105667114258
+      }
+    },
+    {
+      "name": "golf_ball",
+      "reference": {
+        "type": "sphere",
+        "diameter_mm": 42.67
+      },
+      "align": "yaw",
+      "expected_uv_mm": [
+        -88.0,
+        -3.0
+      ],
+      "match": {
+        "mode": "position"
+      },
+      "cluster_id": 0,
+      "status": "detected",
+      "alignment": {
+        "yaw_search_best_deg": 0.0,
+        "yaw_search_cost_mm": 1.1064896948031118,
+        "yaw_search": [
+          [
+            0.0,
+            1.1064896948031118
+          ]
+        ],
+        "dofs": [
+          "tu",
+          "tv"
+        ],
+        "stages": {
+          "yaw_plane": {
+            "iterations": 8,
+            "inliers": 3930,
+            "trim_threshold_mm": 1.5,
+            "median_pair_distance_mm": 0.3712832213038651
+          }
+        },
+        "final_yaw_deg": 0.0,
+        "translation_mm": [
+          -104.79611311479408,
+          -6.717829412556007,
+          0.0
+        ],
+        "T_board_from_model": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.10479611311479409
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.006717829412556007
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "dense_reference_samples": 57195,
+        "icp_points": 4919
+      },
+      "initial_centre_uv_mm": [
+        -102.82452858823328,
+        -7.827852768871015
+      ],
+      "metrics": {
+        "samples_each": 4919,
+        "object_samples_before_cap": 4919,
+        "chamfer_mm": 1.030411280427994,
+        "recon_to_ref_mean_mm": 1.1118606022257538,
+        "ref_to_recon_mean_mm": 0.9489619586302342,
+        "recon_to_ref_median_mm": 0.4271938570993235,
+        "ref_to_recon_median_mm": 0.4349352060671644,
+        "recon_to_ref_signed_mean_mm": -0.9567250325636062,
+        "fscore": {
+          "2.0": {
+            "precision": 0.8365521447448668,
+            "recall": 0.8702988412278918,
+            "fscore": 0.8530918846242912
+          },
+          "5.0": {
+            "precision": 0.9369790607847124,
+            "recall": 0.9652368367554381,
+            "fscore": 0.950898061473937
+          }
+        },
+        "normal_consistency": 0.9103693227798808,
+        "normal_consistency_recon_to_ref": 0.9001278580223164,
+        "normal_consistency_ref_to_recon": 0.9206107875374453,
+        "reference_visible_fraction_above_contact": 0.9748614410134601,
+        "floating": {
+          "floating_area_fraction": 0.0,
+          "floating_area_mm2": 0.0,
+          "area_above_contact_mm2": 5000.456948868821,
+          "components": 1,
+          "floating_components": 0,
+          "rule": "faces with centroid in the reference bounding box grown by --neighbourhood-mm (down to -neighbourhood below the board), minus faces above the contact height in cells of other labelled objects; vertex-connected components; a component is supported if it has a face at or below the contact height or is the largest component above it; fraction = unsupported area above the contact height / all area above the contact height"
+        }
+      },
+      "dimensions": {
+        "diameter_mm": 42.09093129293562,
+        "nominal_diameter_mm": 42.67,
+        "diameter_error_mm": -0.5790687070643799,
+        "centre_height_mm": 21.487548504047968,
+        "inlier_fraction": 0.8226383336839891,
+        "radial_rms_mm": 0.4667165444016657,
+        "shell_fraction": 0.966253303516975,
+        "rule": "least-squares sphere (algebraic init, 2.5-sigma MAD trimming, geometric refinement) to reconstruction samples above the contact band within min(10 mm, 0.3 r) of the aligned nominal sphere (drops inner surfaces)"
+      },
+      "timing_s": 1.60909104347229,
+      "timing_stages_s": {
+        "align_s": 0.10530614852905273,
+        "reference_samples_and_visibility_s": 1.3856136798858643,
+        "distances_s": 0.05641603469848633,
+        "floating_and_dimensions_s": 0.06175422668457031
+      }
+    },
+    {
+      "name": "die_1",
+      "reference": {
+        "type": "box",
+        "dims_mm": [
+          16.0,
+          16.0,
+          16.0
+        ]
+      },
+      "align": "yaw",
+      "expected_uv_mm": [
+        -8.0,
+        -87.0
+      ],
+      "match": {
+        "mode": "position"
+      },
+      "cluster_id": 3,
+      "status": "detected",
+      "alignment": {
+        "yaw_search_best_deg": 20.0,
+        "yaw_search_cost_mm": 0.7788027939601353,
+        "yaw_search": [
+          [
+            0.0,
+            0.9965865068162285
+          ],
+          [
+            5.0,
+            0.9214632114278095
+          ],
+          [
+            10.0,
+            0.8524488270866688
+          ],
+          [
+            15.0,
+            0.7932148766653011
+          ],
+          [
+            20.0,
+            0.7788027939601353
+          ],
+          [
+            25.0,
+            0.7888829681059392
+          ],
+          [
+            30.0,
+            0.8288201435837032
+          ],
+          [
+            35.0,
+            0.8855204244234474
+          ],
+          [
+            40.0,
+            0.9525763498183853
+          ],
+          [
+            45.0,
+            1.0131008305336902
+          ],
+          [
+            50.0,
+            1.0654314314702864
+          ],
+          [
+            55.0,
+            1.1035793554965103
+          ],
+          [
+            60.0,
+            1.1438313459251102
+          ],
+          [
+            65.0,
+            1.1788516174276769
+          ],
+          [
+            70.0,
+            1.195924359381187
+          ],
+          [
+            75.0,
+            1.1877661536312212
+          ],
+          [
+            80.0,
+            1.1453586941837213
+          ],
+          [
+            85.0,
+            1.0712892753974792
+          ]
+        ],
+        "dofs": [
+          "rz",
+          "tu",
+          "tv"
+        ],
+        "stages": {
+          "yaw_plane": {
+            "iterations": 16,
+            "inliers": 1003,
+            "trim_threshold_mm": 1.6374732188181453,
+            "median_pair_distance_mm": 0.5480353507269702
+          }
+        },
+        "final_yaw_deg": 22.045780098746363,
+        "translation_mm": [
+          -8.109362759272855,
+          -86.15672618039423,
+          -1.7347234759768067e-15
+        ],
+        "T_board_from_model": [
+          [
+            0.9268842429226585,
+            -0.3753473061335209,
+            0.0,
+            -0.008109362759272855
+          ],
+          [
+            0.3753473061335209,
+            0.9268842429226585,
+            0.0,
+            -0.08615672618039423
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.7347234759768067e-18
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "dense_reference_samples": 50000,
+        "icp_points": 1089
+      },
+      "initial_centre_uv_mm": [
+        -8.015950405186995,
+        -86.5638203473918
+      ],
+      "metrics": {
+        "samples_each": 1089,
+        "object_samples_before_cap": 1089,
+        "chamfer_mm": 0.765753300100927,
+        "recon_to_ref_mean_mm": 0.7477319331374984,
+        "ref_to_recon_mean_mm": 0.7837746670643555,
+        "recon_to_ref_median_mm": 0.585799856243377,
+        "ref_to_recon_median_mm": 0.6446285452199965,
+        "recon_to_ref_signed_mean_mm": 0.3775005709132701,
+        "fscore": {
+          "2.0": {
+            "precision": 0.9467401285583104,
+            "recall": 0.9513314967860422,
+            "fscore": 0.9490302594933813
+          },
+          "5.0": {
+            "precision": 0.9972451790633609,
+            "recall": 1.0,
+            "fscore": 0.9986206896551724
+          }
+        },
+        "normal_consistency": 0.8483562559021188,
+        "normal_consistency_recon_to_ref": 0.8502053555439252,
+        "normal_consistency_ref_to_recon": 0.8465071562603125,
+        "reference_visible_fraction_above_contact": 1.0,
+        "floating": {
+          "floating_area_fraction": 0.0,
+          "floating_area_mm2": 0.0,
+          "area_above_contact_mm2": 990.4307443523821,
+          "components": 2,
+          "floating_components": 0,
+          "rule": "faces with centroid in the reference bounding box grown by --neighbourhood-mm (down to -neighbourhood below the board), minus faces above the contact height in cells of other labelled objects; vertex-connected components; a component is supported if it has a face at or below the contact height or is the largest component above it; fraction = unsupported area above the contact height / all area above the contact height"
+        }
+      },
+      "dimensions": {
+        "extents_mm": [
+          17.91766013999375,
+          17.721032544827874,
+          15.690552194222446
+        ],
+        "nominal_mm": [
+          16.0,
+          16.0,
+          16.0
+        ],
+        "errors_mm": [
+          1.9176601399937496,
+          1.7210325448278745,
+          -0.3094478057775536
+        ],
+        "sorted_extents_mm": [
+          15.690552194222446,
+          17.721032544827874,
+          17.91766013999375
+        ],
+        "face_samples": {
+          "x-": 114,
+          "x+": 135,
+          "y-": 139,
+          "y+": 136,
+          "z-": 0,
+          "z+": 170
+        },
+        "rule": "each face = median coordinate of samples within min(10 mm, 0.4 x dim) of the fitted face and inside the central 70% of the other two dimensions; resting face = board plane; extents in the order of dims_mm (a, b, c = vertical)"
+      },
+      "timing_s": 1.3911800384521484,
+      "timing_stages_s": {
+        "align_s": 0.15196013450622559,
+        "reference_samples_and_visibility_s": 1.1792678833007812,
+        "distances_s": 0.009585142135620117,
+        "floating_and_dimensions_s": 0.050366878509521484
+      }
+    },
+    {
+      "name": "die_2",
+      "reference": {
+        "type": "box",
+        "dims_mm": [
+          16.0,
+          16.0,
+          16.0
+        ]
+      },
+      "align": "yaw",
+      "expected_uv_mm": [
+        -1.0,
+        81.0
+      ],
+      "match": {
+        "mode": "position"
+      },
+      "cluster_id": 4,
+      "status": "detected",
+      "alignment": {
+        "yaw_search_best_deg": 25.0,
+        "yaw_search_cost_mm": 0.5124692852564692,
+        "yaw_search": [
+          [
+            0.0,
+            0.8782790933826298
+          ],
+          [
+            5.0,
+            0.8184035235817512
+          ],
+          [
+            10.0,
+            0.7393526452155792
+          ],
+          [
+            15.0,
+            0.6528347429508443
+          ],
+          [
+            20.0,
+            0.5652765377589156
+          ],
+          [
+            25.0,
+            0.5124692852564692
+          ],
+          [
+            30.0,
+            0.5173260505658346
+          ],
+          [
+            35.0,
+            0.5691351353053682
+          ],
+          [
+            40.0,
+            0.6445545194371589
+          ],
+          [
+            45.0,
+            0.7164611862840093
+          ],
+          [
+            50.0,
+            0.7937093167812016
+          ],
+          [
+            55.0,
+            0.8625405700841378
+          ],
+          [
+            60.0,
+            0.921448475637518
+          ],
+          [
+            65.0,
+            0.9588571513766602
+          ],
+          [
+            70.0,
+            0.9774541744687378
+          ],
+          [
+            75.0,
+            0.968210623881671
+          ],
+          [
+            80.0,
+            0.948443227109432
+          ],
+          [
+            85.0,
+            0.9168043024965199
+          ]
+        ],
+        "dofs": [
+          "rz",
+          "tu",
+          "tv"
+        ],
+        "stages": {
+          "yaw_plane": {
+            "iterations": 7,
+            "inliers": 851,
+            "trim_threshold_mm": 1.5,
+            "median_pair_distance_mm": 0.4231509394225452
+          }
+        },
+        "final_yaw_deg": 27.078457343862297,
+        "translation_mm": [
+          -0.8566872644165544,
+          78.89685699442147,
+          -1.7347234759768067e-15
+        ],
+        "T_board_from_model": [
+          [
+            0.8903840221398542,
+            -0.45521016368053085,
+            0.0,
+            -0.0008566872644165544
+          ],
+          [
+            0.45521016368053085,
+            0.8903840221398542,
+            0.0,
+            0.07889685699442148
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -1.7347234759768067e-18
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "dense_reference_samples": 50000,
+        "icp_points": 854
+      },
+      "initial_centre_uv_mm": [
+        -0.8462157649766222,
+        78.58798457730342
+      ],
+      "metrics": {
+        "samples_each": 854,
+        "object_samples_before_cap": 854,
+        "chamfer_mm": 0.5344491764208898,
+        "recon_to_ref_mean_mm": 0.4676068900125502,
+        "ref_to_recon_mean_mm": 0.6012914628292296,
+        "recon_to_ref_median_mm": 0.41758919573708536,
+        "ref_to_recon_median_mm": 0.5261591465286256,
+        "recon_to_ref_signed_mean_mm": 0.2268346967358874,
+        "fscore": {
+          "2.0": {
+            "precision": 1.0,
+            "recall": 0.990632318501171,
+            "fscore": 0.9952941176470588
+          },
+          "5.0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "fscore": 1.0
+          }
+        },
+        "normal_consistency": 0.894066977607971,
+        "normal_consistency_recon_to_ref": 0.8943960558903663,
+        "normal_consistency_ref_to_recon": 0.8937378993255758,
+        "reference_visible_fraction_above_contact": 1.0,
+        "floating": {
+          "floating_area_fraction": 0.0,
+          "floating_area_mm2": 0.0,
+          "area_above_contact_mm2": 720.2125024716689,
+          "components": 1,
+          "floating_components": 0,
+          "rule": "faces with centroid in the reference bounding box grown by --neighbourhood-mm (down to -neighbourhood below the board), minus faces above the contact height in cells of other labelled objects; vertex-connected components; a component is supported if it has a face at or below the contact height or is the largest component above it; fraction = unsupported area above the contact height / all area above the contact height"
+        }
+      },
+      "dimensions": {
+        "extents_mm": [
+          17.01305622308362,
+          17.550833708071583,
+          16.265388445617333
+        ],
+        "nominal_mm": [
+          16.0,
+          16.0,
+          16.0
+        ],
+        "errors_mm": [
+          1.0130562230836198,
+          1.5508337080715826,
+          0.265388445617333
+        ],
+        "sorted_extents_mm": [
+          16.265388445617333,
+          17.01305622308362,
+          17.550833708071583
+        ],
+        "face_samples": {
+          "x-": 85,
+          "x+": 71,
+          "y-": 72,
+          "y+": 83,
+          "z-": 0,
+          "z+": 146
+        },
+        "rule": "each face = median coordinate of samples within min(10 mm, 0.4 x dim) of the fitted face and inside the central 70% of the other two dimensions; resting face = board plane; extents in the order of dims_mm (a, b, c = vertical)"
+      },
+      "timing_s": 1.366250991821289,
+      "timing_stages_s": {
+        "align_s": 0.1251049041748047,
+        "reference_samples_and_visibility_s": 1.1807029247283936,
+        "distances_s": 0.0077152252197265625,
+        "floating_and_dimensions_s": 0.05272698402404785
+      }
+    }
+  ],
+  "timings_s": {
+    "load_and_sample_s": 1.4368200302124023,
+    "segmentation_s": 0.2533528804779053,
+    "setup_s": 2.24680233001709,
+    "total_s": 18.215095043182373
+  }
+}

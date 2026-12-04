@@ -1,0 +1,990 @@
+[
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "original",
+    "id": "group1.8ms_run1.original.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/original/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '' || test -s ''; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/original/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/colmap/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/original/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/original/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/original/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/original/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "original",
+    "id": "group1.8ms_run1.original.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/original/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '' || test -s ''; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/original/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/original/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/colmap/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "original",
+    "id": "group1.8ms_run2.original.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/original/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '' || test -s ''; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/original/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/colmap/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/original/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/original/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/original/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/original/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "original",
+    "id": "group1.8ms_run2.original.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/original/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '' || test -s ''; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/original/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/original/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/colmap/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "gopro",
+    "id": "group1.8ms_run1.gopro.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "gopro",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "gopro",
+    "id": "group1.8ms_run1.gopro.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "gopro",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "gopro",
+    "id": "group1.8ms_run2.gopro.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "gopro",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "gopro",
+    "id": "group1.8ms_run2.gopro.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "gopro",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "sidd",
+    "id": "group1.8ms_run1.sidd.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "sidd",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "sidd",
+    "id": "group1.8ms_run1.sidd.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "sidd",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "sidd",
+    "id": "group1.8ms_run2.sidd.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "sidd",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "sidd",
+    "id": "group1.8ms_run2.sidd.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "sidd",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "rltv",
+    "id": "group1.8ms_run1.rltv.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "rltv",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "rltv",
+    "id": "group1.8ms_run1.rltv.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "rltv",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "rltv",
+    "id": "group1.8ms_run2.rltv.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "rltv",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "rltv",
+    "id": "group1.8ms_run2.rltv.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "rltv",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "bm3d",
+    "id": "group1.8ms_run1.bm3d.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "bm3d",
+    "id": "group1.8ms_run1.bm3d.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "bm3d",
+    "id": "group1.8ms_run2.bm3d.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "bm3d",
+    "id": "group1.8ms_run2.bm3d.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "bm3d",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "bm3d+rltv",
+    "id": "group1.8ms_run1.bm3d+rltv.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+rltv/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+rltv/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+rltv/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+rltv/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+rltv/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+rltv/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+rltv/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+rltv/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "bm3d+rltv",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "bm3d+rltv",
+    "id": "group1.8ms_run1.bm3d+rltv.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+rltv/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+rltv/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+rltv/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+rltv/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+rltv/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "bm3d+rltv",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "bm3d+rltv",
+    "id": "group1.8ms_run2.bm3d+rltv.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+rltv/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+rltv/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+rltv/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+rltv/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+rltv/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+rltv/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+rltv/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+rltv/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "bm3d+rltv",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "bm3d+rltv",
+    "id": "group1.8ms_run2.bm3d+rltv.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+rltv/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+rltv/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+rltv/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+rltv/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+rltv/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "bm3d+rltv",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "bm3d+gopro",
+    "id": "group1.8ms_run1.bm3d+gopro.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+gopro/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+gopro/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+gopro/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+gopro/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+gopro/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+gopro/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+gopro/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+gopro/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "bm3d+gopro",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "bm3d+gopro",
+    "id": "group1.8ms_run1.bm3d+gopro.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+gopro/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+gopro/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+gopro/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/bm3d+gopro/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/bm3d+gopro/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "bm3d+gopro",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "bm3d+gopro",
+    "id": "group1.8ms_run2.bm3d+gopro.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+gopro/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+gopro/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+gopro/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+gopro/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+gopro/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+gopro/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+gopro/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+gopro/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "bm3d+gopro",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "bm3d+gopro",
+    "id": "group1.8ms_run2.bm3d+gopro.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+gopro/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+gopro/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+gopro/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/bm3d+gopro/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/bm3d+gopro/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "bm3d+gopro",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "sidd+rltv",
+    "id": "group1.8ms_run1.sidd+rltv.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+rltv/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+rltv/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+rltv/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+rltv/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+rltv/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+rltv/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+rltv/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+rltv/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "sidd+rltv",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "sidd+rltv",
+    "id": "group1.8ms_run1.sidd+rltv.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+rltv/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+rltv/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+rltv/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+rltv/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+rltv/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "sidd+rltv",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "sidd+rltv",
+    "id": "group1.8ms_run2.sidd+rltv.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+rltv/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+rltv/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+rltv/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+rltv/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+rltv/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+rltv/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+rltv/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+rltv/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "sidd+rltv",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "sidd+rltv",
+    "id": "group1.8ms_run2.sidd+rltv.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+rltv/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+rltv/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+rltv/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+rltv/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+rltv/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+rltv/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "sidd+rltv",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "sidd+gopro",
+    "id": "group1.8ms_run1.sidd+gopro.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+gopro/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+gopro/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+gopro/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+gopro/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+gopro/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+gopro/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+gopro/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+gopro/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "sidd+gopro",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "sidd+gopro",
+    "id": "group1.8ms_run1.sidd+gopro.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+gopro/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+gopro/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+gopro/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/sidd+gopro/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/sidd+gopro/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "sidd+gopro",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "sidd+gopro",
+    "id": "group1.8ms_run2.sidd+gopro.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+gopro/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+gopro/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+gopro/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+gopro/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+gopro/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+gopro/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+gopro/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+gopro/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "sidd+gopro",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "sidd+gopro",
+    "id": "group1.8ms_run2.sidd+gopro.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+gopro/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+gopro/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+gopro/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+gopro/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/sidd+gopro/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/sidd+gopro/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "sidd+gopro",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "rltv+bm3d",
+    "id": "group1.8ms_run1.rltv+bm3d.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+bm3d/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+bm3d/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+bm3d/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+bm3d/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+bm3d/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+bm3d/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+bm3d/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+bm3d/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "rltv+bm3d",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "rltv+bm3d",
+    "id": "group1.8ms_run1.rltv+bm3d.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+bm3d/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+bm3d/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+bm3d/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+bm3d/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+bm3d/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "rltv+bm3d",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "rltv+bm3d",
+    "id": "group1.8ms_run2.rltv+bm3d.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+bm3d/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+bm3d/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+bm3d/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+bm3d/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+bm3d/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+bm3d/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+bm3d/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+bm3d/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "rltv+bm3d",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "rltv+bm3d",
+    "id": "group1.8ms_run2.rltv+bm3d.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+bm3d/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+bm3d/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+bm3d/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+bm3d/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+bm3d/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "rltv+bm3d",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "gopro+bm3d",
+    "id": "group1.8ms_run1.gopro+bm3d.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+bm3d/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+bm3d/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+bm3d/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+bm3d/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+bm3d/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+bm3d/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+bm3d/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+bm3d/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "gopro+bm3d",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "gopro+bm3d",
+    "id": "group1.8ms_run1.gopro+bm3d.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+bm3d/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+bm3d/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+bm3d/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+bm3d/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+bm3d/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "gopro+bm3d",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "gopro+bm3d",
+    "id": "group1.8ms_run2.gopro+bm3d.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+bm3d/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+bm3d/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+bm3d/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+bm3d/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+bm3d/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+bm3d/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+bm3d/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+bm3d/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "gopro+bm3d",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "gopro+bm3d",
+    "id": "group1.8ms_run2.gopro+bm3d.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+bm3d/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+bm3d/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+bm3d/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+bm3d/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+bm3d/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+bm3d/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "gopro+bm3d",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "rltv+sidd",
+    "id": "group1.8ms_run1.rltv+sidd.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+sidd/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+sidd/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+sidd/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+sidd/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+sidd/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+sidd/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+sidd/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+sidd/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "rltv+sidd",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "rltv+sidd",
+    "id": "group1.8ms_run1.rltv+sidd.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+sidd/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+sidd/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+sidd/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/rltv+sidd/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/rltv+sidd/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "rltv+sidd",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "rltv+sidd",
+    "id": "group1.8ms_run2.rltv+sidd.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+sidd/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+sidd/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+sidd/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+sidd/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+sidd/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+sidd/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+sidd/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+sidd/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "rltv+sidd",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "rltv+sidd",
+    "id": "group1.8ms_run2.rltv+sidd.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+sidd/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+sidd/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+sidd/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/rltv+sidd/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/rltv+sidd/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "rltv+sidd",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "gopro+sidd",
+    "id": "group1.8ms_run1.gopro+sidd.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+sidd/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+sidd/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+sidd/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+sidd/images /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+sidd/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+sidd/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+sidd/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+sidd/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "gopro+sidd",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run1",
+    "chain": "gopro+sidd",
+    "id": "group1.8ms_run1.gopro+sidd.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+sidd/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+sidd/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+sidd/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run1/recon/gopro+sidd/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run1/variants/gopro+sidd/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run1/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "chain": "gopro+sidd",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "gopro+sidd",
+    "id": "group1.8ms_run2.gopro+sidd.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+sidd/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+sidd/restoration.json'; mkdir -p /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+sidd/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+sidd/images /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+sidd/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+sidd/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+sidd/gs3d_input /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+sidd/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "gopro+sidd",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "8ms_run2",
+    "chain": "gopro+sidd",
+    "id": "group1.8ms_run2.gopro+sidd.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+sidd/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+sidd/restoration.json' || test -s '/data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+sidd/restoration.json'; mkdir /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+sidd/openmvs && cd /data/sharp_meshes/heldout_20261202/group1/8ms_run2/recon/gopro+sidd/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group1/8ms_run2/variants/gopro+sidd/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group1/8ms_run2/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "8ms_run2",
+      "chain": "gopro+sidd",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

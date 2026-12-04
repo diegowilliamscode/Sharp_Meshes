@@ -1,0 +1,150 @@
+{
+  "source": "/Users/diegowilliams/Downloads/SR_2026-11-18_15-06-00",
+  "camera_rows": 630,
+  "video_frames": 630,
+  "camera_interval_ms": {
+    "min": 33.33299997029826,
+    "median": 33.333999977912754,
+    "max": 33.334000036120415
+  },
+  "gyro_samples": 2107,
+  "gyro_rate_hz": 100.35122896173473,
+  "gyro_interval_ms": {
+    "min": 9.963999968022108,
+    "median": 9.965000033844262,
+    "max": 9.966999990865588
+  },
+  "gyro_gaps_over_1_5_nominal": 0,
+  "camera_gaps_over_1_5_nominal": 0,
+  "sensor_time_span_sec": [
+    0.0,
+    20.966929999995045
+  ],
+  "gyro_time_span_sec": [
+    0.02147000003606081,
+    21.00830300000962
+  ],
+  "exposure_ms": {
+    "min": 5.007000000000001,
+    "median": 5.007000000000001,
+    "max": 5.007000000000001
+  },
+  "iso": {
+    "min": 204.992,
+    "median": 459.631,
+    "max": 645.672
+  },
+  "fx_px": {
+    "min": 1293.469482422,
+    "median": 1298.310302734,
+    "max": 1307.048217773
+  },
+  "width_px": [
+    1920
+  ],
+  "height_px": [
+    1080
+  ],
+  "requested_resolution": "1920x1440",
+  "angular_speed_rad_s": {
+    "min": 0.008163692953886801,
+    "median": 0.2945410813430068,
+    "max": 1.2910726817524718
+  },
+  "lowest_rotation_one_second_window": {
+    "start_sec": 0.02147000003606081,
+    "end_sec": 1.0080300000263378,
+    "rms_rad_s": 0.0790376954686166
+  },
+  "method": "Video optical-flow magnitude includes translation and rotation. Shared clock and gross event agreement do not establish sub-frame synchronization or camera-to-IMU calibration.",
+  "max_relative_pts_error_ms": 0.0010000375807450723,
+  "record_slot_gaps": 0,
+  "decoded_frames": 630,
+  "sampled_marker_detections": [
+    {
+      "time_sec": 0.0,
+      "ids": [
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "time_sec": 2.000026000023354,
+      "ids": [
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "time_sec": 4.0000509999808855,
+      "ids": [
+        3,
+        2
+      ]
+    },
+    {
+      "time_sec": 6.000075999996625,
+      "ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "time_sec": 8.000101000012364,
+      "ids": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "time_sec": 10.000126000028104,
+      "ids": [
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "time_sec": 12.000150999985635,
+      "ids": [
+        3,
+        2
+      ]
+    },
+    {
+      "time_sec": 14.000176000001375,
+      "ids": [
+        3,
+        2
+      ]
+    },
+    {
+      "time_sec": 16.000201000017114,
+      "ids": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "time_sec": 18.000226000032853,
+      "ids": [
+        2
+      ]
+    },
+    {
+      "time_sec": 20.000250999990385,
+      "ids": [
+        2
+      ]
+    }
+  ],
+  "optical_flow_pairs": 629
+}

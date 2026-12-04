@@ -1,0 +1,19 @@
+Pinned versions (December 3, 2026)
+
+Mac (COLMAP previews, calibration, scoring): Python 3.13.12, packages in env/requirements-mac-venv.txt
+Nautilus image: pytorch/pytorch:2.4.1-cuda12.1-cudnn9-devel (Python 3.11.9, CUDA 12.1); environments on the PVC under /data/sharp_meshes/heldout_20261202/envs, frozen in env/nautilus-envs.txt
+  envs/py: torch 2.4.1+cu121, pycolmap 4.2.1, bm3d 4.0.3, opencv-python-headless 4.10.0.84, scipy 1.17.1
+  envs/gs: gsplat 1.5.3 (JIT-compiled CUDA kernels, TORCH_CUDA_ARCH_LIST 7.0;7.5;8.0;8.6;8.9+PTX), open3d 0.19.0 (TSDF)
+  envs/openmvs: conda-forge openmvs 2.4.0 (cuda12 build 254)
+
+Vendored code (pilot/vendor, not tracked):
+  2d-gaussian-splatting: https://github.com/hbb1/2d-gaussian-splatting.git @ f3e3b9fa67bbd1c75e05167ff37391d8dab2a678
+  NAFNet: https://github.com/megvii-research/NAFNet.git @ 2b4af71ebe098a92a75910c233a3965a3e93ede4
+
+Restoration weights (sha256):
+  NAFNet-GoPro-width64.pth 329d3ab4077b8d6b7ff61de376e483714667960bf85be027bf4335cda701196f
+  NAFNet-REDS-width64.pth 175fe8b3cdf3abedfbc87769779c3d9f491e05bb2e73ea9d627883f90a4b2df3
+  NAFNet-SIDD-width64.pth cd685efaae01f7c4e9951f2deab05780079c8eb1e49ed664b72f6db04dabb445
+
+Experiment config hash (pilot/matrix.py CONFIG): b198dc02935b
+Noise calibration: pilot/results/noise_calib_2026-12-02_levels_detrend/calibration.json sha256 9fd9d1dc549275d8ab42b48f397e375aafde32977223cc8e27737a39b46d2f27

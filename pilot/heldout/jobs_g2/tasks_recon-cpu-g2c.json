@@ -1,0 +1,40 @@
+[
+  {
+    "scene": "group2",
+    "pass": "T08",
+    "chain": "sidd+rltv",
+    "id": "group2.T08.sidd+rltv.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T08/recon/sidd+rltv/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T08/variants/sidd+rltv/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T08/variants/sidd+rltv/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T08/variants/sidd+rltv/restoration.json'; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group2/T08/session /data/sharp_meshes/heldout_20261202/group2/T08/variants/sidd+rltv/images /data/sharp_meshes/heldout_20261202/group2/T08/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group2/T08/recon/sidd+rltv/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/T08/recon/sidd+rltv/e2e/colmap /data/sharp_meshes/heldout_20261202/group2/T08/recon/sidd+rltv/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group2/T08/recon/sidd+rltv/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T08",
+      "chain": "sidd+rltv",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T08",
+    "chain": "rltv+sidd",
+    "id": "group2.T08.rltv+sidd.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T08/recon/rltv+sidd/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/T08/variants/rltv+sidd/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/T08/variants/rltv+sidd/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/T08/variants/rltv+sidd/restoration.json'; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group2/T08/session /data/sharp_meshes/heldout_20261202/group2/T08/variants/rltv+sidd/images /data/sharp_meshes/heldout_20261202/group2/T08/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group2/T08/recon/rltv+sidd/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/T08/recon/rltv+sidd/e2e/colmap /data/sharp_meshes/heldout_20261202/group2/T08/recon/rltv+sidd/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group2/T08/recon/rltv+sidd/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T08",
+      "chain": "rltv+sidd",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

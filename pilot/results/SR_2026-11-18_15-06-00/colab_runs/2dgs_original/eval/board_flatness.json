@@ -1,0 +1,32 @@
+{
+  "mesh": "pilot/results/SR_2026-11-18_15-06-00/colab_runs/2dgs_original/model/train/ours_30000/fuse_post.ply",
+  "vertices": 518814,
+  "faces": 998758,
+  "surface_samples": 2000000,
+  "seed": 1234,
+  "band_mm": 20.0,
+  "board_hull_area_cm2": 310.1008206327598,
+  "in_hull_samples": 47614,
+  "scored_samples": 47614,
+  "in_hull_outside_band_fraction": 0.0,
+  "coverage_fraction_2mm_cells": 0.9998709677419355,
+  "signed_mean_mm": -1.8598042920070368,
+  "median_abs_mm": 1.8021226193584967,
+  "rms_mm": 2.85278733888731,
+  "p95_abs_mm": 6.172293362507362,
+  "fraction_within_mm": {
+    "1": 0.16070903515772672,
+    "2": 0.5857730919477465,
+    "5": 0.9311126979459823
+  },
+  "corner_to_mesh_mm": {
+    "mean": 1.7173876326507576,
+    "median": 1.661516170346141,
+    "max": 3.362507825555154
+  },
+  "reference": {
+    "source": "pilot/results/SR_2026-11-18_15-06-00/metric/scale.json",
+    "corner_plane_rms_mm": 0.381870428253617,
+    "note": "Plane and hull from triangulated marker corners in the same metric frame; assumes the printed board was flat. Corner-to-mesh distance uses nearest surface sample."
+  }
+}

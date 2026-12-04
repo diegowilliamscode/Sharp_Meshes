@@ -1,0 +1,100 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "sm-merge1-g2-12031715",
+    "namespace": "ucsdarclab",
+    "labels": {
+      "app": "sharp-meshes",
+      "owner": "ddw004",
+      "stage": "merge1-g2"
+    }
+  },
+  "spec": {
+    "completionMode": "Indexed",
+    "completions": 3,
+    "parallelism": 3,
+    "backoffLimitPerIndex": 1,
+    "maxFailedIndexes": 3,
+    "ttlSecondsAfterFinished": 86400,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "sharp-meshes",
+          "owner": "ddw004",
+          "stage": "merge1-g2"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "activeDeadlineSeconds": 21600,
+        "automountServiceAccountToken": false,
+        "affinity": {
+          "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+              "nodeSelectorTerms": [
+                {
+                  "matchExpressions": [
+                    {
+                      "key": "kubernetes.io/hostname",
+                      "operator": "NotIn",
+                      "values": [
+                        "node-2-3.sdsc.optiputer.net"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "containers": [
+          {
+            "name": "task",
+            "image": "pytorch/pytorch:2.4.1-cuda12.1-cudnn9-devel",
+            "command": [
+              "bash",
+              "-lc",
+              "python3 /data/sharp_meshes/heldout_20261202/code/pilot/matrix.py run --root /data/sharp_meshes/heldout_20261202 --stage merge1-g2 --index $JOB_COMPLETION_INDEX"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "4Gi"
+              },
+              "limits": {
+                "cpu": "1",
+                "memory": "4915Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "datasets",
+                "mountPath": "/data"
+              },
+              {
+                "name": "shm",
+                "mountPath": "/dev/shm"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "datasets",
+            "persistentVolumeClaim": {
+              "claimName": "ddw004-datasets"
+            }
+          },
+          {
+            "name": "shm",
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "4Gi"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

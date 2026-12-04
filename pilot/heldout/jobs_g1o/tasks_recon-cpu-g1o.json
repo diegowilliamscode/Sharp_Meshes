@@ -1,0 +1,59 @@
+[
+  {
+    "scene": "group1",
+    "pass": "4ms_400_slow",
+    "chain": "original",
+    "id": "group1.4ms_400_slow.original.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/4ms_400_slow/recon/original/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '' || { for i in $(seq 360); do test -s '' && break; sleep 10; done; test -s ''; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group1/4ms_400_slow/session /data/sharp_meshes/heldout_20261202/group1/4ms_400_slow/colmap/images /data/sharp_meshes/heldout_20261202/group1/4ms_400_slow/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group1/4ms_400_slow/recon/original/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group1/4ms_400_slow/recon/original/e2e/colmap /data/sharp_meshes/heldout_20261202/group1/4ms_400_slow/recon/original/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group1/4ms_400_slow/recon/original/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "4ms_400_slow",
+      "chain": "original",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "T02",
+    "chain": "original",
+    "id": "group1.T02.original.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/T02/recon/original/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '' || { for i in $(seq 360); do test -s '' && break; sleep 10; done; test -s ''; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group1/T02/session /data/sharp_meshes/heldout_20261202/group1/T02/colmap/images /data/sharp_meshes/heldout_20261202/group1/T02/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group1/T02/recon/original/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group1/T02/recon/original/e2e/colmap /data/sharp_meshes/heldout_20261202/group1/T02/recon/original/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group1/T02/recon/original/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "T02",
+      "chain": "original",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group1",
+    "pass": "T16",
+    "chain": "original",
+    "id": "group1.T16.original.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group1/T16/recon/original/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '' || { for i in $(seq 360); do test -s '' && break; sleep 10; done; test -s ''; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group1/T16/session /data/sharp_meshes/heldout_20261202/group1/T16/colmap/images /data/sharp_meshes/heldout_20261202/group1/T16/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group1/T16/recon/original/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group1/T16/recon/original/e2e/colmap /data/sharp_meshes/heldout_20261202/group1/T16/recon/original/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group1/T16/recon/original/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group1",
+      "pass": "T16",
+      "chain": "original",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

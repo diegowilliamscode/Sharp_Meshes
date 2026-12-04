@@ -1,0 +1,166 @@
+[
+  {
+    "label": "Original",
+    "run": "results/SR_2026-11-18_15-06-00",
+    "registered": "63/63",
+    "points3D": 6453,
+    "reproj_px": 0.5845549604221819,
+    "m_per_unit": 0.06680108355992284,
+    "withheld_marker_mm": 42.03297713664649,
+    "board": {
+      "mesh": "pilot/results/SR_2026-11-18_15-06-00/openmvs/scene_dense_mesh.ply",
+      "vertices": 127494,
+      "faces": 254869,
+      "surface_samples": 2000000,
+      "seed": 1234,
+      "band_mm": 20.0,
+      "board_hull_area_cm2": 310.1008206327598,
+      "in_hull_samples": 128387,
+      "scored_samples": 128387,
+      "in_hull_outside_band_fraction": 0.0,
+      "coverage_fraction_2mm_cells": 1.0,
+      "signed_mean_mm": -0.31811784416783107,
+      "median_abs_mm": 0.5005427774750701,
+      "rms_mm": 0.7682772424763007,
+      "p95_abs_mm": 1.4907082281273984,
+      "fraction_within_mm": {
+        "1": 0.8153161924493912,
+        "2": 0.98733516633304,
+        "5": 1.0
+      },
+      "corner_to_mesh_mm": {
+        "mean": 0.6699462196894288,
+        "median": 0.6135018995185064,
+        "max": 1.8738520419803235
+      },
+      "reference": {
+        "source": "pilot/results/SR_2026-11-18_15-06-00/metric/scale.json",
+        "corner_plane_rms_mm": 0.381870428253617,
+        "note": "Plane and hull from triangulated marker corners in the same metric frame; assumes the printed board was flat. Corner-to-mesh distance uses nearest surface sample."
+      }
+    }
+  },
+  {
+    "label": "Original repeat",
+    "run": "results/SR_2026-11-18_15-06-00/variants/original_repeat",
+    "registered": "63/63",
+    "points3D": 6434,
+    "reproj_px": 0.5892632351530872,
+    "m_per_unit": 0.06694966001097123,
+    "withheld_marker_mm": 42.047584070797704,
+    "board": {
+      "mesh": "pilot/results/SR_2026-11-18_15-06-00/variants/original_repeat/openmvs/scene_dense_mesh.ply",
+      "vertices": 128742,
+      "faces": 257343,
+      "surface_samples": 2000000,
+      "seed": 1234,
+      "band_mm": 20.0,
+      "board_hull_area_cm2": 310.0523367106309,
+      "in_hull_samples": 102870,
+      "scored_samples": 102870,
+      "in_hull_outside_band_fraction": 0.0,
+      "coverage_fraction_2mm_cells": 1.0,
+      "signed_mean_mm": -0.13258823556574817,
+      "median_abs_mm": 0.45563767090376966,
+      "rms_mm": 0.7014321203877825,
+      "p95_abs_mm": 1.3618023490554043,
+      "fraction_within_mm": {
+        "1": 0.8569164965490425,
+        "2": 0.9912608146203947,
+        "5": 1.0
+      },
+      "corner_to_mesh_mm": {
+        "mean": 0.5739617881741741,
+        "median": 0.4951602702258239,
+        "max": 1.6416292810281436
+      },
+      "reference": {
+        "source": "pilot/results/SR_2026-11-18_15-06-00/variants/original_repeat/metric/scale.json",
+        "corner_plane_rms_mm": 0.38483212406139256,
+        "note": "Plane and hull from triangulated marker corners in the same metric frame; assumes the printed board was flat. Corner-to-mesh distance uses nearest surface sample."
+      }
+    }
+  },
+  {
+    "label": "NAFNet-REDS, fixed poses",
+    "run": "results/SR_2026-11-18_15-06-00/variants/nafnet_reds/fixed_pose",
+    "registered": "63/63",
+    "points3D": 6453,
+    "reproj_px": 0.5845549604221819,
+    "m_per_unit": 0.06680108355992284,
+    "withheld_marker_mm": 42.03297713664649,
+    "board": {
+      "mesh": "pilot/results/SR_2026-11-18_15-06-00/variants/nafnet_reds/fixed_pose/openmvs/scene_dense_mesh.ply",
+      "vertices": 123142,
+      "faces": 246168,
+      "surface_samples": 2000000,
+      "seed": 1234,
+      "band_mm": 20.0,
+      "board_hull_area_cm2": 310.1008206327598,
+      "in_hull_samples": 115013,
+      "scored_samples": 115013,
+      "in_hull_outside_band_fraction": 0.0,
+      "coverage_fraction_2mm_cells": 1.0,
+      "signed_mean_mm": -0.48945024695248956,
+      "median_abs_mm": 0.678044829221403,
+      "rms_mm": 1.0224945013669646,
+      "p95_abs_mm": 2.067003742357631,
+      "fraction_within_mm": {
+        "1": 0.6767235008216462,
+        "2": 0.9420065557806508,
+        "5": 1.0
+      },
+      "corner_to_mesh_mm": {
+        "mean": 0.658041643971427,
+        "median": 0.550334088319126,
+        "max": 1.6177739062442138
+      },
+      "reference": {
+        "source": "pilot/results/SR_2026-11-18_15-06-00/metric/scale.json",
+        "corner_plane_rms_mm": 0.381870428253617,
+        "note": "Plane and hull from triangulated marker corners in the same metric frame; assumes the printed board was flat. Corner-to-mesh distance uses nearest surface sample."
+      }
+    }
+  },
+  {
+    "label": "NAFNet-REDS, re-estimated poses",
+    "run": "results/SR_2026-11-18_15-06-00/variants/nafnet_reds/end_to_end",
+    "registered": "63/63",
+    "points3D": 5350,
+    "reproj_px": 0.5761527214810498,
+    "m_per_unit": 0.06671925653014266,
+    "withheld_marker_mm": 41.99424182107275,
+    "board": {
+      "mesh": "pilot/results/SR_2026-11-18_15-06-00/variants/nafnet_reds/end_to_end/openmvs/scene_dense_mesh.ply",
+      "vertices": 122413,
+      "faces": 244718,
+      "surface_samples": 2000000,
+      "seed": 1234,
+      "band_mm": 20.0,
+      "board_hull_area_cm2": 308.03632502802395,
+      "in_hull_samples": 118120,
+      "scored_samples": 118120,
+      "in_hull_outside_band_fraction": 0.0,
+      "coverage_fraction_2mm_cells": 1.0,
+      "signed_mean_mm": -0.39551658808760354,
+      "median_abs_mm": 0.6075660281919613,
+      "rms_mm": 0.9700897889427709,
+      "p95_abs_mm": 1.9674985366992082,
+      "fraction_within_mm": {
+        "1": 0.730469014561463,
+        "2": 0.9536065018625127,
+        "5": 1.0
+      },
+      "corner_to_mesh_mm": {
+        "mean": 0.599799273314695,
+        "median": 0.4674934298944291,
+        "max": 1.605929525186131
+      },
+      "reference": {
+        "source": "pilot/results/SR_2026-11-18_15-06-00/variants/nafnet_reds/end_to_end/metric/scale.json",
+        "corner_plane_rms_mm": 0.40932275425878617,
+        "note": "Plane and hull from triangulated marker corners in the same metric frame; assumes the printed board was flat. Corner-to-mesh distance uses nearest surface sample."
+      }
+    }
+  }
+]

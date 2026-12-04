@@ -1,0 +1,18 @@
+{
+  "frame_note": "same frame as scene_A_example.json",
+  "match_radius_mm": 35,
+  "objects": [
+    {"name": "tuna_can_ycb007", "uv_mm": [-40, 35],
+     "reference": {"type": "mesh", "path": "/PATH/TO/ycb/007_tuna_fish_can/google_16k/textured.obj", "units": "m", "up_axis": "+z"},
+     "note": "SET PATH. YCB meshes are in metres; check that the lid really faces +z in the file. Fallback: {type: cylinder, diameter_mm: 85.6, height_mm: 33.5} (MEASURE)"},
+    {"name": "card_deck_box", "uv_mm": [40, 35],
+     "reference": {"type": "box", "dims_mm": [63.0, 19.0, 88.0]},
+     "note": "standing on its short end, so c (vertical) = the long side. MEASURE all three"},
+    {"name": "airpods_case", "uv_mm": [-40, -35],
+     "reference": {"type": "mesh", "path": "/PATH/TO/airpods_case.stl", "units": "mm", "up_axis": "+z"},
+     "note": "SET PATH (or approximate with a box, though its rounded shape will inflate the Chamfer)"},
+    {"name": "bic_lighter", "uv_mm": [40, -40], "align": "rigid",
+     "reference": {"type": "box", "dims_mm": [81.0, 25.0, 11.0]},
+     "note": "lying flat, c = thickness. MEASURE. align rigid lets it tilt if it rocks on its rounded side"}
+  ]
+}

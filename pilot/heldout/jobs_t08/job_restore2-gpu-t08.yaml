@@ -1,0 +1,114 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "sm-restore2-gpu-t08-12022137",
+    "namespace": "ucsdarclab",
+    "labels": {
+      "app": "sharp-meshes",
+      "owner": "ddw004",
+      "stage": "restore2-gpu-t08"
+    }
+  },
+  "spec": {
+    "completionMode": "Indexed",
+    "completions": 2,
+    "parallelism": 2,
+    "backoffLimitPerIndex": 1,
+    "maxFailedIndexes": 2,
+    "ttlSecondsAfterFinished": 86400,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "sharp-meshes",
+          "owner": "ddw004",
+          "stage": "restore2-gpu-t08"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "activeDeadlineSeconds": 21600,
+        "automountServiceAccountToken": false,
+        "affinity": {
+          "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+              "nodeSelectorTerms": [
+                {
+                  "matchExpressions": [
+                    {
+                      "key": "nvidia.com/gpu.product",
+                      "operator": "In",
+                      "values": [
+                        "NVIDIA-A100-SXM4-80GB",
+                        "NVIDIA-A100-80GB-PCIe",
+                        "NVIDIA-A100-PCIE-40GB",
+                        "NVIDIA-A100-SXM4-40GB"
+                      ]
+                    },
+                    {
+                      "key": "kubernetes.io/hostname",
+                      "operator": "NotIn",
+                      "values": [
+                        "node-2-3.sdsc.optiputer.net"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "containers": [
+          {
+            "name": "task",
+            "image": "pytorch/pytorch:2.4.1-cuda12.1-cudnn9-devel",
+            "command": [
+              "bash",
+              "-lc",
+              "python3 /data/sharp_meshes/heldout_20261202/code/pilot/matrix.py run --root /data/sharp_meshes/heldout_20261202 --stage restore2-gpu-t08 --index $JOB_COMPLETION_INDEX"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "3",
+                "memory": "16Gi",
+                "nvidia.com/a100": "1",
+                "ephemeral-storage": "10Gi"
+              },
+              "limits": {
+                "cpu": "3",
+                "memory": "19Gi",
+                "nvidia.com/a100": "1",
+                "ephemeral-storage": "12Gi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "datasets",
+                "mountPath": "/data"
+              },
+              {
+                "name": "shm",
+                "mountPath": "/dev/shm"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "datasets",
+            "persistentVolumeClaim": {
+              "claimName": "ddw004-datasets"
+            }
+          },
+          {
+            "name": "shm",
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "4Gi"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

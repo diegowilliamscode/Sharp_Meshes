@@ -1,0 +1,50 @@
+{
+  "mesh": "fixed/original/scene_dense_mesh.ply",
+  "faces": 255954,
+  "surface_samples": 2000000,
+  "seed": 1234,
+  "object_min_mm": 8.0,
+  "footprint_margin_mm": 10.0,
+  "band_mm": 20.0,
+  "object": {
+    "shape": "box",
+    "footprint_short_mm": 40.180697126026516,
+    "footprint_long_mm": 94.81614177259347,
+    "height_mm": 193.6836894325259,
+    "wall_samples": 955412,
+    "wall_plane_rms_mm": 1.7787665636917485,
+    "wall_plane_p95_mm": 3.9235916864271694,
+    "centre_uv_mm": [
+      -6.53085579089945,
+      -0.34065637561484496
+    ],
+    "axes_uv": [
+      [
+        0.03355312605731254,
+        -0.9994369353449882
+      ],
+      [
+        0.9994369353449882,
+        0.03355312605731254
+      ]
+    ],
+    "extent_axes_mm": [
+      94.81614177259347,
+      40.180697126026516
+    ],
+    "note": "Rectangle oriented by a minimum-area fit to side-wall samples (15%-85% of height); each side = median position of the wall samples facing it, away from corners. Height = median of top-surface samples over the central 60% of the footprint. Wall RMS = distance of wall samples to the nearest fitted side."
+  },
+  "board": {
+    "scored_samples": 260722,
+    "masked_footprint_fraction_of_board": 0.23609719438877755,
+    "coverage_fraction_outside_footprint": 0.39760616494507295,
+    "rms_mm": 0.8579975406482031,
+    "median_abs_mm": 0.7363047616452297,
+    "p95_abs_mm": 1.3923701630023686,
+    "fraction_within_mm": {
+      "1": 0.7447933047460513,
+      "2": 0.991124646174853,
+      "5": 1.0
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "setup",
+    "kind": "setup",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/envs/READY",
+    "cmd": "set -euo pipefail\nexport DEBIAN_FRONTEND=noninteractive\napt-get update -qq && apt-get install -y -qq git curl bzip2 libgl1 libglib2.0-0 libgomp1 > /dev/null\ncd /data/sharp_meshes/heldout_20261202/envs\n# Restorer / COLMAP env: inherits the image's torch; pycolmap 4.2.1 matches the Mac pipeline.\ntest -x py/bin/python || python -m venv --system-site-packages py\npy/bin/pip install -q \"numpy<2.3\" opencv-python-headless==4.10.0.84 bm3d==4.0.3 pycolmap==4.2.1 trimesh==4.5.3 scipy matplotlib pillow\npy/bin/python -c \"import pycolmap, bm3d, cv2, torch; print('py env ok', pycolmap.__version__, torch.__version__, torch.cuda.is_available())\"\n# OpenMVS 2.4.0 CUDA build from conda-forge (same package family as the Nov 20 box run).\nif [ ! -x openmvs/bin/DensifyPointCloud ]; then\n  curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/1.5.10 | tar -xj -C /tmp bin/micromamba\n  CONDA_OVERRIDE_CUDA=12.1 /tmp/bin/micromamba create -y -q -p /data/sharp_meshes/heldout_20261202/envs/openmvs -c conda-forge \"openmvs=2.4.0=cuda12*\"\nfi\nopenmvs/bin/DensifyPointCloud --help 2>&1 | head -3 || true\n# gsplat env (pycolmap fork + numpy<2 conflict with py env, so it is separate). run_3dgs_gsplat.sh installs into it once.\ntest -x gs/bin/python || python -m venv --system-site-packages gs\nsource gs/bin/activate\nexport GSPLAT_WHL=jit TORCH_EXTENSIONS_DIR=/data/sharp_meshes/heldout_20261202/envs/torch_ext TORCH_CUDA_ARCH_LIST='7.0;7.5;8.0;8.6;8.9+PTX' MAX_JOBS=3\nmkdir -p /tmp/gs_setup && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /nonexistent /tmp/gs_setup/run 2>&1 | tail -5 || true\npython -c \"import gsplat, fused_ssim, nerfview; print('gs env ok', gsplat.__version__)\"\ntouch /data/sharp_meshes/heldout_20261202/envs/READY\n",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": null,
+      "pass": null,
+      "chain": null,
+      "pose_mode": "fixed",
+      "backend": "setup",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

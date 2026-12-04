@@ -1,0 +1,683 @@
+{
+  "method": "NAFNet-REDS-width64 (pretrained, frozen), plain NAFNet on 384x384 tiles, overlap 64, linear feathering",
+  "weights": "pilot/vendor/NAFNet/experiments/pretrained_models/NAFNet-REDS-width64.pth",
+  "weights_sha256": "175fe8b3cdf3abedfbc87769779c3d9f491e05bb2e73ea9d627883f90a4b2df3",
+  "weights_source": "https://github.com/megvii-research/NAFNet README, gdrive id 14D4V4raNYIOhETfcuuLI3bGLB-OYIv6X",
+  "divergence_rule": "tile flagged if raw output is non-finite or outside (-0.5, 1.5); flagged tiles are still clamped and blended, not replaced",
+  "divergent_tiles_total": 0,
+  "tiles_total": 2490,
+  "nafnet_commit": "2b4af71ebe098a92a75910c233a3965a3e93ede4",
+  "device": "cuda",
+  "torch": "2.4.1+cu121",
+  "input": "sRGB video frame, RGB float in [0, 1], 1920x1440",
+  "decoded_frames": "decoded",
+  "resolution": "restored at 1920x1440, saved full/ and 0.5x INTER_AREA images/",
+  "source": "data/raw/annies/bright_T25a/SR_2026-11-19_18-30-37",
+  "frames": [
+    {
+      "image": "frame_000000.png",
+      "frame_index": 0,
+      "seconds": 2.4311027899966575,
+      "mean_abs_change_8bit": 2.6765007972717285,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000010.png",
+      "frame_index": 10,
+      "seconds": 2.2449386400403455,
+      "mean_abs_change_8bit": 2.674715280532837,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000020.png",
+      "frame_index": 20,
+      "seconds": 2.3004604839952663,
+      "mean_abs_change_8bit": 3.21439790725708,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000030.png",
+      "frame_index": 30,
+      "seconds": 2.296697451034561,
+      "mean_abs_change_8bit": 3.8028430938720703,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000040.png",
+      "frame_index": 40,
+      "seconds": 2.3252153710345738,
+      "mean_abs_change_8bit": 2.9621729850769043,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000050.png",
+      "frame_index": 50,
+      "seconds": 2.2960293570067734,
+      "mean_abs_change_8bit": 3.015683650970459,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000060.png",
+      "frame_index": 60,
+      "seconds": 2.3036168290418573,
+      "mean_abs_change_8bit": 2.9034423828125,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000070.png",
+      "frame_index": 70,
+      "seconds": 2.29291556798853,
+      "mean_abs_change_8bit": 3.0740509033203125,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000080.png",
+      "frame_index": 80,
+      "seconds": 2.321298208029475,
+      "mean_abs_change_8bit": 3.2458693981170654,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000090.png",
+      "frame_index": 90,
+      "seconds": 2.3386451010010205,
+      "mean_abs_change_8bit": 2.7856314182281494,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000100.png",
+      "frame_index": 100,
+      "seconds": 2.3322202269919217,
+      "mean_abs_change_8bit": 4.0532379150390625,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000110.png",
+      "frame_index": 110,
+      "seconds": 2.3935897320043296,
+      "mean_abs_change_8bit": 3.659419298171997,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000120.png",
+      "frame_index": 120,
+      "seconds": 2.358995568996761,
+      "mean_abs_change_8bit": 2.9965550899505615,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000130.png",
+      "frame_index": 130,
+      "seconds": 2.330951699987054,
+      "mean_abs_change_8bit": 2.6601319313049316,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000140.png",
+      "frame_index": 140,
+      "seconds": 2.3583551039919257,
+      "mean_abs_change_8bit": 2.7528035640716553,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000150.png",
+      "frame_index": 150,
+      "seconds": 2.3292907960130833,
+      "mean_abs_change_8bit": 4.603646755218506,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000160.png",
+      "frame_index": 160,
+      "seconds": 2.361747434013523,
+      "mean_abs_change_8bit": 3.3586816787719727,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000170.png",
+      "frame_index": 170,
+      "seconds": 2.327022177982144,
+      "mean_abs_change_8bit": 3.006819725036621,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000180.png",
+      "frame_index": 180,
+      "seconds": 2.3337022019550204,
+      "mean_abs_change_8bit": 2.9568521976470947,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000190.png",
+      "frame_index": 190,
+      "seconds": 2.329818180995062,
+      "mean_abs_change_8bit": 2.905644416809082,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000200.png",
+      "frame_index": 200,
+      "seconds": 2.321274543995969,
+      "mean_abs_change_8bit": 3.0723602771759033,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000210.png",
+      "frame_index": 210,
+      "seconds": 2.3081145790056325,
+      "mean_abs_change_8bit": 3.679837465286255,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000220.png",
+      "frame_index": 220,
+      "seconds": 2.326367486966774,
+      "mean_abs_change_8bit": 3.697455883026123,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000230.png",
+      "frame_index": 230,
+      "seconds": 2.3669327699462883,
+      "mean_abs_change_8bit": 4.014176845550537,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000240.png",
+      "frame_index": 240,
+      "seconds": 2.3322864419897087,
+      "mean_abs_change_8bit": 3.951014280319214,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000250.png",
+      "frame_index": 250,
+      "seconds": 2.325908064027317,
+      "mean_abs_change_8bit": 3.9774203300476074,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000260.png",
+      "frame_index": 260,
+      "seconds": 2.3352581380167976,
+      "mean_abs_change_8bit": 4.189051628112793,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000270.png",
+      "frame_index": 270,
+      "seconds": 2.3334559459472075,
+      "mean_abs_change_8bit": 4.721701622009277,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000280.png",
+      "frame_index": 280,
+      "seconds": 2.3479907179716974,
+      "mean_abs_change_8bit": 5.595230579376221,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000290.png",
+      "frame_index": 290,
+      "seconds": 2.312713517982047,
+      "mean_abs_change_8bit": 4.575777053833008,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000300.png",
+      "frame_index": 300,
+      "seconds": 2.3031923520029522,
+      "mean_abs_change_8bit": 3.5231833457946777,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000310.png",
+      "frame_index": 310,
+      "seconds": 2.3183061499730684,
+      "mean_abs_change_8bit": 4.2193121910095215,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000320.png",
+      "frame_index": 320,
+      "seconds": 2.321117873012554,
+      "mean_abs_change_8bit": 4.714054584503174,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000330.png",
+      "frame_index": 330,
+      "seconds": 2.313947657996323,
+      "mean_abs_change_8bit": 4.691709041595459,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000340.png",
+      "frame_index": 340,
+      "seconds": 2.3168455259874463,
+      "mean_abs_change_8bit": 5.6438374519348145,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000350.png",
+      "frame_index": 350,
+      "seconds": 2.3190841089817695,
+      "mean_abs_change_8bit": 7.112301349639893,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000360.png",
+      "frame_index": 360,
+      "seconds": 2.311953190015629,
+      "mean_abs_change_8bit": 3.4520986080169678,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000370.png",
+      "frame_index": 370,
+      "seconds": 2.3239590500015765,
+      "mean_abs_change_8bit": 2.890310049057007,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000380.png",
+      "frame_index": 380,
+      "seconds": 2.3017885879962705,
+      "mean_abs_change_8bit": 2.6928906440734863,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000390.png",
+      "frame_index": 390,
+      "seconds": 2.307551747013349,
+      "mean_abs_change_8bit": 3.7918052673339844,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000400.png",
+      "frame_index": 400,
+      "seconds": 2.327632738975808,
+      "mean_abs_change_8bit": 2.776282548904419,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000410.png",
+      "frame_index": 410,
+      "seconds": 2.3117707329802215,
+      "mean_abs_change_8bit": 2.8477842807769775,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000420.png",
+      "frame_index": 420,
+      "seconds": 2.31403611501446,
+      "mean_abs_change_8bit": 4.707865238189697,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000430.png",
+      "frame_index": 430,
+      "seconds": 2.326034171972424,
+      "mean_abs_change_8bit": 2.5635530948638916,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000440.png",
+      "frame_index": 440,
+      "seconds": 2.332693508011289,
+      "mean_abs_change_8bit": 3.174354314804077,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000450.png",
+      "frame_index": 450,
+      "seconds": 2.3424346469691955,
+      "mean_abs_change_8bit": 3.626636028289795,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000460.png",
+      "frame_index": 460,
+      "seconds": 2.349527520011179,
+      "mean_abs_change_8bit": 5.2161736488342285,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000470.png",
+      "frame_index": 470,
+      "seconds": 2.321676136984024,
+      "mean_abs_change_8bit": 5.592905044555664,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000480.png",
+      "frame_index": 480,
+      "seconds": 2.316091574029997,
+      "mean_abs_change_8bit": 6.8269195556640625,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000490.png",
+      "frame_index": 490,
+      "seconds": 2.361985064984765,
+      "mean_abs_change_8bit": 3.8643152713775635,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000500.png",
+      "frame_index": 500,
+      "seconds": 2.3306702590198256,
+      "mean_abs_change_8bit": 4.902462005615234,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000510.png",
+      "frame_index": 510,
+      "seconds": 2.3299453540239483,
+      "mean_abs_change_8bit": 3.224693775177002,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000520.png",
+      "frame_index": 520,
+      "seconds": 2.354342416045256,
+      "mean_abs_change_8bit": 3.377817153930664,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000530.png",
+      "frame_index": 530,
+      "seconds": 2.4046388040296733,
+      "mean_abs_change_8bit": 3.3849661350250244,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000540.png",
+      "frame_index": 540,
+      "seconds": 2.42464944999665,
+      "mean_abs_change_8bit": 3.0697054862976074,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000550.png",
+      "frame_index": 550,
+      "seconds": 2.322880662046373,
+      "mean_abs_change_8bit": 4.577322959899902,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000560.png",
+      "frame_index": 560,
+      "seconds": 2.3158979999716394,
+      "mean_abs_change_8bit": 4.640443801879883,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000570.png",
+      "frame_index": 570,
+      "seconds": 2.2991143699618988,
+      "mean_abs_change_8bit": 3.322613000869751,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000580.png",
+      "frame_index": 580,
+      "seconds": 2.331362832977902,
+      "mean_abs_change_8bit": 5.253821849822998,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000590.png",
+      "frame_index": 590,
+      "seconds": 2.309607667964883,
+      "mean_abs_change_8bit": 5.609598159790039,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000600.png",
+      "frame_index": 600,
+      "seconds": 2.2944872450316325,
+      "mean_abs_change_8bit": 5.636712551116943,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000610.png",
+      "frame_index": 610,
+      "seconds": 2.3297786740004085,
+      "mean_abs_change_8bit": 4.308241844177246,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000620.png",
+      "frame_index": 620,
+      "seconds": 2.3460182940470986,
+      "mean_abs_change_8bit": 2.4917125701904297,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000630.png",
+      "frame_index": 630,
+      "seconds": 2.357129801006522,
+      "mean_abs_change_8bit": 3.266784191131592,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000640.png",
+      "frame_index": 640,
+      "seconds": 2.3103665169910528,
+      "mean_abs_change_8bit": 3.5718555450439453,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000650.png",
+      "frame_index": 650,
+      "seconds": 2.3495896169915795,
+      "mean_abs_change_8bit": 3.004107713699341,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000660.png",
+      "frame_index": 660,
+      "seconds": 2.3961853869841434,
+      "mean_abs_change_8bit": 3.4325034618377686,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000670.png",
+      "frame_index": 670,
+      "seconds": 2.334397002996411,
+      "mean_abs_change_8bit": 3.9043703079223633,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000680.png",
+      "frame_index": 680,
+      "seconds": 2.4461909850360826,
+      "mean_abs_change_8bit": 3.166905403137207,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000690.png",
+      "frame_index": 690,
+      "seconds": 2.247900447982829,
+      "mean_abs_change_8bit": 3.3141684532165527,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000700.png",
+      "frame_index": 700,
+      "seconds": 2.2364944979781285,
+      "mean_abs_change_8bit": 2.800631284713745,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000710.png",
+      "frame_index": 710,
+      "seconds": 2.2400384970242158,
+      "mean_abs_change_8bit": 3.2438483238220215,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000720.png",
+      "frame_index": 720,
+      "seconds": 2.260032805032097,
+      "mean_abs_change_8bit": 3.4307785034179688,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000730.png",
+      "frame_index": 730,
+      "seconds": 2.236078290035948,
+      "mean_abs_change_8bit": 2.5783095359802246,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000740.png",
+      "frame_index": 740,
+      "seconds": 2.2393814870156348,
+      "mean_abs_change_8bit": 2.3588006496429443,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000750.png",
+      "frame_index": 750,
+      "seconds": 2.2405004799948074,
+      "mean_abs_change_8bit": 2.772172451019287,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000760.png",
+      "frame_index": 760,
+      "seconds": 2.2367698539746925,
+      "mean_abs_change_8bit": 2.0754363536834717,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000770.png",
+      "frame_index": 770,
+      "seconds": 2.2403935030451976,
+      "mean_abs_change_8bit": 2.4185409545898438,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000780.png",
+      "frame_index": 780,
+      "seconds": 2.240251956973225,
+      "mean_abs_change_8bit": 3.352083921432495,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000790.png",
+      "frame_index": 790,
+      "seconds": 2.2625353839830495,
+      "mean_abs_change_8bit": 3.724506378173828,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000800.png",
+      "frame_index": 800,
+      "seconds": 2.2402110479888506,
+      "mean_abs_change_8bit": 3.8107755184173584,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000810.png",
+      "frame_index": 810,
+      "seconds": 2.25455991999479,
+      "mean_abs_change_8bit": 3.1688899993896484,
+      "tiles": 30,
+      "divergent_tiles": []
+    },
+    {
+      "image": "frame_000820.png",
+      "frame_index": 820,
+      "seconds": 2.241292650985997,
+      "mean_abs_change_8bit": 4.670108318328857,
+      "tiles": 30,
+      "divergent_tiles": []
+    }
+  ],
+  "total_seconds": 192.36223774199607
+}

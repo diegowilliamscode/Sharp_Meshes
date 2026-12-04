@@ -1,0 +1,20 @@
+{
+  "frame_note": "u/v in mm from the board centre (mean of the 16 marker corners). +u points from marker 0 toward marker 2, +v from marker 0 toward marker 1, h up toward the cameras. Marker centres sit near (+-67, +-67) mm: M0 (-67,-67), M1 (-67,+67), M2 (+67,-67), M3 (+67,+67). Positions only need to be within match_radius_mm of the object; near_marker k uses marker k's centre.",
+  "match_radius_mm": 35,
+  "objects": [
+    {"name": "rubiks_cube", "uv_mm": [40, 30],
+     "reference": {"type": "box", "dims_mm": [57.0, 57.0, 57.0]},
+     "note": "MEASURE each edge with calipers (3x3 cubes are 55.5-57 mm)"},
+    {"name": "golf_ball", "uv_mm": [-40, 40],
+     "reference": {"type": "sphere", "diameter_mm": 42.67},
+     "note": "regulation minimum 42.67 mm; dimples make the mesh read slightly small"},
+    {"name": "baseball", "uv_mm": [-35, -35],
+     "reference": {"type": "sphere", "diameter_mm": 74.0},
+     "note": "MEASURE (regulation 72.9-74.8 mm)"},
+    {"name": "die_1", "uv_mm": [30, -40],
+     "reference": {"type": "box", "dims_mm": [16.0, 16.0, 16.0]},
+     "note": "MEASURE; rounded corners reduce the true volume a little"},
+    {"name": "die_2", "near_marker": 2,
+     "reference": {"type": "box", "dims_mm": [16.0, 16.0, 16.0]}}
+  ]
+}

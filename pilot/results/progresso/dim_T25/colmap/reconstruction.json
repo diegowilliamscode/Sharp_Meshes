@@ -1,0 +1,25 @@
+{
+  "source": "/Users/diegowilliams/Sharp_Meshes/data/raw/progresso/dim_T25/SR_2026-11-19_18-18-38",
+  "selected_frames": 60,
+  "pycolmap": "4.2.1",
+  "initial_camera_params_half_resolution": [
+    700.24929809575,
+    700.24929809575,
+    480.18838500975,
+    363.13229370125
+  ],
+  "durations": {
+    "extract_seconds": 9.64051520800058,
+    "match_seconds": 3.1388654580005095,
+    "map_seconds": 5.382614459000251
+  },
+  "assumption": "Shared pinhole camera initialized from median recorded intrinsics, with focal refinement. Physical scale is unresolved.",
+  "models": [
+    {
+      "model_id": 0,
+      "registered_frames": 60,
+      "points3D": 3834,
+      "mean_reprojection_error_px": 0.7774381473509956
+    }
+  ]
+}
