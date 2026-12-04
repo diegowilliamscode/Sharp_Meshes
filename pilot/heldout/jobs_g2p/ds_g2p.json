@@ -1,0 +1,38 @@
+{
+  "dataset_version": "heldout_20261202",
+  "note": "pass folders are capture identities; role is the sweep position. Discarded captures stay archived but are not in passes.",
+  "passes": [
+    {
+      "scene": "group2",
+      "pass": "4ms_400_long",
+      "role": "ref",
+      "degraded": false,
+      "n_frames": 245,
+      "exposure_ms": 4.0,
+      "iso": 399.431,
+      "focus": 0.348,
+      "source": "Group 2 4ms 400 long",
+      "note": "bright reference; orbit faster than Group 1's (about 1.3 px gyro blur) and some close views soft"
+    },
+    {
+      "scene": "group2",
+      "pass": "dim_8ms_1600",
+      "role": "dim",
+      "degraded": true,
+      "n_frames": 110,
+      "exposure_ms": 8.0,
+      "iso": 1598.4,
+      "focus": 0.348,
+      "source": "Dim Group 2 8ms 1600",
+      "note": "extra dim, noise-dominant pass, mirrors Group 1's; ingested Dec 3; n_frames = ceil(1091 rows / 10)"
+    }
+  ],
+  "discarded": [
+    {
+      "scene": "group1",
+      "pass": "8ms_run1",
+      "source": "Group 1  8ms 400",
+      "reason": "superseded by run 2 (user: run 2 is T08); recorded too close at focus 0.60"
+    }
+  ]
+}

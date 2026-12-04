@@ -82,8 +82,8 @@ def scale(source, output, side_mm):
     fit_ids = [marker for marker in (0, 1, 2) if marker in points]
     if not fit_ids:
         raise ValueError(f"No scale marker (0-2) could be triangulated: {skipped}")
-    if 3 not in points:
-        raise ValueError(f"Withheld check marker 3 could not be triangulated: {skipped[3]}")
+    # If marker 3 itself cannot be triangulated (e.g. its corners smear under motion blur), the scale from markers
+    # 0-2 is still written, the withheld check is reported as unavailable, and a leave-one-out check is added.
     lengths = {marker: np.linalg.norm(np.roll(corners, -1, axis=0) - corners, axis=1)
                for marker, corners in points.items()}
     training_lengths = np.concatenate([lengths[marker] for marker in fit_ids])
@@ -93,15 +93,21 @@ def scale(source, output, side_mm):
     all_corners = np.concatenate(list(points.values())) * meters_per_unit * 1000
     _, _, vectors = np.linalg.svd(all_corners - np.mean(all_corners, axis=0))
     plane_distances = (all_corners - np.mean(all_corners, axis=0)) @ vectors[-1]
-    holdout_error = np.array(reconstructed_mm[3]) - side_mm
+    holdout_error = np.array(reconstructed_mm[3]) - side_mm if 3 in points else None
+    leave_one_out = {}
+    if 3 not in points and len(fit_ids) > 1:
+        for marker in fit_ids:
+            others = np.concatenate([lengths[m] for m in fit_ids if m != marker])
+            leave_one_out[str(marker)] = float(np.mean(lengths[marker]) * side_mm / np.median(others))
     report = {
         "confirmed_marker_edge_mm": side_mm,
         "scale_fit_marker_ids": fit_ids, "withheld_scale_check_marker_id": 3,
         "skipped_markers": {str(marker): reason for marker, reason in skipped.items()},
         "meters_per_original_sfm_unit": meters_per_unit,
         "reconstructed_marker_edges_mm": reconstructed_mm,
-        "withheld_marker_mean_edge_mm": float(np.mean(reconstructed_mm[3])),
-        "withheld_marker_edge_rmse_mm": float(np.sqrt(np.mean(holdout_error ** 2))),
+        "withheld_marker_mean_edge_mm": float(np.mean(reconstructed_mm[3])) if 3 in points else None,
+        "withheld_marker_edge_rmse_mm": float(np.sqrt(np.mean(holdout_error ** 2))) if 3 in points else None,
+        **({"leave_one_out_mean_edge_mm": leave_one_out} if leave_one_out else {}),
         "board_corner_plane_rms_mm": float(np.sqrt(np.mean(plane_distances ** 2))),
         "triangulation_quality_at_960x540": quality,
         "marker_corners_m": {marker: (corners * meters_per_unit).tolist() for marker, corners in points.items()},
