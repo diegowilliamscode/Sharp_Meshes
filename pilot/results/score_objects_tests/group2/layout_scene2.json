@@ -1,0 +1,44 @@
+{
+ "note": "Held-out scene 2 (group2 / scene B). Sizes are nominal published values, not ruler measurements; every choice is listed under assumptions, and to_measure lists what to check with a mm ruler. Positions (board frame: +u marker 0->2, +v marker 0->1, mm from the board centre) are means over the T30 and T16 sparse SfM points (sparse_preview_T30_T16.png; the two passes agree within 2 mm). Object identities come from the camera frames (frames/), which show a tennis ball and a standing Bic lighter instead of the AirPods case and lying lighter in the original scene description; remove uv_mm from an object to fall back to size+fit matching.",
+ "auto_max_cost": 0.4,
+ "match_radius_mm": 25,
+ "objects": [
+  {
+   "name": "tuna_can",
+   "reference": {"type": "cylinder", "diameter_mm": 87.3, "height_mm": 33.0},
+   "source": "StarKist Solid White Albacore 5 oz can, upright. Diameter: US can code 307 = 3 7/16 in = 87.3 mm across the seamed rim (sparse SfM rim circle 88.1 mm at T30 / 88.0 mm at T16, with T30's withheld marker reading +0.9% long). Height: 33 mm, the published package height of a 5 oz albacore can (Wild Planet listing), close to YCB 007 tuna can; sparse lid points sit at about 32 mm. The cylinder ignores the rim beads and the slightly narrower body.",
+   "uv_mm": [8.0, 9.9]
+  },
+  {
+   "name": "card_deck_box",
+   "reference": {"type": "box", "dims_mm": [66.0, 19.0, 91.0]},
+   "source": "Bicycle Standard (poker size) deck in its tuck box, standing on its short end: 91 x 66 x 19 mm (3.58 x 2.60 x 0.75 in, the most common published tuck-box size; depth depends on the deck). Sparse top points reach 90-91 mm. Flaps and rounded edges are not modelled.",
+   "uv_mm": [1.5, -71.0]
+  },
+  {
+   "name": "bic_lighter",
+   "reference": {"type": "mesh", "path": "refs/bic_j26_lighter.ply", "units": "mm", "up_axis": "+z", "yaw_symmetry_deg": 180},
+   "source": "BIC Maxi J26, standing upright (not lying flat): 82 x 25 x 15 mm (BIC Graphic J26 listing), modelled as a superellipse prism (make_refs.py). Sparse points reach 85-86 mm, a little above 82 mm, possibly the button/hood or the scale error.",
+   "uv_mm": [85.0, 0.6]
+  },
+  {
+   "name": "tennis_ball",
+   "reference": {"type": "sphere", "diameter_mm": 67.0},
+   "source": "Penn tennis ball: ITF type 2 diameter 6.54-6.86 cm, midpoint 67.0 mm. The felt nap adds about +-1 mm. Sparse top points sit at 66.5-67.9 mm.",
+   "uv_mm": [-87.5, -6.0]
+  }
+ ],
+ "assumptions": [
+  "The scene contains a tennis ball where the scene description named an AirPods case, and the Bic lighter stands upright rather than lying flat; this follows every group2 camera frame checked (4ms_400_long, T02, T08, T30, dim_8ms_1600).",
+  "Tuna can modelled as a plain cylinder 87.3 x 33.0 mm (307 can code diameter, 5 oz package height), not the YCB 007 CAD mesh (not downloaded; YCB's can is StarKist Chunk Light, this one is Solid White).",
+  "Card deck box = poker-size Bicycle tuck box 91 x 66 x 19 mm.",
+  "Lighter = BIC Maxi J26 (82 x 25 x 15 mm), the common full-size BIC; its body is approximated by a superellipse prism.",
+  "Tennis ball diameter = ITF midpoint 67.0 mm."
+ ],
+ "to_measure": [
+  "tuna can: outer diameter across the top rim, and total height (board to top rim)",
+  "card deck box: height (standing), width and thickness",
+  "Bic lighter: total height with hood, width and thickness of the body; confirm Maxi J26 vs. Mini J25",
+  "tennis ball: diameter (or circumference / pi)"
+ ]
+}

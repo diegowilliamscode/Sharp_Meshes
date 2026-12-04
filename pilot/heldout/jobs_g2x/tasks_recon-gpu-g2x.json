@@ -1,0 +1,78 @@
+[
+  {
+    "scene": "group2",
+    "pass": "T02",
+    "chain": "original",
+    "id": "group2.T02.original.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T02/recon/original/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '' || { for i in $(seq 360); do test -s '' && break; sleep 10; done; test -s ''; }; mkdir -p /data/sharp_meshes/heldout_20261202/group2/T02/recon/original/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group2/T02/colmap/images /data/sharp_meshes/heldout_20261202/group2/T02/recon/original/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group2/T02/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group2/T02/recon/original/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && export GSPLAT_WHL=jit TORCH_EXTENSIONS_DIR=/data/sharp_meshes/heldout_20261202/envs/torch_ext TORCH_CUDA_ARCH_LIST='7.0;7.5;8.0;8.6;8.9+PTX' MAX_JOBS=3 && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group2/T02/recon/original/gs3d_input /data/sharp_meshes/heldout_20261202/group2/T02/recon/original/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T02",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T02",
+    "chain": "original",
+    "id": "group2.T02.original.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T02/recon/original/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '' || { for i in $(seq 360); do test -s '' && break; sleep 10; done; test -s ''; }; mkdir /data/sharp_meshes/heldout_20261202/group2/T02/recon/original/openmvs && cd /data/sharp_meshes/heldout_20261202/group2/T02/recon/original/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group2/T02/colmap/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group2/T02/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T02",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T16",
+    "chain": "original",
+    "id": "group2.T16.original.gs3d",
+    "kind": "gs3d",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T16/recon/original/gs3d/timing.json",
+    "cmd": "set -euo pipefail; test -z '' || { for i in $(seq 360); do test -s '' && break; sleep 10; done; test -s ''; }; mkdir -p /data/sharp_meshes/heldout_20261202/group2/T16/recon/original/gs3d_input/sparse && ln -sfn /data/sharp_meshes/heldout_20261202/group2/T16/colmap/images /data/sharp_meshes/heldout_20261202/group2/T16/recon/original/gs3d_input/images && ln -sfn /data/sharp_meshes/heldout_20261202/group2/T16/metric/sparse/0 /data/sharp_meshes/heldout_20261202/group2/T16/recon/original/gs3d_input/sparse/0 && source /data/sharp_meshes/heldout_20261202/envs/gs/bin/activate && export GSPLAT_WHL=jit TORCH_EXTENSIONS_DIR=/data/sharp_meshes/heldout_20261202/envs/torch_ext TORCH_CUDA_ARCH_LIST='7.0;7.5;8.0;8.6;8.9+PTX' MAX_JOBS=3 && WORK=/data/sharp_meshes/heldout_20261202/envs/gsplat_src bash /data/sharp_meshes/heldout_20261202/code/pilot/colab/run_3dgs_gsplat.sh /data/sharp_meshes/heldout_20261202/group2/T16/recon/original/gs3d_input /data/sharp_meshes/heldout_20261202/group2/T16/recon/original/gs3d",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T16",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "gs3d",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "T16",
+    "chain": "original",
+    "id": "group2.T16.original.openmvs",
+    "kind": "openmvs",
+    "device": "gpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/T16/recon/original/openmvs/scene_dense_mesh.ply",
+    "cmd": "set -euo pipefail; test -z '' || { for i in $(seq 360); do test -s '' && break; sleep 10; done; test -s ''; }; mkdir /data/sharp_meshes/heldout_20261202/group2/T16/recon/original/openmvs && cd /data/sharp_meshes/heldout_20261202/group2/T16/recon/original/openmvs && mkdir -p colmap_text/sparse && ln -s /data/sharp_meshes/heldout_20261202/group2/T16/colmap/images colmap_text/images && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -I -c 'import pycolmap,sys; pycolmap.Reconstruction(sys.argv[1]).write_text(sys.argv[2])' /data/sharp_meshes/heldout_20261202/group2/T16/metric/sparse/0 colmap_text/sparse && export PATH=/data/sharp_meshes/heldout_20261202/envs/openmvs/bin:$PATH OMP_NUM_THREADS=3 && s=$(date +%s) && InterfaceCOLMAP -w . -i colmap_text -o scene.mvs > import.log 2>&1 && DensifyPointCloud -w . -i scene.mvs -o scene_dense.mvs --resolution-level 0 --max-threads 3 > densify.log 2>&1 && ReconstructMesh -w . -i scene_dense.mvs -o scene_dense_mesh.mvs --max-threads 3 > mesh.log 2>&1 && rm -f depth*.dmap && test -s scene_dense_mesh.ply && echo $(( $(date +%s) - s )) > seconds.txt",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "T16",
+      "chain": "original",
+      "pose_mode": "fixed",
+      "backend": "openmvs",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

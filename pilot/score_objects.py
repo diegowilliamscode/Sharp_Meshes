@@ -75,10 +75,26 @@ def layout_frame(scale_path, model_path):
     centroid, u_axis, v_axis, normal, _ = board_frame(scale_path, model_path)
     report = json.loads(Path(scale_path).read_text())
     corners = {int(k): np.asarray(v, float) for k, v in report["marker_corners_m"].items()}
+    synthesized = []
+    if sorted(corners) != [0, 1, 2, 3] and len(set(corners) & {0, 1, 2, 3}) == 3:
+        # One marker hidden (e.g. group2 marker 0). Markers sit on a square: 0 (-u,-v), 1 (-u,+v), 2 (+u,-v),
+        # 3 (+u,+v), so the missing one is the parallelogram completion of the other three (corner order is the
+        # same for every marker; about 2 mm per corner on group2 T30/T16). Its corners only stand in for the board
+        # centre, the u axis and the board region; the plane normal still comes from the observed corners.
+        # With all four markers present nothing below changes.
+        k = ({0, 1, 2, 3} - set(corners)).pop()
+        a, b = [j for j in corners if j != 3 - k]
+        corners[k] = corners[a] + corners[b] - corners[3 - k]
+        synthesized = [k]
+        centroid = np.concatenate([corners[j] for j in range(4)]).mean(axis=0)
+        centroid = centroid - normal * ((centroid - np.concatenate([corners[j] for j in (a, b, 3 - k)]).mean(0)) @ normal)
     centres = {k: c.mean(axis=0) for k, c in corners.items()}
-    if 0 in centres and 2 in centres:
+    if 0 in centres and 2 in centres and 0 not in synthesized and 2 not in synthesized:
         u = centres[2] - centres[0]
         anchor = "marker 0 -> marker 2"
+    elif 1 in centres and 3 in centres and synthesized:
+        u = centres[3] - centres[1]
+        anchor = f"marker 1 -> marker 3 (marker {synthesized[0]} not observed)"
     else:
         u = u_axis
         anchor = "SVD axis (markers 0 and 2 not both present)"
@@ -90,7 +106,7 @@ def layout_frame(scale_path, model_path):
     corner_uv = (allc - centroid) @ R[:2].T
     return {"origin": centroid, "R": R, "corner_uv": corner_uv,
             "marker_uv": {k: (c - centroid) @ R[:2].T for k, c in centres.items()},
-            "u_anchor": anchor,
+            "u_anchor": anchor, "synthesized_markers": synthesized,
             "board_frame_svd_det": float(np.linalg.det(np.stack([u_axis, v_axis, normal])))}
 
 
@@ -869,7 +885,8 @@ def score(args):
                    "layout": str(args.layout), "layout_content": layout, "faces": int(len(mesh.faces))},
         "config": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
         "board_frame": {"origin_world_m": frame["origin"], "axes_world_rows_u_v_normal": frame["R"],
-                        "u_anchor": frame["u_anchor"], "marker_centres_uv_mm": {k: v / MM for k, v in frame["marker_uv"].items()},
+                        "u_anchor": frame["u_anchor"], "synthesized_markers": frame["synthesized_markers"],
+                        "marker_centres_uv_mm": {k: v / MM for k, v in frame["marker_uv"].items()},
                         "object_on_board_svd_frame_det": frame["board_frame_svd_det"],
                         "note": "Layout positions are in this frame: origin = mean of the 16 marker corners, +u from marker 0 "
                                 "toward marker 2, +v = normal x u, +h toward the cameras."},
