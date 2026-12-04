@@ -35,6 +35,7 @@ CHAINS = ["original", "gopro", "sidd", "rltv", "bm3d", "bm3d+rltv", "bm3d+gopro"
           "rltv+bm3d", "gopro+bm3d", "rltv+sidd", "gopro+sidd"]
 MESHES = {"openmvs": "openmvs/scene_dense_mesh.ply", "gs3d_tsdf": "gs3d/mesh/fuse_post.ply",
           "gs3d_tsdf_opaque": "gs3d/mesh/fuse_opaque_post.ply"}
+KEEP_MESHES = False  # set by --keep-meshes; otherwise a mesh downloaded by this poll is removed once it is scored
 STATE = T / "group1" / "watch_state.json"  # shared by both scenes; keys are "<scene>/<run name>" for group2
 # Reproduction check (Dec 3): group1 T30 original and sidd re-run from their manifest entries into a fresh folder.
 # Scored with the same metric/layout as the original runs and compared object by object with runs_v2.
@@ -175,7 +176,8 @@ def poll(prev_sizes, state):
                 try:
                     metric = fetch_metric(scene, pass_)
                     mesh = cfg["dir"] / "meshes" / pass_ / chain / rel
-                    if not mesh.exists() or mesh.stat().st_size != size:
+                    fetched = not mesh.exists() or mesh.stat().st_size != size
+                    if fetched:
                         fetch(remote, mesh, size)
                     runs.mkdir(parents=True, exist_ok=True)
                     with open(runs / f"{name}.log", "w") as fh:
@@ -184,6 +186,8 @@ def poll(prev_sizes, state):
                                            stdout=fh, stderr=subprocess.STDOUT, timeout=3600)
                     if r.returncode != 0:
                         raise RuntimeError(f"scorer exit {r.returncode}, see {runs / name}.log")
+                    if fetched and not KEEP_MESHES:  # the PVC keeps the original; local disk is tight
+                        mesh.unlink()
                     scored.append(f"{key}: {short(out)}")
                     touched.add(scene)
                     done += 1
@@ -253,7 +257,10 @@ def main():
     ap.add_argument("--watch", type=float, default=0, help="poll interval in minutes (0 = one pass)")
     ap.add_argument("--max-hours", type=float, default=20)
     ap.add_argument("--heartbeat-hours", type=float, default=2)
+    ap.add_argument("--keep-meshes", action="store_true", help="keep downloaded meshes in <scene>/meshes/")
     args = ap.parse_args()
+    global KEEP_MESHES
+    KEEP_MESHES = args.keep_meshes
     state = json.loads(STATE.read_text()) if STATE.exists() else {"failed": {}}
     prev, start, last_beat, errors = {}, time.time(), time.time(), 0
     while True:
