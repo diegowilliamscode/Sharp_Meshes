@@ -37,7 +37,7 @@ import json, sys
 p, n = sys.argv[1], int(sys.argv[2]); d = json.load(open(p))
 for x in d["passes"]:
     if x["scene"] == "group2" and x["pass"] == "dim_8ms_1600": x["n_frames"] = n
-open(p, "w").write(json.dumps(d, indent=2) + "\n")
+open(p, "w").write(json.dumps(d, indent=1) + "\n")
 d["passes"] = [x for x in d["passes"] if x["scene"] == "group2" and x["pass"] == "dim_8ms_1600"]
 open("ds_g2dim.json", "w").write(json.dumps(d, indent=2) + "\n")
 EOF
