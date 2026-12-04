@@ -78,6 +78,7 @@ Only the 30 ms pass, the one with real motion blur, improves. There, a *denoiser
 - **3DGS-TSDF is worse than OpenMVS** on every pass: 1.2–2.1 mm vs 0.77–1.16 mm.
 - **It is biased outward.** The reconstructed board sits +6.3 mm (all splats) and +5.1 mm (opaque) above the marker plane, against −0.1 mm for OpenMVS, so objects come out 2–6 mm too large.
 - **Restoration effects are inconsistent.** GoPro made 3DGS worse on T30 (1.47 → 2.00 mm). RL-TV→SIDD was best on T08 (1.18 mm).
+- **The bright reference does not help 3DGS either:** 1.38 mm (all splats) and 1.81 mm (opaque), inside the degraded passes' ranges (1.18–2.11 and 1.69–2.32 mm).
 - **Opaque-only fusion** removes outward floaters but leaves interior surfaces in the baseball, which corrupt its sphere fit (Chamfer 4.1 mm).
 
 ### 4.4 Why BM3D is nearly an identity here
