@@ -1,7 +1,7 @@
-# Scene 1 (group1): object accuracy by pass, restoration chain and mesher
+# group1: object accuracy by pass, restoration chain and mesher
 
 Meshes scored: 66; object rows: 330; not detected: 0.
-Chamfer = symmetric unsquared, mm (lower is better); F@2 = F-score at 2 mm; dim = mean |dimension error| in mm against nominal web sizes (baseball 73.8, rubiks_cube [57.0, 57.0, 57.0], golf_ball 42.67, die_1 [16.0, 16.0, 16.0], die_2 [16.0, 16.0, 16.0]). Averages are over the five objects.
+Chamfer = symmetric unsquared, mm (lower is better); F@2 = F-score at 2 mm; dim = mean |dimension error| in mm against nominal web sizes (baseball 73.8, rubiks_cube [57.0, 57.0, 57.0], golf_ball 42.67, die_1 [16.0, 16.0, 16.0], die_2 [16.0, 16.0, 16.0]). Averages are over the 5 objects.
 
 ## openmvs
 

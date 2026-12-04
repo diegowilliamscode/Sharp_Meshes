@@ -1,11 +1,13 @@
-"""Scene 1 (group1) comparison from summary.csv: writes report_group1.md and report_group1.png next to it.
+"""Held-out scene comparison from summary.csv: writes report_<scene>.md and report_<scene>.png in the scene dir.
 
-  .venv/bin/python pilot/results/score_objects_tests/group1/report_group1.py
-Re-runnable; regenerates both files from whatever has been scored so far.
+  .venv/bin/python pilot/results/score_objects_tests/group1/report_group1.py                       # scene 1
+  .venv/bin/python pilot/results/score_objects_tests/group1/report_group1.py pilot/results/score_objects_tests/group2
+Re-runnable; regenerates both files from whatever has been scored so far. Objects come from the scene's layout.
 """
 import ast
 import csv
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -15,10 +17,11 @@ import numpy as np
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-G = Path(__file__).resolve().parent
-OBJECTS = ["baseball", "rubiks_cube", "golf_ball", "die_1", "die_2"]
+G = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
+SCENE = G.name
+LAYOUT = sorted(G.glob("layout_scene*.json"))[0]
 BACKENDS = ["openmvs", "gs3d_tsdf", "gs3d_tsdf_opaque"]
-PASS_ORDER = ["T02", "T04", "T08", "T16", "T30"]
+PASS_ORDER = ["T02", "T04", "T08", "T16", "T30", "ref", "dim"]
 
 
 def num(x):
@@ -36,7 +39,8 @@ def dim_error(row):
 
 
 rows = list(csv.DictReader(open(G / "summary.csv")))
-layout = json.loads((G / "layout_scene1.json").read_text())
+layout = json.loads(LAYOUT.read_text())
+OBJECTS = [o["name"] for o in layout["objects"]]
 passes = sorted({r["pass"] for r in rows}, key=lambda p: (PASS_ORDER.index(p) if p in PASS_ORDER else 99, p))
 chains = sorted({r["chain"] for r in rows}, key=lambda c: (c != "original", c.count("+"), c))
 
@@ -50,12 +54,12 @@ def agg(key, field, fn=np.nanmean):
     return fn(vals) if vals else np.nan
 
 
-lines = ["# Scene 1 (group1): object accuracy by pass, restoration chain and mesher", "",
+lines = [f"# {SCENE}: object accuracy by pass, restoration chain and mesher", "",
          f"Meshes scored: {len(mesh)}; object rows: {len(rows)}; "
          f"not detected: {sum(1 for r in rows if not r['status'].startswith('detected'))}.",
          "Chamfer = symmetric unsquared, mm (lower is better); F@2 = F-score at 2 mm; dim = mean |dimension error| in mm "
-         "against nominal web sizes (" + ", ".join(f"{o['name']} {o['reference'].get('diameter_mm', o['reference'].get('dims_mm'))}"
-                                             for o in layout["objects"]) + "). Averages are over the five objects.", ""]
+         "against nominal web sizes (" + ", ".join(f"{o['name']} {o['reference'].get('diameter_mm', o['reference'].get('dims_mm', o['reference'].get('path')))}"
+                                             for o in layout["objects"]) + "). Averages are over the " + str(len(OBJECTS)) + " objects.", ""]
 for backend in BACKENDS:
     keys = [k for k in mesh if k[2] == backend]
     if not keys:
@@ -82,7 +86,7 @@ for backend in BACKENDS:
 lines += ["", "Reconstructed-board offset above the marker plane (mm), mean per backend: " +
           ", ".join(f"{b} {np.mean([num(r['board_offset_mm']) for r in rows if r['backend'] == b]):+.2f}"
                     for b in BACKENDS if any(r['backend'] == b for r in rows)), ""]
-(G / "report_group1.md").write_text("\n".join(lines) + "\n")
+(G / f"report_{SCENE}.md").write_text("\n".join(lines) + "\n")
 
 # heatmap: mean Chamfer per chain x pass, one panel per backend, fixed colour scale
 present = [b for b in BACKENDS if any(k[2] == b for k in mesh)]
@@ -99,6 +103,6 @@ for ax, backend in zip(axes[0], present):
     ax.set_xticks(range(len(passes)), passes)
     ax.set_yticks(range(len(chains)), chains, fontsize=8)
     ax.set_title(f"{backend}: mean Chamfer (mm)", fontsize=10)
-fig.colorbar(im, ax=axes[0].tolist(), shrink=0.8, label="mean Chamfer over 5 objects (mm)")
-fig.savefig(G / "report_group1.png", dpi=140)
-print(f"wrote {G / 'report_group1.md'} and report_group1.png ({len(mesh)} meshes)")
+fig.colorbar(im, ax=axes[0].tolist(), shrink=0.8, label=f"mean Chamfer over {len(OBJECTS)} objects (mm)")
+fig.savefig(G / f"report_{SCENE}.png", dpi=140)
+print(f"wrote {G / f'report_{SCENE}.md'} and report_{SCENE}.png ({len(mesh)} meshes)")

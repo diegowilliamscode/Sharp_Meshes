@@ -361,12 +361,27 @@ def _run_locked(root, stage, task, status_dir, status, done):
     with open(status_dir / f"{task['id']}.log", "a") as log:
         log.write(f"\n=== {record['started']} on {record['host']} ===\n")
         log.flush()
-        code = subprocess.run(["bash", "-c", task["cmd"]], stdout=log, stderr=subprocess.STDOUT).returncode
+        code = subprocess.run(["bash", "-c", task["cmd"]], stdout=log, stderr=subprocess.STDOUT,
+                              env=_thread_env()).returncode
     record.update(seconds=time.time() - started, exit_code=code, finished=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                   state="completed" if code == 0 and done() else "failed")
     status.write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps(record))
     return 0 if record["state"] == "completed" else 1
+
+
+def _thread_env():
+    """Default OpenMP/BLAS threads to the pod's CPU limit. OpenMP otherwise sizes itself to the node's cores
+    (195 threads under a 3-CPU limit hung Open3D TSDF fusion for 3+ h on Dec 3). A task's own export still wins."""
+    env = os.environ.copy()
+    try:
+        quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()
+        cpus = max(1, int(int(quota) // int(period))) if quota != "max" else os.cpu_count()
+    except (OSError, ValueError):
+        cpus = os.cpu_count()
+    for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+        env.setdefault(name, str(cpus))
+    return env
 
 
 def status_summary(root):

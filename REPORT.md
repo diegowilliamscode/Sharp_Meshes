@@ -11,7 +11,7 @@ At a fixed handheld orbit speed, which combination of shutter time, ISO and imag
 | Scene | Objects (known geometry) | Passes |
 |---|---|---|
 | Group 1 (scene A) | baseball (Ø 73.8 mm), Rubik's cube (57 mm), golf ball (Ø 42.67 mm), 2 dice (16 mm) | T02, T04, T08, T16, T30, ref 4 ms/ISO 400 slow (269 frames), dim 8 ms/ISO 1600 |
-| Group 2 (scene B) | tuna can (YCB 007), card deck, AirPods case, Bic lighter | T02, T04, T08, T16, T30, ref 4 ms/ISO 400 long (245 frames), dim 8 ms/ISO 1600 |
+| Group 2 (scene B) | StarKist tuna can (cylinder Ø 87.3 × 33.0 mm, 307 can), Bicycle card-deck box on its short end (66 × 19 × 91 mm), BIC Maxi J26 lighter standing (82 × 25 × 15 mm), Penn tennis ball (Ø 67.0 mm) | T02, T04, T08, T16, T30, ref 4 ms/ISO 400 long (245 frames), dim 8 ms/ISO 1600 |
 
 - **Capture.** Sensor Recorder Pro 1.6: wide 1× lens, fixed shutter and ISO, focus locked at 0.349 (Group 1) / 0.348 (Group 2), white balance locked, gyro at ~100 Hz. Video is HEVC with the encoder's motion-compensated temporal filter (MCTF) on, which cannot be disabled. The sweep is brightness-matched (shutter × ISO ≈ 3200). Achieved shutter and ISO are logged per frame (`wide_info.csv`).
 - **Frames.** Every 10th frame (70–269 per pass), decoded once to lossless PNG (`pilot/decode_frames.py`). Every restorer reads the same decoded frames, and each frame's 0.5× resize is byte-checked against the COLMAP image.
@@ -86,7 +86,7 @@ With the calibrated noise model, BM3D's estimated noise is 0–0.36 grey levels 
 
 ### 4.5 Group 2 **[pending]**
 
-Same tables for the tuna can, card deck, AirPods case and Bic lighter. T04/T08/T30: original + 4 singles (+ T08 cascades); dim: original + 4 singles; T02/T16/ref: original only.
+Same tables for the tuna can, card-deck box, BIC lighter and tennis ball (layout: `pilot/results/score_objects_tests/group2/layout_scene2.json`, which lists the nominal-size sources and assumptions; the lighter is scored by Chamfer/F-score only). T04/T08/T30: original + 4 singles (+ T08 cascades); dim: original + 4 singles; T02/T16/ref: original only.
 
 ## 5. Reproduction
 
@@ -99,7 +99,7 @@ Same tables for the tuna can, card deck, AirPods case and Bic lighter. T04/T08/T
 
 **Not attempted:**
 - Grasp and simulation transfer: Unitree Dex3-1 grasps; MuJoCo/Isaac Sim export.
-- Printed CAD objects (household objects with public CAD or primitive geometry were used instead).
+- Printed CAD objects (household objects with public CAD or primitive geometry were used instead). The YCB tuna-can mesh was not used: the captured can is a different product (StarKist Solid White), so it is scored as a measured cylinder.
 - Caliper measurements (a mm ruler and nominal published sizes were used instead).
 - The paired-data synthesis and NAFNet fine-tuning branch.
 - BAD-Gaussians.

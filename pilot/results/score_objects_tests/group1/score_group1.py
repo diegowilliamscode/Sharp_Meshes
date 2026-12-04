@@ -1,31 +1,41 @@
-"""Score held-out scene 1 (group1) meshes as they land on the Nautilus PVC.
+"""Score held-out meshes of scene 1 (group1) and scene 2 (group2) as they land on the Nautilus PVC.
 
-Each poll lists the PVC once (read-only `find` through the sharp-meshes-sync pod), fetches every finished mesh
-not scored yet, runs pilot/score_objects.py with layout_scene1.json, and rewrites summary.csv.
+Each poll lists the PVC once (read-only `stat` through the sharp-meshes-sync pod), fetches every finished mesh not
+scored yet, runs pilot/score_objects.py with that scene's layout, and rewrites the scene's summary.csv.
 Finished = gs3d/timing.json exists (gs3d meshes) or the file size is unchanged since the previous poll (OpenMVS).
 Passes come from pilot/heldout/dataset.json; each pass uses its own metric/ (fixed-pose chains share it).
 
+  scene   results dir                                   runs     layout
+  group1  pilot/results/score_objects_tests/group1/     runs_v2  layout_scene1.json   (unchanged from before)
+  group2  pilot/results/score_objects_tests/group2/     runs     layout_scene2.json
+
   .venv/bin/python pilot/results/score_objects_tests/group1/score_group1.py            # one pass
-  .venv/bin/python pilot/results/score_objects_tests/group1/score_group1.py --watch 10 # poll every 10 min
+  .venv/bin/python pilot/results/score_objects_tests/group1/score_group1.py --watch 5  # poll every 5 min
 Event lines start with SCORED / FAILED / ERROR / HEARTBEAT / DONE.
+
+Cluster dependencies: kubectl's current context reaches namespace ucsdarclab; a running pod named
+sharp-meshes-sync mounts the PVC at /data and has sh, stat (GNU, -c), cat and tar.
 """
 import argparse
 import csv
 import json
 import subprocess
-import sys
 import time
 from pathlib import Path
 
 NS, POD = "ucsdarclab", "sharp-meshes-sync"
-ROOT = "/data/sharp_meshes/heldout_20261202/group1"
-G = Path("pilot/results/score_objects_tests/group1")
+BASE = "/data/sharp_meshes/heldout_20261202"
+T = Path("pilot/results/score_objects_tests")
+SCENES = {  # runs_v2 = scorer 2026-12-03 sphere-shell; group1/runs/ = superseded first rule
+    "group1": {"dir": T / "group1", "runs": "runs_v2", "layout": "layout_scene1.json"},
+    "group2": {"dir": T / "group2", "runs": "runs", "layout": "layout_scene2.json"},
+}
 PY = ".venv/bin/python"
-RUNS = G / "runs_v2"  # scorer 2026-12-03 sphere-shell; runs/ = superseded first rule
 CHAINS = ["original", "gopro", "sidd", "rltv", "bm3d", "bm3d+rltv", "bm3d+gopro", "sidd+rltv", "sidd+gopro",
           "rltv+bm3d", "gopro+bm3d", "rltv+sidd", "gopro+sidd"]
 MESHES = {"openmvs": "openmvs/scene_dense_mesh.ply", "gs3d_tsdf": "gs3d/mesh/fuse_post.ply",
           "gs3d_tsdf_opaque": "gs3d/mesh/fuse_opaque_post.ply"}
+STATE = T / "group1" / "watch_state.json"  # shared by both scenes; keys are "<scene>/<run name>" for group2
 
 
 def log(*a):
@@ -39,8 +49,9 @@ def kexec(*cmd, timeout=600, **kw):
 def remote_listing(attempts=4):
     # stat on shell globs touches only these paths (a find over the PVC walks every restored frame, which can take
     # minutes on a cold cache and the API proxy resets idle exec streams). Retried: resets are frequent.
-    globs = (f"{ROOT}/*/recon/*/openmvs/scene_dense_mesh.ply {ROOT}/*/recon/*/gs3d/mesh/fuse*post.ply "
-             f"{ROOT}/*/recon/*/gs3d/timing.json {ROOT}/*/metric/scale.json")
+    globs = " ".join(f"{BASE}/{s}/*/{g}" for s in SCENES for g in
+                     ("recon/*/openmvs/scene_dense_mesh.ply", "recon/*/gs3d/mesh/fuse*post.ply",
+                      "recon/*/gs3d/timing.json", "metric/scale.json"))
     err = ""
     for i in range(attempts):
         try:
@@ -79,16 +90,16 @@ def fetch(remote, local, size=None, attempts=3):
     raise RuntimeError(f"fetch failed {attempts}x: {remote}")
 
 
-def fetch_metric(pass_):
-    m = G / "metric" / pass_
+def fetch_metric(scene, pass_):
+    m = SCENES[scene]["dir"] / "metric" / pass_
     if (m / "scale.json").exists():
         return m
     (m / "sparse" / "0").mkdir(parents=True, exist_ok=True)
-    fetch(f"{ROOT}/{pass_}/metric/scale.json", m / "scale.json.tmp")
-    tar = subprocess.run(f"kubectl -n {NS} exec {POD} -- tar -C {ROOT}/{pass_}/metric/sparse/0 -cf - . | "
+    fetch(f"{BASE}/{scene}/{pass_}/metric/scale.json", m / "scale.json.tmp")
+    tar = subprocess.run(f"kubectl -n {NS} exec {POD} -- tar -C {BASE}/{scene}/{pass_}/metric/sparse/0 -cf - . | "
                          f"tar -xf - -C {m / 'sparse' / '0'}", shell=True, timeout=600)
-    if tar.returncode != 0:
-        raise RuntimeError(f"sparse model fetch failed for {pass_}")
+    if tar.returncode != 0 or not any((m / "sparse" / "0").glob("images.*")):
+        raise RuntimeError(f"sparse model fetch failed for {scene}/{pass_}")
     (m / "scale.json.tmp").rename(m / "scale.json")
     return m
 
@@ -103,9 +114,10 @@ def short(out):
     return "; ".join(parts)
 
 
-def summary():
+def summary(scene):
+    cfg = SCENES[scene]
     rows = []
-    for f in sorted((RUNS).glob("*/score_objects.json")):
+    for f in sorted((cfg["dir"] / cfg["runs"]).glob("*/score_objects.json")):
         role, chain, backend = f.parent.name.split("__")
         d = json.loads(f.read_text())
         for o in d["objects"]:
@@ -123,53 +135,58 @@ def summary():
                          "board_offset_mm": d["reconstructed_board"].get("offset_at_centre_mm"),
                          "board_rms_mm": d["reconstructed_board"].get("inlier_rms_mm")})
     if rows:
-        with open(G / "summary.csv", "w", newline="") as fh:  # regenerated from runs/ every time
+        with open(cfg["dir"] / "summary.csv", "w", newline="") as fh:  # regenerated from the runs dir every time
             w = csv.DictWriter(fh, fieldnames=list(rows[0]))
             w.writeheader()
             w.writerows(rows)
 
 
 def poll(prev_sizes, state):
-    passes = [(p["pass"], p.get("role", p["pass"])) for p in json.loads(Path("pilot/heldout/dataset.json").read_text())["passes"]
-              if p["scene"] == "group1"]
+    passes = [(p["scene"], p["pass"], p.get("role", p["pass"]))
+              for p in json.loads(Path("pilot/heldout/dataset.json").read_text())["passes"] if p["scene"] in SCENES]
     listing = remote_listing()
-    scored, failed, expected, done = [], [], 0, 0
-    for pass_, role in passes:
+    scored, failed, touched, expected, done = [], [], set(), 0, 0
+    for scene, pass_, role in passes:
+        cfg = SCENES[scene]
+        runs = cfg["dir"] / cfg["runs"]
         for chain in CHAINS:
             for backend, rel in MESHES.items():
                 expected += 1
                 name = f"{role}__{chain}__{backend}"
-                out = RUNS / name
-                if out.exists() or name in state["failed"]:
+                key = name if scene == "group1" else f"{scene}/{name}"
+                out = runs / name
+                if out.exists() or key in state["failed"]:
                     done += 1
                     continue
-                remote = f"{ROOT}/{pass_}/recon/{chain}/{rel}"
+                root = f"{BASE}/{scene}/{pass_}"
+                remote = f"{root}/recon/{chain}/{rel}"
                 size = listing.get(remote)
                 if not size:
                     continue
-                finished = (f"{ROOT}/{pass_}/recon/{chain}/gs3d/timing.json" in listing if backend.startswith("gs3d")
+                finished = (f"{root}/recon/{chain}/gs3d/timing.json" in listing if backend.startswith("gs3d")
                             else prev_sizes.get(remote) == size)
-                if not finished or f"{ROOT}/{pass_}/metric/scale.json" not in listing:
+                if not finished or f"{root}/metric/scale.json" not in listing:
                     continue
                 try:
-                    metric = fetch_metric(pass_)
-                    mesh = G / "meshes" / pass_ / chain / rel
+                    metric = fetch_metric(scene, pass_)
+                    mesh = cfg["dir"] / "meshes" / pass_ / chain / rel
                     if not mesh.exists() or mesh.stat().st_size != size:
                         fetch(remote, mesh, size)
-                    (RUNS).mkdir(parents=True, exist_ok=True)
-                    with open(RUNS / f"{name}.log", "w") as fh:
+                    runs.mkdir(parents=True, exist_ok=True)
+                    with open(runs / f"{name}.log", "w") as fh:
                         r = subprocess.run([PY, "pilot/score_objects.py", str(mesh), str(metric / "scale.json"),
-                                            str(metric / "sparse" / "0"), str(G / "layout_scene1.json"), str(out)],
+                                            str(metric / "sparse" / "0"), str(cfg["dir"] / cfg["layout"]), str(out)],
                                            stdout=fh, stderr=subprocess.STDOUT, timeout=3600)
                     if r.returncode != 0:
-                        raise RuntimeError(f"scorer exit {r.returncode}, see runs_v2/{name}.log")
-                    scored.append(f"{name}: {short(out)}")
+                        raise RuntimeError(f"scorer exit {r.returncode}, see {runs / name}.log")
+                    scored.append(f"{key}: {short(out)}")
+                    touched.add(scene)
                     done += 1
                 except Exception as exc:  # record and move on; never retried automatically
-                    state["failed"][name] = str(exc)
-                    failed.append(f"{name}: {exc}")
+                    state["failed"][key] = str(exc)
+                    failed.append(f"{key}: {exc}")
                     done += 1
-    return listing, scored, failed, expected, done
+    return listing, scored, failed, touched, expected, done
 
 
 def main():
@@ -178,22 +195,23 @@ def main():
     ap.add_argument("--max-hours", type=float, default=20)
     ap.add_argument("--heartbeat-hours", type=float, default=2)
     args = ap.parse_args()
-    state_path = G / "watch_state.json"
-    state = json.loads(state_path.read_text()) if state_path.exists() else {"failed": {}}
+    state = json.loads(STATE.read_text()) if STATE.exists() else {"failed": {}}
     prev, start, last_beat, errors = {}, time.time(), time.time(), 0
     while True:
         try:
-            prev, scored, failed, expected, done = poll(prev, state)
+            prev, scored, failed, touched, expected, done = poll(prev, state)
             errors = 0
-            state_path.write_text(json.dumps(state, indent=1))
-            if scored or failed:
-                summary()
+            tmp = STATE.with_name(STATE.name + ".tmp")
+            tmp.write_text(json.dumps(state, indent=1))
+            tmp.replace(STATE)
+            for scene in touched:
+                summary(scene)
             for s in scored:
                 log("SCORED", s)
             for f in failed:
                 log("FAILED", f)
             if done >= expected:
-                log(f"DONE all {expected} group1 meshes handled ({len(state['failed'])} failed); summary.csv written")
+                log(f"DONE all {expected} meshes handled ({len(state['failed'])} failed); summary.csv written")
                 return
             if not args.watch:
                 log(f"pass finished: {done}/{expected} handled")

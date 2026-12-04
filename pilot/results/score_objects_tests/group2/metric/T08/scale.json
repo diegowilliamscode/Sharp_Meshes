@@ -1,0 +1,177 @@
+{
+  "confirmed_marker_edge_mm": 42.0,
+  "scale_fit_marker_ids": [
+    1,
+    2
+  ],
+  "withheld_scale_check_marker_id": 3,
+  "skipped_markers": {
+    "0": "seen in 0 views (fewer than four)"
+  },
+  "meters_per_original_sfm_unit": 0.04936146534239957,
+  "reconstructed_marker_edges_mm": {
+    "1": [
+      41.48041853504074,
+      42.62770962728873,
+      41.697956093377975,
+      42.769810291706726
+    ],
+    "2": [
+      41.5349850718986,
+      42.366094655668675,
+      41.50484647082173,
+      42.30204390662204
+    ],
+    "3": [
+      42.859677899101314,
+      43.38841332859883,
+      42.414040501555746,
+      43.13932109022995
+    ]
+  },
+  "withheld_marker_mean_edge_mm": 42.95036320487146,
+  "withheld_marker_edge_rmse_mm": 1.0168849178748576,
+  "board_corner_plane_rms_mm": 0.2829673813322468,
+  "triangulation_quality_at_960x540": {
+    "1": [
+      {
+        "observations": 36,
+        "inliers": 36,
+        "rms_error_px": 0.6602204836117364
+      },
+      {
+        "observations": 36,
+        "inliers": 35,
+        "rms_error_px": 1.032151462795647
+      },
+      {
+        "observations": 36,
+        "inliers": 31,
+        "rms_error_px": 0.6900250721980415
+      },
+      {
+        "observations": 36,
+        "inliers": 36,
+        "rms_error_px": 0.8762556141773131
+      }
+    ],
+    "2": [
+      {
+        "observations": 30,
+        "inliers": 30,
+        "rms_error_px": 0.4741112071618909
+      },
+      {
+        "observations": 30,
+        "inliers": 27,
+        "rms_error_px": 0.5741087232109803
+      },
+      {
+        "observations": 30,
+        "inliers": 28,
+        "rms_error_px": 0.6580432729995153
+      },
+      {
+        "observations": 30,
+        "inliers": 30,
+        "rms_error_px": 0.7373250500714319
+      }
+    ],
+    "3": [
+      {
+        "observations": 62,
+        "inliers": 59,
+        "rms_error_px": 0.6447912881176561
+      },
+      {
+        "observations": 62,
+        "inliers": 60,
+        "rms_error_px": 0.8195361617307222
+      },
+      {
+        "observations": 62,
+        "inliers": 60,
+        "rms_error_px": 0.8908276136433253
+      },
+      {
+        "observations": 62,
+        "inliers": 61,
+        "rms_error_px": 0.8399098210588518
+      }
+    ]
+  },
+  "marker_corners_m": {
+    "1": [
+      [
+        0.1153899429068639,
+        0.11652936069249248,
+        0.15939096491601024
+      ],
+      [
+        0.11759087746601601,
+        0.13091218412884653,
+        0.12054620466566059
+      ],
+      [
+        0.07505999814753388,
+        0.13134411731702048,
+        0.11770730238025058
+      ],
+      [
+        0.07270630395602183,
+        0.1167146872194514,
+        0.1566836983275218
+      ]
+    ],
+    "2": [
+      [
+        -0.025885496137064867,
+        0.07205754220374878,
+        0.27830951316502167
+      ],
+      [
+        -0.02433275249792833,
+        0.08608042357138133,
+        0.23924414781074313
+      ],
+      [
+        -0.06666567814873807,
+        0.08603210155552646,
+        0.23756872332755175
+      ],
+      [
+        -0.06813780493237644,
+        0.07138084216553559,
+        0.27637369364820247
+      ]
+    ],
+    "3": [
+      [
+        -0.020746439941288795,
+        0.11786485732349143,
+        0.15368380544059104
+      ],
+      [
+        -0.01911415137880942,
+        0.13209232625175277,
+        0.11328743491601456
+      ],
+      [
+        -0.06247981394971801,
+        0.1320704841785188,
+        0.11188271292100385
+      ],
+      [
+        -0.06384547918828026,
+        0.11785436588825451,
+        0.15182001091274344
+      ]
+    ]
+  },
+  "limitations": [
+    "Scale assumes the user-confirmed printed edge size.",
+    "Marker 3 is withheld from scale fitting, but shares camera poses with the other markers.",
+    "The 100 mm line was confirmed by the user; its endpoints have not been measured in the reconstruction.",
+    "The sparse reconstruction and board check do not establish laptop surface accuracy."
+  ]
+}
