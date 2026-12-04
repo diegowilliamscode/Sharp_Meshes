@@ -122,6 +122,9 @@ Early observation (T02 original, OpenMVS): the glossy black BIC lighter is recon
 - A Nautilus node failure evicted two prepare tasks; they were rerun, with partial outputs kept as `*.evicted_0603`.
 - One Group 2 prepare hung for 4 h in `apt-get`; package installs are now time-bounded.
 - Group 2 marker 0 was occluded, handled as described in §2.
+- The Group 2 dim pass's withheld marker 3 could not be triangulated (its corners smear by 2–8 px under motion blur; fewer than four views agree within 2 px). Its scale uses markers 0–2, the withheld check is reported as unavailable, and a leave-one-out check among markers 0–2 is given instead (41.70 / 41.93 / 42.42 mm vs 42 mm; board-plane RMS 0.39 mm).
+- The Group 2 reference prepare (245 frames) hit the 6 h pod limit in COLMAP exhaustive matching with 23 of 25 blocks done. It was resumed (`reconstruct_pilot.py --resume`: frames re-decoded and checked byte-equal, existing features and matches reused), and reconstructions that had been launched against the incomplete prepare were deleted.
+- Sixteen Group 2 BM3D shards (T08, T30) stopped at the same moment (08:31 UTC Dec 4, a node event) and were rerun (`pilot/heldout/jobs_g2bm/`).
 - An Open3D TSDF run was CPU-throttled for 3+ h on one node and rerun with `OMP_NUM_THREADS=3`; the output is kept as `gs3d.failed-omp-throttle-a10`.
 - One status file reads "failed" for `group1.dim_8ms_1600.original.gs3d` even though its output exists: a duplicate job copy refused to overwrite it.
 - The first noise calibration was rejected (saturated flats, negative fitted gain) and replaced, with every version kept under `pilot/results/noise_calib_2026-12-02*`.
