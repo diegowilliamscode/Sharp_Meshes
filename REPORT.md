@@ -87,7 +87,9 @@ With the calibrated noise model, BM3D's estimated noise is 0–0.36 grey levels 
 
 ### 4.5 Group 2 **[pending]**
 
-Same tables for the tuna can, card-deck box, BIC lighter and tennis ball (layout: `pilot/results/score_objects_tests/group2/layout_scene2.json`, which lists the nominal-size sources and assumptions; the lighter is scored by Chamfer/F-score only). T04/T08/T30: original + 4 singles (+ T08 cascades); dim: original + 4 singles; T02/T16/ref: original only.
+Same tables for the tuna can, card-deck box, BIC lighter and tennis ball (layout: `pilot/results/score_objects_tests/group2/layout_scene2.json`, which lists the nominal-size sources and assumptions; the lighter is scored by Chamfer/F-score only).
+
+Early observation (T02 original, OpenMVS): the glossy black BIC lighter is reconstructed at the right pose and outline (≈24 mm wide, ≈83 mm tall) but only one side survives (slices 7–12 mm deep instead of 15 mm). The scorer counts the visible-but-missing side (reference-to-reconstruction 3.7 mm), and the half-shell fit shifts ≈4 mm toward the surviving side: a multi-view-stereo failure on specular surfaces, not a scoring error. The deck box reads ≈93.7 mm tall (after T02's scale correction) against the published 91 mm, so its nominal height is suspect until measured. T04/T08/T30: original + 4 singles (+ T08 cascades); dim: original + 4 singles; T02/T16/ref: original only.
 
 ## 5. Reproduction
 
