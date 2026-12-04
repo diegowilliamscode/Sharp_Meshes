@@ -71,7 +71,7 @@ Mean over five objects: Chamfer (mm) / F@2 mm / mean dimension error (mm). Sourc
 
 Only the 30 ms pass, the one with real motion blur, improves. There, a *denoiser* trained on SIDD helps most, probably because it also smooths the HEVC block and ringing artefacts that blur makes worse.
 
-**Exposure sweep (original frames, OpenMVS):** T04 0.81 → T08 0.77 → T30 1.16 mm; dim (8 ms, ISO 1600) 0.83 mm. **[pending: T02, T16 and the reference.]** Recommendation for this phone and orbit speed: keep the shutter at ≤ 8 ms and raise ISO. The phone's own denoising keeps ISO 1600 noise harmless for geometry, while 30 ms blur is not fully recoverable.
+**Exposure sweep (original frames, OpenMVS):** T04 0.81 → T08 0.77 → T30 1.16 mm; dim (8 ms, ISO 1600) 0.83 mm; bright slow reference (4 ms, ISO 400) 0.85 mm, so the reference is no more accurate than the short-shutter passes and cannot serve as a better-than-test ground truth (scoring stays against nominal object geometry). **[pending: T02, T16.]** Recommendation for this phone and orbit speed: keep the shutter at ≤ 8 ms and raise ISO. The phone's own denoising keeps ISO 1600 noise harmless for geometry, while 30 ms blur is not fully recoverable.
 
 ### 4.3 3DGS meshes and backend comparison
 

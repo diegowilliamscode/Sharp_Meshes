@@ -125,3 +125,6 @@ error: cannot exec into a container in a completed pod; current phase is Failed
 2026-12-03 21:45:02 decoded core passes: 2/3
 2026-12-03 21:47:03 decoded core passes: 2/3
 2026-12-03 21:49:04 decoded core passes: 2/3
+2026-12-03 21:51:05 decoded core passes: 2/3
+2026-12-03 21:53:06 decoded core passes: 2/3
+2026-12-03 21:55:07 decoded core passes: 2/3

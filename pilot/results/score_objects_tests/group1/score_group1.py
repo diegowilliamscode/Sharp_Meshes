@@ -36,6 +36,11 @@ CHAINS = ["original", "gopro", "sidd", "rltv", "bm3d", "bm3d+rltv", "bm3d+gopro"
 MESHES = {"openmvs": "openmvs/scene_dense_mesh.ply", "gs3d_tsdf": "gs3d/mesh/fuse_post.ply",
           "gs3d_tsdf_opaque": "gs3d/mesh/fuse_opaque_post.ply"}
 STATE = T / "group1" / "watch_state.json"  # shared by both scenes; keys are "<scene>/<run name>" for group2
+# Reproduction check (Dec 3): group1 T30 original and sidd re-run from their manifest entries into a fresh folder.
+# Scored with the same metric/layout as the original runs and compared object by object with runs_v2.
+REPRO_ROOT = f"{BASE}/repro_20261203/group1/T30/recon"
+REPRO_DIR = T / "group1" / "repro_20261203"
+REPRO = {f"T30__{c}__openmvs": f"{REPRO_ROOT}/{c}/openmvs/scene_dense_mesh.ply" for c in ("original", "sidd")}
 
 
 def log(*a):
@@ -51,7 +56,7 @@ def remote_listing(attempts=4):
     # minutes on a cold cache and the API proxy resets idle exec streams). Retried: resets are frequent.
     globs = " ".join(f"{BASE}/{s}/*/{g}" for s in SCENES for g in
                      ("recon/*/openmvs/scene_dense_mesh.ply", "recon/*/gs3d/mesh/fuse*post.ply",
-                      "recon/*/gs3d/timing.json", "metric/scale.json"))
+                      "recon/*/gs3d/timing.json", "metric/scale.json")) + " " + " ".join(REPRO.values())
     err = ""
     for i in range(attempts):
         try:
@@ -186,7 +191,61 @@ def poll(prev_sizes, state):
                     state["failed"][key] = str(exc)
                     failed.append(f"{key}: {exc}")
                     done += 1
+    for name, remote in REPRO.items():
+        expected += 1
+        key, out = f"repro/{name}", REPRO_DIR / name
+        if out.exists() or key in state["failed"]:
+            done += 1
+            continue
+        size = listing.get(remote)
+        if not size or prev_sizes.get(remote) != size:  # OpenMVS: finished once the size is stable across polls
+            continue
+        try:
+            metric = fetch_metric("group1", "T30")
+            mesh = REPRO_DIR / "meshes" / name / "scene_dense_mesh.ply"
+            if not mesh.exists() or mesh.stat().st_size != size:
+                fetch(remote, mesh, size)
+            with open(REPRO_DIR / f"{name}.log", "w") as fh:
+                r = subprocess.run([PY, "pilot/score_objects.py", str(mesh), str(metric / "scale.json"),
+                                    str(metric / "sparse" / "0"), str(SCENES["group1"]["dir"] / "layout_scene1.json"),
+                                    str(out)], stdout=fh, stderr=subprocess.STDOUT, timeout=3600)
+            if r.returncode != 0:
+                raise RuntimeError(f"scorer exit {r.returncode}, see {REPRO_DIR / name}.log")
+            scored.append(f"{key}: {repro_compare(name)}")
+            done += 1
+        except Exception as exc:
+            state["failed"][key] = str(exc)
+            failed.append(f"{key}: {exc}")
+            done += 1
     return listing, scored, failed, touched, expected, done
+
+
+def repro_compare(name):
+    """Object-by-object difference between the reproduction run and the original runs_v2 result; writes
+    repro_20261203/<name>.compare.json and returns a one-line summary."""
+    old = json.loads((SCENES["group1"]["dir"] / "runs_v2" / name / "score_objects.json").read_text())
+    new = json.loads((REPRO_DIR / name / "score_objects.json").read_text())
+    rows, old_cd, new_cd = [], [], []
+    for o, n in zip(old["objects"], new["objects"]):
+        mo, mn = o.get("metrics") or {}, n.get("metrics") or {}
+        row = {"object": o["name"], "status_original": o["status"], "status_repro": n["status"]}
+        for k, f in (("chamfer_mm", lambda m: m["chamfer_mm"]), ("f2", lambda m: m["fscore"]["2.0"]["fscore"]),
+                     ("normal_consistency", lambda m: m["normal_consistency"])):
+            if mo and mn:
+                row[k] = {"original": f(mo), "repro": f(mn), "diff": f(mn) - f(mo)}
+        if mo and mn:
+            old_cd.append(mo["chamfer_mm"])
+            new_cd.append(mn["chamfer_mm"])
+        rows.append(row)
+    out = {"mesh": name, "objects": rows,
+           "mean_chamfer_mm": {"original": sum(old_cd) / len(old_cd), "repro": sum(new_cd) / len(new_cd),
+                               "diff": (sum(new_cd) - sum(old_cd)) / len(new_cd)} if new_cd else None,
+           "board_offset_mm": {"original": old["reconstructed_board"].get("offset_at_centre_mm"),
+                               "repro": new["reconstructed_board"].get("offset_at_centre_mm")}}
+    (REPRO_DIR / f"{name}.compare.json").write_text(json.dumps(out, indent=1))
+    m = out["mean_chamfer_mm"]
+    return (f"REPRO mean CD {m['repro']:.3f} vs original {m['original']:.3f} (diff {m['diff']:+.3f} mm); " +
+            "; ".join(f"{r['object']} {r['chamfer_mm']['diff']:+.3f}" for r in rows if "chamfer_mm" in r)) if m else "no objects"
 
 
 def main():
