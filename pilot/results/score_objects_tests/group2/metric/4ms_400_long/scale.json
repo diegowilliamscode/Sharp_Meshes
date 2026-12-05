@@ -1,0 +1,177 @@
+{
+  "confirmed_marker_edge_mm": 42.0,
+  "scale_fit_marker_ids": [
+    1,
+    2
+  ],
+  "withheld_scale_check_marker_id": 3,
+  "skipped_markers": {
+    "0": "Fewer than four views support a marker corner within two pixels"
+  },
+  "meters_per_original_sfm_unit": 0.04628611467596843,
+  "reconstructed_marker_edges_mm": {
+    "1": [
+      41.17512037014398,
+      42.141123413810675,
+      41.61924146730407,
+      42.35647988213236
+    ],
+    "2": [
+      41.68740820271709,
+      42.51980601177044,
+      41.858876586189325,
+      42.161759958692066
+    ],
+    "3": [
+      42.128003156198176,
+      42.537736476323424,
+      41.70428655075973,
+      42.38636278371655
+    ]
+  },
+  "withheld_marker_mean_edge_mm": 42.189097241749465,
+  "withheld_marker_edge_rmse_mm": 0.36819423225663256,
+  "board_corner_plane_rms_mm": 0.26115937898116875,
+  "triangulation_quality_at_960x540": {
+    "1": [
+      {
+        "observations": 71,
+        "inliers": 66,
+        "rms_error_px": 0.7431440880823585
+      },
+      {
+        "observations": 71,
+        "inliers": 42,
+        "rms_error_px": 1.205575243329311
+      },
+      {
+        "observations": 71,
+        "inliers": 53,
+        "rms_error_px": 1.1720355755512406
+      },
+      {
+        "observations": 71,
+        "inliers": 64,
+        "rms_error_px": 0.9671947710220024
+      }
+    ],
+    "2": [
+      {
+        "observations": 42,
+        "inliers": 41,
+        "rms_error_px": 1.1563993094775855
+      },
+      {
+        "observations": 42,
+        "inliers": 37,
+        "rms_error_px": 0.9237587017522945
+      },
+      {
+        "observations": 42,
+        "inliers": 32,
+        "rms_error_px": 1.2540374132429528
+      },
+      {
+        "observations": 42,
+        "inliers": 28,
+        "rms_error_px": 1.0368598016535764
+      }
+    ],
+    "3": [
+      {
+        "observations": 45,
+        "inliers": 45,
+        "rms_error_px": 0.776633695960499
+      },
+      {
+        "observations": 45,
+        "inliers": 41,
+        "rms_error_px": 0.7400538052708495
+      },
+      {
+        "observations": 45,
+        "inliers": 31,
+        "rms_error_px": 1.0978852230529623
+      },
+      {
+        "observations": 45,
+        "inliers": 43,
+        "rms_error_px": 0.7774795854867195
+      }
+    ]
+  },
+  "marker_corners_m": {
+    "1": [
+      [
+        0.10980226522776515,
+        0.12745606444962818,
+        0.08475733913384705
+      ],
+      [
+        0.1099522691122083,
+        0.14650570799393256,
+        0.0482542006774699
+      ],
+      [
+        0.0678233683756126,
+        0.1462565875897246,
+        0.04727035905998452
+      ],
+      [
+        0.06746351759172697,
+        0.12655340429719636,
+        0.08392845960908737
+      ]
+    ],
+    "2": [
+      [
+        -0.023686465627935954,
+        0.061238235442170885,
+        0.1994343625145878
+      ],
+      [
+        -0.023701437860296846,
+        0.081183624369485,
+        0.16282806197724317
+      ],
+      [
+        -0.06619498260497257,
+        0.0798452690674537,
+        0.16216371011538355
+      ],
+      [
+        -0.0658036788217502,
+        0.05944087983318135,
+        0.19871057496564637
+      ]
+    ],
+    "3": [
+      [
+        -0.024193856260031333,
+        0.1244189166741971,
+        0.08280487567120563
+      ],
+      [
+        -0.024348569107142462,
+        0.1443065265110989,
+        0.04566692084277236
+      ],
+      [
+        -0.06686194008201451,
+        0.14291590717366962,
+        0.04529477740213346
+      ],
+      [
+        -0.06655290462061646,
+        0.12312584736759552,
+        0.08200316263852718
+      ]
+    ]
+  },
+  "limitations": [
+    "Scale assumes the user-confirmed printed edge size.",
+    "Marker 3 is withheld from scale fitting, but shares camera poses with the other markers.",
+    "The 100 mm line was confirmed by the user; its endpoints have not been measured in the reconstruction.",
+    "The sparse reconstruction and board check do not establish laptop surface accuracy."
+  ]
+}

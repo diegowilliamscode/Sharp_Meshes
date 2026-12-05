@@ -705,6 +705,18 @@ def score(args):
             d = np.min(np.linalg.norm(lo_uv + (cl["cells"] + 0.5) * cell - e, axis=1))
             if best is None or d < best[0]:
                 best = (d, cl["id"])
+        if best is None or best[0] > radius:
+            # Fallback (only when nothing is within the radius): a ring-shaped cluster, e.g. a can whose lid sank
+            # below the segmentation height, still claims an expected position inside its filled outline.
+            for cl in clusters:
+                c0 = cl["cells"].min(axis=0)
+                box = np.zeros(cl["cells"].max(axis=0) - c0 + 1, bool)
+                box[tuple((cl["cells"] - c0).T)] = True
+                k = np.floor((e - lo_uv) / cell).astype(int) - c0
+                if np.all(k >= 0) and np.all(k < box.shape) and ndimage.binary_fill_holes(box)[tuple(k)]:
+                    best = (0.0, cl["id"])
+                    match_info[oi]["inside_filled_outline"] = True
+                    break
         if best is not None and best[0] <= radius:
             claims.setdefault(best[1], []).append(oi)
             clusters[best[1]]["assigned_to"].append(obj["name"])

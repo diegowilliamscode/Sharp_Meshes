@@ -1,0 +1,78 @@
+[
+  {
+    "scene": "group2",
+    "pass": "dim_8ms_1600",
+    "chain": "original",
+    "id": "group2.dim_8ms_1600.original.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/original/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '' || { for i in $(seq 360); do test -s '' && break; sleep 10; done; test -s ''; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/session /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/colmap/images /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/original/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/original/e2e/colmap /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/original/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/original/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "dim_8ms_1600",
+      "chain": "original",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "dim_8ms_1600",
+    "chain": "gopro",
+    "id": "group2.dim_8ms_1600.gopro.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/gopro/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/gopro/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/gopro/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/gopro/restoration.json'; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/session /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/gopro/images /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/gopro/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/gopro/e2e/colmap /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/gopro/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/gopro/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "dim_8ms_1600",
+      "chain": "gopro",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "dim_8ms_1600",
+    "chain": "sidd",
+    "id": "group2.dim_8ms_1600.sidd.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/sidd/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/sidd/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/sidd/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/sidd/restoration.json'; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/session /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/sidd/images /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/sidd/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/sidd/e2e/colmap /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/sidd/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/sidd/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "dim_8ms_1600",
+      "chain": "sidd",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  },
+  {
+    "scene": "group2",
+    "pass": "dim_8ms_1600",
+    "chain": "rltv",
+    "id": "group2.dim_8ms_1600.rltv.e2e",
+    "kind": "e2e",
+    "device": "cpu",
+    "marker": "/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/rltv/e2e/colmap/reconstruction.json",
+    "cmd": "set -euo pipefail; test -z '/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/rltv/restoration.json' || { for i in $(seq 360); do test -s '/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/rltv/restoration.json' && break; sleep 10; done; test -s '/data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/rltv/restoration.json'; }; cd /data/sharp_meshes/heldout_20261202/code/pilot && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u sfm_images.py /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/session /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/variants/rltv/images /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/colmap/selected_frames.json /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/rltv/e2e/colmap && /data/sharp_meshes/heldout_20261202/envs/py/bin/python -u scale_reconstruction.py /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/rltv/e2e/colmap /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/rltv/e2e/metric --marker-side-mm 42 || { echo 'e2e scale failed (registration or markers); recorded as an outcome'; test -s /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/recon/rltv/e2e/colmap/reconstruction.json; }",
+    "run_key": {
+      "dataset": "heldout_20261202",
+      "scene": "group2",
+      "pass": "dim_8ms_1600",
+      "chain": "rltv",
+      "pose_mode": "end_to_end",
+      "backend": "e2e",
+      "config_hash": "b198dc02935b"
+    }
+  }
+]

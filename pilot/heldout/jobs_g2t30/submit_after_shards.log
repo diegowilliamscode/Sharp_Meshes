@@ -1,0 +1,18 @@
+2026-12-04 07:40:16 T30 shards 2,21: 0/2
+2026-12-04 07:42:17 T30 shards 2,21: 0/2
+2026-12-04 07:44:18 T30 shards 2,21: 0/2
+2026-12-04 07:46:19 T30 shards 2,21: 0/2
+2026-12-04 07:48:20 T30 shards 2,21: 0/2
+2026-12-04 07:50:20 T30 shards 2,21: 0/2
+2026-12-04 07:52:21 T30 shards 2,21: 0/2
+2026-12-04 07:54:22 T30 shards 2,21: 0/2
+2026-12-04 07:56:23 T30 shards 2,21: 0/2
+2026-12-04 07:58:24 T30 shards 2,21: 0/2
+2026-12-04 08:00:24 T30 shards 2,21: 0/2
+2026-12-04 08:02:26 T30 shards 2,21: 0/2
+2026-12-04 08:04:27 T30 shards 2,21: 2/2
+job.batch/sm-merge1-g2t30-12040740 created
+job.batch/sm-recon-gpu-g2t30-12040740 created
+job.batch/sm-recon-gpu-g2t30-g-12040740 created
+job.batch/sm-recon-cpu-g2t30-12040740 created
+2026-12-04 08:04:28 submitted T30 merge and recons

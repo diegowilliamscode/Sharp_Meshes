@@ -1,0 +1,114 @@
+{
+ "mesh": "T30__original__openmvs",
+ "objects": [
+  {
+   "object": "baseball",
+   "status_original": "detected",
+   "status_repro": "detected",
+   "chamfer_mm": {
+    "original": 1.458297570479852,
+    "repro": 1.4563376805124773,
+    "diff": -0.0019598899673747283
+   },
+   "f2": {
+    "original": 0.8138398779385602,
+    "repro": 0.8117242305858166,
+    "diff": -0.0021156473527436104
+   },
+   "normal_consistency": {
+    "original": 0.9566620606667271,
+    "repro": 0.9552665954976247,
+    "diff": -0.0013954651691023834
+   }
+  },
+  {
+   "object": "rubiks_cube",
+   "status_original": "detected",
+   "status_repro": "detected",
+   "chamfer_mm": {
+    "original": 1.484770802173816,
+    "repro": 1.524045672188726,
+    "diff": 0.039274870014910146
+   },
+   "f2": {
+    "original": 0.7758870898556885,
+    "repro": 0.7702196093039909,
+    "diff": -0.0056674805516976345
+   },
+   "normal_consistency": {
+    "original": 0.9302545727283369,
+    "repro": 0.9322363187065883,
+    "diff": 0.0019817459782514035
+   }
+  },
+  {
+   "object": "golf_ball",
+   "status_original": "detected",
+   "status_repro": "detected",
+   "chamfer_mm": {
+    "original": 1.0409238172227693,
+    "repro": 0.9954265670154943,
+    "diff": -0.04549725020727502
+   },
+   "f2": {
+    "original": 0.879542678072121,
+    "repro": 0.8722148891353251,
+    "diff": -0.007327788936795976
+   },
+   "normal_consistency": {
+    "original": 0.9223870818151882,
+    "repro": 0.9249917215453228,
+    "diff": 0.0026046397301345836
+   }
+  },
+  {
+   "object": "die_1",
+   "status_original": "detected",
+   "status_repro": "detected",
+   "chamfer_mm": {
+    "original": 0.4485538234303233,
+    "repro": 0.4174590262152643,
+    "diff": -0.031094797215058978
+   },
+   "f2": {
+    "original": 0.9811491036087981,
+    "repro": 0.9897735129838094,
+    "diff": 0.0086244093750113
+   },
+   "normal_consistency": {
+    "original": 0.9018199428865998,
+    "repro": 0.9050372426357518,
+    "diff": 0.0032172997491519695
+   }
+  },
+  {
+   "object": "die_2",
+   "status_original": "detected",
+   "status_repro": "detected",
+   "chamfer_mm": {
+    "original": 1.3727089328088704,
+    "repro": 0.947371459037931,
+    "diff": -0.42533747377093944
+   },
+   "f2": {
+    "original": 0.7864098324565665,
+    "repro": 0.8504228288906958,
+    "diff": 0.06401299643412928
+   },
+   "normal_consistency": {
+    "original": 0.8102337961278681,
+    "repro": 0.8364236718218434,
+    "diff": 0.02618987569397535
+   }
+  }
+ ],
+ "mean_chamfer_mm": {
+  "original": 1.1610509892231262,
+  "repro": 1.0681280809939786,
+  "diff": -0.09292290822914762
+ },
+ "board_offset_mm": {
+  "original": -0.08233822218529344,
+  "repro": -0.07553511510255145
+ }
+}

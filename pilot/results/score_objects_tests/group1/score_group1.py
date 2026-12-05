@@ -19,6 +19,7 @@ sharp-meshes-sync mounts the PVC at /data and has sh, stat (GNU, -c), cat and ta
 import argparse
 import csv
 import json
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -35,6 +36,7 @@ CHAINS = ["original", "gopro", "sidd", "rltv", "bm3d", "bm3d+rltv", "bm3d+gopro"
           "rltv+bm3d", "gopro+bm3d", "rltv+sidd", "gopro+sidd"]
 MESHES = {"openmvs": "openmvs/scene_dense_mesh.ply", "gs3d_tsdf": "gs3d/mesh/fuse_post.ply",
           "gs3d_tsdf_opaque": "gs3d/mesh/fuse_opaque_post.ply"}
+MIN_FREE_GB = 1.5  # polls are skipped (logged as ERROR) while the local disk has less free space than this
 KEEP_MESHES = False  # set by --keep-meshes; otherwise a mesh downloaded by this poll is removed once it is scored
 STATE = T / "group1" / "watch_state.json"  # shared by both scenes; keys are "<scene>/<run name>" for group2
 # Reproduction check (Dec 3): group1 T30 original and sidd re-run from their manifest entries into a fresh folder.
@@ -150,6 +152,9 @@ def summary(scene):
 def poll(prev_sizes, state):
     passes = [(p["scene"], p["pass"], p.get("role", p["pass"]))
               for p in json.loads(Path("pilot/heldout/dataset.json").read_text())["passes"] if p["scene"] in SCENES]
+    free_gb = shutil.disk_usage(T).free / 1e9
+    if free_gb < MIN_FREE_GB:  # a full disk mid-write corrupts outputs; wait for space instead
+        raise RuntimeError(f"only {free_gb:.1f} GB free (< {MIN_FREE_GB} GB); not scoring until space is freed")
     listing = remote_listing()
     scored, failed, touched, expected, done = [], [], set(), 0, 0
     for scene, pass_, role in passes:

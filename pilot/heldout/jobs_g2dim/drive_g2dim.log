@@ -365,3 +365,335 @@ command terminated with exit code 1
 command terminated with exit code 1
 2026-12-04 03:49:11 gave up waiting for /data/sharp_meshes/heldout_20261202/group2/dim_8ms_1600/decoded/decode.json
 command terminated with exit code 1
+command terminated with exit code 1
+command terminated with exit code 1
+2026-12-04 06:01:48 prepared; 110 selected frames
+restore1-gpu-g2d    3 tasks  -> sm-restore1-gpu-g2d-12040601
+restore1-cpu-g2d   37 tasks  -> sm-restore1-cpu-g2d-12040601
+merge1-g2d       1 tasks  -> sm-merge1-g2d-12040601
+recon-gpu-g2d    8 tasks  -> sm-recon-gpu-g2d-12040601
+recon-cpu-g2d    4 tasks  -> sm-recon-cpu-g2d-12040601
+recon-gpu-g2db    2 tasks  -> sm-recon-gpu-g2db-12040601
+recon-cpu-g2db    1 tasks  -> sm-recon-cpu-g2db-12040601
+a/job_restore1-gpu-g2d-g.yaml
+a2/job_recon-gpu-g2d-g.yaml
+b/job_recon-gpu-g2db-g.yaml
+job.batch/sm-restore1-gpu-g2d-12040601 created
+2026-12-04 06:01:56 submitted a/job_restore1-gpu-g2d.yaml
+job.batch/sm-restore1-gpu-g2d-12040601-g created
+2026-12-04 06:01:56 submitted a/job_restore1-gpu-g2d-g.yaml
+job.batch/sm-restore1-cpu-g2d-12040601 created
+2026-12-04 06:01:57 submitted a/job_restore1-cpu-g2d.yaml
+job.batch/sm-recon-gpu-g2d-12040601 created
+2026-12-04 06:01:57 submitted a2/job_recon-gpu-g2d.yaml
+job.batch/sm-recon-gpu-g2d-12040601-g created
+2026-12-04 06:01:57 submitted a2/job_recon-gpu-g2d-g.yaml
+job.batch/sm-recon-cpu-g2d-12040601 created
+2026-12-04 06:01:58 submitted a2/job_recon-cpu-g2d.yaml
+2026-12-04 06:01:58 BM3D shards: 0/37
+2026-12-04 06:03:59 BM3D shards: 0/37
+2026-12-04 06:06:00 BM3D shards: 0/37
+2026-12-04 06:08:01 BM3D shards: 0/37
+2026-12-04 06:10:02 BM3D shards: 0/37
+2026-12-04 06:12:03 BM3D shards: 0/37
+2026-12-04 06:14:03 BM3D shards: 0/37
+2026-12-04 06:16:04 BM3D shards: 0/37
+2026-12-04 06:18:05 BM3D shards: 0/37
+2026-12-04 06:20:06 BM3D shards: 0/37
+2026-12-04 06:22:07 BM3D shards: 0/37
+2026-12-04 06:24:08 BM3D shards: 4/37
+2026-12-04 06:26:09 BM3D shards: 7/37
+2026-12-04 06:28:09 BM3D shards: 7/37
+2026-12-04 06:30:10 BM3D shards: 8/37
+2026-12-04 06:32:11 BM3D shards: 8/37
+2026-12-04 06:34:12 BM3D shards: 8/37
+2026-12-04 06:36:13 BM3D shards: 9/37
+2026-12-04 06:38:14 BM3D shards: 9/37
+2026-12-04 06:40:15 BM3D shards: 13/37
+2026-12-04 06:42:16 BM3D shards: 13/37
+2026-12-04 06:44:17 BM3D shards: 16/37
+2026-12-04 06:46:19 BM3D shards: 26/37
+2026-12-04 06:48:20 BM3D shards: 28/37
+2026-12-04 06:50:22 BM3D shards: 29/37
+2026-12-04 06:52:23 BM3D shards: 29/37
+2026-12-04 06:54:24 BM3D shards: 29/37
+2026-12-04 06:56:25 BM3D shards: 30/37
+2026-12-04 06:58:26 BM3D shards: 33/37
+2026-12-04 07:00:27 BM3D shards: 33/37
+2026-12-04 07:02:28 BM3D shards: 33/37
+2026-12-04 07:04:28 BM3D shards: 33/37
+2026-12-04 07:06:29 BM3D shards: 33/37
+2026-12-04 07:08:30 BM3D shards: 33/37
+2026-12-04 07:10:31 BM3D shards: 33/37
+2026-12-04 07:12:32 BM3D shards: 33/37
+2026-12-04 07:14:33 BM3D shards: 33/37
+2026-12-04 07:16:34 BM3D shards: 33/37
+2026-12-04 07:18:35 BM3D shards: 33/37
+2026-12-04 07:20:36 BM3D shards: 33/37
+2026-12-04 07:22:37 BM3D shards: 33/37
+2026-12-04 07:24:38 BM3D shards: 33/37
+2026-12-04 07:26:39 BM3D shards: 33/37
+2026-12-04 07:28:39 BM3D shards: 33/37
+2026-12-04 07:30:40 BM3D shards: 33/37
+2026-12-04 07:32:41 BM3D shards: 33/37
+2026-12-04 07:34:42 BM3D shards: 33/37
+2026-12-04 07:36:43 BM3D shards: 33/37
+2026-12-04 07:38:44 BM3D shards: 33/37
+2026-12-04 07:40:45 BM3D shards: 33/37
+2026-12-04 07:42:47 BM3D shards: 33/37
+2026-12-04 07:44:47 BM3D shards: 33/37
+2026-12-04 07:46:48 BM3D shards: 33/37
+2026-12-04 07:48:49 BM3D shards: 33/37
+2026-12-04 07:50:50 BM3D shards: 33/37
+2026-12-04 07:52:51 BM3D shards: 33/37
+2026-12-04 07:54:52 BM3D shards: 33/37
+2026-12-04 07:56:53 BM3D shards: 33/37
+2026-12-04 07:58:54 BM3D shards: 33/37
+2026-12-04 08:00:55 BM3D shards: 33/37
+2026-12-04 08:02:56 BM3D shards: 33/37
+2026-12-04 08:04:56 BM3D shards: 33/37
+2026-12-04 08:06:57 BM3D shards: 33/37
+2026-12-04 08:08:58 BM3D shards: 33/37
+2026-12-04 08:10:59 BM3D shards: 33/37
+2026-12-04 08:13:00 BM3D shards: 33/37
+2026-12-04 08:15:00 BM3D shards: 33/37
+2026-12-04 08:17:01 BM3D shards: 33/37
+2026-12-04 08:19:02 BM3D shards: 33/37
+2026-12-04 08:21:03 BM3D shards: 33/37
+2026-12-04 08:23:04 BM3D shards: 33/37
+2026-12-04 08:25:04 BM3D shards: 33/37
+2026-12-04 08:27:05 BM3D shards: 33/37
+2026-12-04 08:29:06 BM3D shards: 33/37
+2026-12-04 08:31:07 BM3D shards: 33/37
+2026-12-04 08:33:08 BM3D shards: 33/37
+2026-12-04 08:35:08 BM3D shards: 33/37
+2026-12-04 08:37:09 BM3D shards: 33/37
+2026-12-04 08:39:10 BM3D shards: 33/37
+2026-12-04 08:41:11 BM3D shards: 33/37
+2026-12-04 08:43:12 BM3D shards: 33/37
+2026-12-04 08:45:13 BM3D shards: 33/37
+2026-12-04 08:47:14 BM3D shards: 33/37
+2026-12-04 08:49:15 BM3D shards: 33/37
+2026-12-04 08:51:16 BM3D shards: 33/37
+2026-12-04 08:53:16 BM3D shards: 33/37
+2026-12-04 08:55:17 BM3D shards: 33/37
+2026-12-04 08:57:18 BM3D shards: 33/37
+2026-12-04 08:59:19 BM3D shards: 33/37
+2026-12-04 09:01:20 BM3D shards: 33/37
+2026-12-04 09:03:21 BM3D shards: 33/37
+2026-12-04 09:05:22 BM3D shards: 33/37
+2026-12-04 09:07:23 BM3D shards: 33/37
+2026-12-04 09:09:24 BM3D shards: 33/37
+error: cannot exec into a container in a completed pod; current phase is Failed
+2026-12-04 09:11:24 BM3D shards: /37
+Error from server (NotFound): pods "sharp-meshes-sync" not found
+2026-12-04 09:13:24 BM3D shards: /37
+2026-12-04 09:15:25 BM3D shards: 33/37
+2026-12-04 09:17:25 BM3D shards: 33/37
+2026-12-04 09:19:26 BM3D shards: 33/37
+2026-12-04 09:21:26 BM3D shards: 33/37
+2026-12-04 09:23:27 BM3D shards: 33/37
+2026-12-04 09:25:27 BM3D shards: 33/37
+2026-12-04 09:27:28 BM3D shards: 33/37
+2026-12-04 09:29:28 BM3D shards: 33/37
+2026-12-04 09:31:29 BM3D shards: 33/37
+2026-12-04 09:33:30 BM3D shards: 33/37
+2026-12-04 09:35:30 BM3D shards: 33/37
+2026-12-04 09:37:31 BM3D shards: 33/37
+2026-12-04 09:39:31 BM3D shards: 33/37
+2026-12-04 09:41:32 BM3D shards: 33/37
+2026-12-04 09:43:32 BM3D shards: 33/37
+2026-12-04 09:45:33 BM3D shards: 33/37
+2026-12-04 09:47:33 BM3D shards: 33/37
+2026-12-04 09:49:34 BM3D shards: 33/37
+2026-12-04 09:51:34 BM3D shards: 33/37
+2026-12-04 09:53:35 BM3D shards: 33/37
+2026-12-04 09:55:35 BM3D shards: 33/37
+2026-12-04 09:57:36 BM3D shards: 33/37
+2026-12-04 09:59:36 BM3D shards: 33/37
+2026-12-04 10:01:37 BM3D shards: 33/37
+2026-12-04 10:03:37 BM3D shards: 33/37
+2026-12-04 10:05:38 BM3D shards: 33/37
+2026-12-04 10:07:39 BM3D shards: 33/37
+2026-12-04 10:09:39 BM3D shards: 33/37
+2026-12-04 10:11:40 BM3D shards: 33/37
+2026-12-04 10:13:40 BM3D shards: 33/37
+2026-12-04 10:15:41 BM3D shards: 33/37
+2026-12-04 10:17:41 BM3D shards: 33/37
+2026-12-04 10:19:42 BM3D shards: 33/37
+2026-12-04 10:21:42 BM3D shards: 33/37
+2026-12-04 10:23:43 BM3D shards: 33/37
+2026-12-04 10:25:43 BM3D shards: 33/37
+2026-12-04 10:27:44 BM3D shards: 33/37
+2026-12-04 10:29:44 BM3D shards: 33/37
+2026-12-04 10:31:45 BM3D shards: 33/37
+2026-12-04 10:33:46 BM3D shards: 33/37
+2026-12-04 10:35:46 BM3D shards: 33/37
+2026-12-04 10:37:47 BM3D shards: 33/37
+2026-12-04 10:39:47 BM3D shards: 33/37
+2026-12-04 10:41:48 BM3D shards: 33/37
+2026-12-04 10:43:48 BM3D shards: 33/37
+2026-12-04 10:45:49 BM3D shards: 33/37
+2026-12-04 10:47:49 BM3D shards: 33/37
+2026-12-04 10:49:50 BM3D shards: 33/37
+2026-12-04 10:51:50 BM3D shards: 33/37
+2026-12-04 10:53:51 BM3D shards: 33/37
+2026-12-04 10:55:51 BM3D shards: 33/37
+2026-12-04 10:57:52 BM3D shards: 33/37
+2026-12-04 10:59:52 BM3D shards: 33/37
+2026-12-04 11:01:53 BM3D shards: 33/37
+2026-12-04 11:03:53 BM3D shards: 33/37
+2026-12-04 11:05:54 BM3D shards: 33/37
+2026-12-04 11:07:54 BM3D shards: 33/37
+2026-12-04 11:09:55 BM3D shards: 33/37
+2026-12-04 11:11:56 BM3D shards: 33/37
+2026-12-04 11:13:56 BM3D shards: 33/37
+2026-12-04 11:15:57 BM3D shards: 33/37
+2026-12-04 11:17:57 BM3D shards: 33/37
+2026-12-04 11:19:58 BM3D shards: 33/37
+2026-12-04 11:21:58 BM3D shards: 33/37
+2026-12-04 11:23:59 BM3D shards: 33/37
+2026-12-04 11:25:59 BM3D shards: 33/37
+2026-12-04 11:28:00 BM3D shards: 33/37
+2026-12-04 11:30:00 BM3D shards: 33/37
+2026-12-04 11:32:01 BM3D shards: 33/37
+2026-12-04 11:34:01 BM3D shards: 33/37
+2026-12-04 11:36:02 BM3D shards: 33/37
+2026-12-04 11:38:02 BM3D shards: 33/37
+2026-12-04 11:40:03 BM3D shards: 33/37
+2026-12-04 11:42:03 BM3D shards: 33/37
+2026-12-04 11:44:04 BM3D shards: 33/37
+2026-12-04 11:46:04 BM3D shards: 33/37
+2026-12-04 11:48:05 BM3D shards: 33/37
+2026-12-04 11:50:05 BM3D shards: 33/37
+2026-12-04 11:52:05 BM3D shards: 33/37
+2026-12-04 11:54:06 BM3D shards: 33/37
+2026-12-04 11:56:06 BM3D shards: 33/37
+2026-12-04 11:58:07 BM3D shards: 33/37
+2026-12-04 12:00:07 BM3D shards: 33/37
+2026-12-04 12:02:08 BM3D shards: 33/37
+2026-12-04 12:04:08 BM3D shards: 33/37
+2026-12-04 12:06:09 BM3D shards: 33/37
+2026-12-04 12:08:09 BM3D shards: 33/37
+2026-12-04 12:10:10 BM3D shards: 33/37
+2026-12-04 12:12:10 BM3D shards: 33/37
+2026-12-04 12:14:10 BM3D shards: 33/37
+2026-12-04 12:16:11 BM3D shards: 33/37
+2026-12-04 12:18:12 BM3D shards: 33/37
+2026-12-04 12:20:12 BM3D shards: 33/37
+2026-12-04 12:22:12 BM3D shards: 33/37
+2026-12-04 12:24:13 BM3D shards: 33/37
+2026-12-04 12:26:13 BM3D shards: 33/37
+2026-12-04 12:28:13 BM3D shards: 33/37
+2026-12-04 12:30:14 BM3D shards: 33/37
+2026-12-04 12:32:14 BM3D shards: 33/37
+2026-12-04 12:34:15 BM3D shards: 33/37
+2026-12-04 12:36:15 BM3D shards: 33/37
+2026-12-04 12:38:15 BM3D shards: 33/37
+2026-12-04 12:40:16 BM3D shards: 33/37
+2026-12-04 12:42:16 BM3D shards: 33/37
+2026-12-04 12:44:16 BM3D shards: 33/37
+2026-12-04 12:46:17 BM3D shards: 33/37
+2026-12-04 12:48:17 BM3D shards: 33/37
+2026-12-04 12:50:17 BM3D shards: 33/37
+2026-12-04 12:52:18 BM3D shards: 33/37
+2026-12-04 12:54:18 BM3D shards: 33/37
+2026-12-04 12:56:18 BM3D shards: 33/37
+2026-12-04 12:58:19 BM3D shards: 33/37
+2026-12-04 13:00:19 BM3D shards: 33/37
+2026-12-04 13:02:20 BM3D shards: 33/37
+2026-12-04 13:04:20 BM3D shards: 33/37
+2026-12-04 13:06:21 BM3D shards: 33/37
+2026-12-04 13:08:21 BM3D shards: 33/37
+2026-12-04 13:10:22 BM3D shards: 33/37
+2026-12-04 13:12:22 BM3D shards: 33/37
+2026-12-04 13:14:23 BM3D shards: 33/37
+2026-12-04 13:16:23 BM3D shards: 33/37
+2026-12-04 13:18:24 BM3D shards: 33/37
+2026-12-04 13:20:24 BM3D shards: 33/37
+2026-12-04 13:22:25 BM3D shards: 33/37
+2026-12-04 13:24:25 BM3D shards: 33/37
+2026-12-04 13:26:26 BM3D shards: 33/37
+2026-12-04 13:28:26 BM3D shards: 33/37
+2026-12-04 13:30:27 BM3D shards: 33/37
+2026-12-04 13:32:27 BM3D shards: 33/37
+2026-12-04 13:34:28 BM3D shards: 33/37
+2026-12-04 13:36:28 BM3D shards: 33/37
+2026-12-04 13:38:29 BM3D shards: 33/37
+2026-12-04 13:40:29 BM3D shards: 33/37
+2026-12-04 13:42:30 BM3D shards: 33/37
+2026-12-04 13:44:30 BM3D shards: 33/37
+2026-12-04 13:46:31 BM3D shards: 33/37
+2026-12-04 13:48:31 BM3D shards: 33/37
+2026-12-04 13:50:32 BM3D shards: 33/37
+2026-12-04 13:52:32 BM3D shards: 33/37
+2026-12-04 13:54:33 BM3D shards: 33/37
+2026-12-04 13:56:33 BM3D shards: 33/37
+2026-12-04 13:58:33 BM3D shards: 33/37
+2026-12-04 14:00:34 BM3D shards: 33/37
+2026-12-04 14:02:35 BM3D shards: 33/37
+2026-12-04 14:04:35 BM3D shards: 33/37
+2026-12-04 14:06:36 BM3D shards: 33/37
+2026-12-04 14:08:36 BM3D shards: 33/37
+2026-12-04 14:10:36 BM3D shards: 33/37
+2026-12-04 14:12:37 BM3D shards: 33/37
+2026-12-04 14:14:37 BM3D shards: 33/37
+2026-12-04 14:16:38 BM3D shards: 33/37
+2026-12-04 14:18:38 BM3D shards: 33/37
+2026-12-04 14:20:39 BM3D shards: 33/37
+2026-12-04 14:22:39 BM3D shards: 33/37
+2026-12-04 14:24:40 BM3D shards: 33/37
+2026-12-04 14:26:40 BM3D shards: 33/37
+2026-12-04 14:28:41 BM3D shards: 33/37
+2026-12-04 14:30:41 BM3D shards: 33/37
+2026-12-04 14:32:42 BM3D shards: 33/37
+2026-12-04 14:34:43 BM3D shards: 33/37
+2026-12-04 14:36:43 BM3D shards: 33/37
+2026-12-04 14:38:43 BM3D shards: 33/37
+2026-12-04 14:40:44 BM3D shards: 33/37
+2026-12-04 14:42:45 BM3D shards: 33/37
+2026-12-04 14:44:45 BM3D shards: 33/37
+2026-12-04 14:46:46 BM3D shards: 33/37
+2026-12-04 14:48:46 BM3D shards: 33/37
+2026-12-04 14:50:47 BM3D shards: 33/37
+2026-12-04 14:52:47 BM3D shards: 33/37
+2026-12-04 14:54:48 BM3D shards: 33/37
+2026-12-04 14:56:49 BM3D shards: 33/37
+2026-12-04 14:58:49 BM3D shards: 33/37
+2026-12-04 15:00:50 BM3D shards: 33/37
+2026-12-04 15:02:50 BM3D shards: 33/37
+2026-12-04 15:04:51 BM3D shards: 33/37
+2026-12-04 15:06:51 BM3D shards: 33/37
+2026-12-04 15:08:51 BM3D shards: 33/37
+2026-12-04 15:10:52 BM3D shards: 33/37
+2026-12-04 15:12:52 BM3D shards: 33/37
+2026-12-04 15:14:54 BM3D shards: 33/37
+2026-12-04 15:16:55 BM3D shards: 33/37
+2026-12-04 15:18:56 BM3D shards: 33/37
+2026-12-04 15:20:56 BM3D shards: 33/37
+2026-12-04 15:22:57 BM3D shards: 33/37
+2026-12-04 15:24:58 BM3D shards: 33/37
+2026-12-04 15:26:59 BM3D shards: 33/37
+2026-12-04 15:29:00 BM3D shards: 33/37
+2026-12-04 15:31:01 BM3D shards: 34/37
+2026-12-04 15:33:02 BM3D shards: 34/37
+2026-12-04 15:35:03 BM3D shards: 34/37
+2026-12-04 15:37:04 BM3D shards: 34/37
+2026-12-04 15:39:05 BM3D shards: 35/37
+2026-12-04 15:41:06 BM3D shards: 35/37
+2026-12-04 15:43:06 BM3D shards: 35/37
+2026-12-04 15:45:07 BM3D shards: 35/37
+2026-12-04 15:47:08 BM3D shards: 35/37
+2026-12-04 15:49:10 BM3D shards: 37/37
+job.batch/sm-merge1-g2d-12040601 created
+2026-12-04 15:49:10 submitted a/job_merge1-g2d.yaml
+command terminated with exit code 1
+command terminated with exit code 1
+command terminated with exit code 1
+job.batch/sm-recon-gpu-g2db-12040601 created
+2026-12-04 15:52:14 submitted b/job_recon-gpu-g2db.yaml
+job.batch/sm-recon-gpu-g2db-12040601-g created
+2026-12-04 15:52:14 submitted b/job_recon-gpu-g2db-g.yaml
+job.batch/sm-recon-cpu-g2db-12040601 created
+2026-12-04 15:52:14 submitted b/job_recon-cpu-g2db.yaml
+2026-12-04 15:52:14 all Group 2 dim phases submitted
