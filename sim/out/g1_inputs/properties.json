@@ -1,0 +1,61 @@
+{
+ "model": "claude-opus-5-5",
+ "source": "hand-filled in a Claude Code session (Claude Opus 5.5) from the scene 1 layout's object identities and published product specifications, without image crops or the API; rerun estimate_properties.py on a scene 1 segmentation to get API estimates",
+ "objects": {
+  "baseball": {
+   "properties": {
+    "identification": "Rawlings Official League baseball (ROLB)",
+    "material": "cowhide leather cover, wool/poly winding, cork-rubber centre",
+    "hollow_or_mostly_empty": false,
+    "mass_g": 145.0, "mass_g_low": 142.0, "mass_g_high": 149.0,
+    "friction_vs_rubber": 0.7, "friction_vs_table": 0.5, "restitution": 0.55,
+    "rgb": [0.93, 0.91, 0.86],
+    "reasoning": "Regulation weight 5-5.25 oz (142-149 g). Dry leather on rubber grips well (~0.6-0.8); leather on paper ~0.4-0.6. Official COR is 0.514-0.578."
+   }
+  },
+  "rubiks_cube": {
+   "properties": {
+    "identification": "Rubik's Cube 3x3, 57 mm",
+    "material": "ABS plastic with vinyl stickers",
+    "hollow_or_mostly_empty": true,
+    "mass_g": 100.0, "mass_g_low": 85.0, "mass_g_high": 110.0,
+    "friction_vs_rubber": 0.6, "friction_vs_table": 0.35, "restitution": 0.4,
+    "rgb": [0.5, 0.5, 0.5],
+    "reasoning": "Retail 3x3 cubes weigh 85-110 g (original Rubik's about 100 g); the core is mostly hollow. Stickered ABS on rubber ~0.5-0.7, on paper ~0.3-0.4."
+   }
+  },
+  "golf_ball": {
+   "properties": {
+    "identification": "yellow golf ball",
+    "material": "ionomer or urethane cover over a rubber core",
+    "hollow_or_mostly_empty": false,
+    "mass_g": 45.5, "mass_g_low": 45.0, "mass_g_high": 45.93,
+    "friction_vs_rubber": 0.5, "friction_vs_table": 0.3, "restitution": 0.78,
+    "rgb": [0.9, 0.9, 0.2],
+    "reasoning": "USGA maximum 45.93 g and most balls sit just under it. A glossy dimpled cover grips rubber less than felt or leather (~0.4-0.6). COR is capped near 0.83 at club speed; a drop rebound is about 0.75-0.8."
+   }
+  },
+  "die_1": {
+   "properties": {
+    "identification": "Bicycle 16 mm die",
+    "material": "cast acrylic/polystyrene with painted pips",
+    "hollow_or_mostly_empty": false,
+    "mass_g": 4.8, "mass_g_low": 4.0, "mass_g_high": 5.5,
+    "friction_vs_rubber": 0.5, "friction_vs_table": 0.3, "restitution": 0.4,
+    "rgb": [0.9, 0.15, 0.15],
+    "reasoning": "A 16 mm solid cube is 4.1 cm^3; at 1.05-1.2 g/cm^3 that is 4.3-4.9 g, minus the rounded corners and pips. Smooth hard plastic on rubber ~0.4-0.6, on paper ~0.3."
+   }
+  },
+  "die_2": {
+   "properties": {
+    "identification": "Bicycle 16 mm die",
+    "material": "cast acrylic/polystyrene with painted pips",
+    "hollow_or_mostly_empty": false,
+    "mass_g": 4.8, "mass_g_low": 4.0, "mass_g_high": 5.5,
+    "friction_vs_rubber": 0.5, "friction_vs_table": 0.3, "restitution": 0.4,
+    "rgb": [0.9, 0.15, 0.15],
+    "reasoning": "Same die as die_1."
+   }
+  }
+ }
+}

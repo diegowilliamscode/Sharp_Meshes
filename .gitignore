@@ -21,3 +21,22 @@ pilot/results/**
 
 # The final noise calibration's spectra are needed to reproduce BM3D.
 !pilot/results/noise_calib_2026-12-02_levels_detrend/*.npz
+# Simulation outputs: keep results, properties, prompts, segmentation figures and the transfer summary tables;
+# drop meshes, MJCF and video.
+sim/out/**
+!sim/out/**/
+!sim/out/**/*.json
+!sim/out/**/segmentation.png
+!sim/out/**/crop.jpg
+!sim/out/transfer_group2*.md
+!sim/out/transfer_group2*.csv
+
+# Local logs and LaTeX build products
+MUJOCO_LOG.TXT
+report/*.aux
+report/*.log
+report/*.fls
+report/*.fdb_latexmk
+report/*.out
+report/*.blg
+report/*.bbl

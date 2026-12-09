@@ -1,0 +1,863 @@
+{
+ "task": {
+  "pass": "T02",
+  "chain": "original",
+  "mesh": "/data/sharp_meshes/heldout_20261202/group2/T02/recon/original/openmvs/scene_dense_mesh.ply",
+  "scale_json": "/data/sharp_meshes/heldout_20261202/group2/T02/metric/scale.json",
+  "model": "/data/sharp_meshes/heldout_20261202/group2/T02/metric/sparse/0",
+  "layout": "/data/sharp_meshes/heldout_20261202/sim_20261205/inputs/layout_scene2.json",
+  "true_poses": "/data/sharp_meshes/heldout_20261202/sim_20261205/inputs/true_poses_group2.json",
+  "properties": "/data/sharp_meshes/heldout_20261202/sim_20261205/inputs/properties.json",
+  "out": "/data/sharp_meshes/heldout_20261202/sim_20261205/out_v3/T02__original"
+ },
+ "force_levels_N": [
+  10.0,
+  6.0,
+  4.0,
+  3.0,
+  2.0,
+  1.5,
+  1.0,
+  0.7,
+  0.5,
+  0.35,
+  0.25
+ ],
+ "friction_scales": [
+  1.0,
+  0.5
+ ],
+ "success_rule": "rise >= 70 mm and horizontal drift from the gripper axis <= 20 mm during a 2 s hold",
+ "properties_source": "hand-filled in a Claude Code session (Claude Opus 5.5) from the same crops and prompts, because no API credentials were available; rerun estimate_properties.py without --crops-only to get API estimates",
+ "true_pose_method": "pilot/score_objects.py fits each known shape (cylinder, box, sphere, lighter model) to every reconstruction and stores T_board_from_model (yaw + in-plane translation, resting on the board). A single fit inherits that mesh's errors (an OpenMVS lighter fit shifts ~4 mm toward its surviving side), so the pose used as truth for a pass is the consensus over every scored run of that pass: all restoration chains and all three backends (OpenMVS, 3DGS-TSDF, 3DGS-TSDF opaque). Translation: per-axis median. Yaw: mean direction modulo the shape's symmetry period. The spread over runs is written alongside as the pose uncertainty. The board frame is fixed by the printed markers, so the pose is independent of the particular mesh a grasp is planned on.",
+ "timing_s": {
+  "segment": 0.000990152359008789,
+  "total": 15.80748701095581
+ },
+ "objects": {
+  "bic_lighter": {
+   "true_pose": {
+    "xy_m": [
+     0.08408699421295172,
+     0.0007418731754207828
+    ],
+    "yaw_deg": 120.3458716111075,
+    "n_fits": 3,
+    "max_xy_dev_mm": 4.707667002745781,
+    "max_yaw_dev_deg": 20.494290310390056
+   },
+   "plan_truth": {
+    "yaw_deg": 51.0,
+    "centre_xy_mm": [
+     84.05076549347825,
+     0.771472951965009
+    ],
+    "planned_width_mm": 17.61672709648155,
+    "pad_centre_height_mm": 62.0,
+    "top_mm": 82.0,
+    "transit_height_mm": 146.0,
+    "open_to_mm": 47.61672709648155,
+    "clearance_to_neighbours_mm": 9.833835414090537,
+    "feasible": true
+   },
+   "on_truth": {
+    "truth": {
+     "friction_x1": {
+      "min_force_N": 0.25,
+      "nominal": {
+       "success": true,
+       "rise_m": 0.1000248651263228,
+       "max_hold_offset_m": 1.634202547132139e-05,
+       "final_finger_gap_m": 0.014883264803646191,
+       "max_neighbour_displacement_m": 2.7974242435190663e-10
+      },
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 100.0,
+        "hold_offset_mm": 0.0,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 100.0,
+        "hold_offset_mm": 0.5,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.35": {
+        "success": true,
+        "rise_mm": 98.7,
+        "hold_offset_mm": 0.1,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.25": {
+        "success": true,
+        "rise_mm": 93.0,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     },
+     "friction_x0.5": {
+      "min_force_N": 0.5,
+      "nominal": null,
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 100.1,
+        "hold_offset_mm": 2.1,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 99.9,
+        "hold_offset_mm": 1.9,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": true,
+        "rise_mm": 99.3,
+        "hold_offset_mm": 0.1,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.35": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.5,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     }
+    },
+    "recon": {
+     "friction_x1": {
+      "min_force_N": 0.25,
+      "nominal": {
+       "success": true,
+       "rise_m": 0.10016063303372819,
+       "max_hold_offset_m": 4.207552023910124e-05,
+       "final_finger_gap_m": 0.014907249567309926,
+       "max_neighbour_displacement_m": 2.7981166213432284e-10
+      },
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 100.2,
+        "hold_offset_mm": 0.0,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 100.1,
+        "hold_offset_mm": 0.7,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": true,
+        "rise_mm": 99.9,
+        "hold_offset_mm": 1.6,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.35": {
+        "success": true,
+        "rise_mm": 99.0,
+        "hold_offset_mm": 1.4,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.25": {
+        "success": true,
+        "rise_mm": 88.7,
+        "hold_offset_mm": 1.8,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     },
+     "friction_x0.5": {
+      "min_force_N": 0.5,
+      "nominal": null,
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 100.1,
+        "hold_offset_mm": 3.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 100.2,
+        "hold_offset_mm": 2.8,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": true,
+        "rise_mm": 98.6,
+        "hold_offset_mm": 1.5,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.35": {
+        "success": false,
+        "rise_mm": 0.0,
+        "hold_offset_mm": 1.7,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     }
+    }
+   },
+   "segmented": true,
+   "plan_recon": {
+    "yaw_deg": 66.0,
+    "centre_xy_mm": [
+     85.30740859642678,
+     0.8903229245000172
+    ],
+    "planned_width_mm": 19.108511099034907,
+    "pad_centre_height_mm": 62.0,
+    "top_mm": 82.0,
+    "transit_height_mm": 149.0,
+    "open_to_mm": 49.10851109903491,
+    "clearance_to_neighbours_mm": 9.723890369650368,
+    "feasible": true
+   },
+   "plan_error": {
+    "centre_along_closing_mm": 0.6320028434555868,
+    "centre_across_closing_mm": -1.054524063859404,
+    "true_width_along_planned_direction_mm": 20.32972396565087,
+    "width_error_mm": -1.2212128666159623,
+    "top_error_mm": 0.0,
+    "closing_yaw_vs_truth_plan_deg": 15.0
+   },
+   "recon_plan_on_recon_nominal": {
+    "success": true,
+    "rise_mm": 99.9
+   }
+  },
+  "card_deck_box": {
+   "true_pose": {
+    "xy_m": [
+     0.0005931849928362379,
+     -0.07594728308894999
+    ],
+    "yaw_deg": 35.72197303238847,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.28641859161886163,
+    "max_yaw_dev_deg": 0.19738699021624484
+   },
+   "plan_truth": {
+    "yaw_deg": 126.0,
+    "centre_xy_mm": [
+     0.9725537122392756,
+     -75.67220706127537
+    ],
+    "planned_width_mm": 19.311164168085572,
+    "pad_centre_height_mm": 71.0,
+    "top_mm": 91.0,
+    "transit_height_mm": 146.0,
+    "open_to_mm": 49.31116416808557,
+    "clearance_to_neighbours_mm": 10.78750700570768,
+    "feasible": true
+   },
+   "on_truth": {
+    "truth": {
+     "friction_x1": {
+      "min_force_N": 1.0,
+      "nominal": {
+       "success": true,
+       "rise_m": 0.09958208452949294,
+       "max_hold_offset_m": 0.00046772378502338887,
+       "final_finger_gap_m": 0.018949896045835583,
+       "max_neighbour_displacement_m": 3.250192155239742e-07
+      },
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.5,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.5,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.5,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.7": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.4,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     },
+     "friction_x0.5": {
+      "min_force_N": 2.0,
+      "nominal": null,
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.5,
+        "neighbour_moved_mm": 0.0
+       },
+       "4.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.5,
+        "neighbour_moved_mm": 0.0
+       },
+       "3.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.5,
+        "neighbour_moved_mm": 0.0
+       },
+       "2.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.5,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.4,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     }
+    },
+    "recon": {
+     "friction_x1": {
+      "min_force_N": 1.0,
+      "nominal": {
+       "success": true,
+       "rise_m": 0.09964278022614662,
+       "max_hold_offset_m": 0.00013536871647248298,
+       "final_finger_gap_m": 0.018949896048604177,
+       "max_neighbour_displacement_m": 3.250192155284e-07
+      },
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.1,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.7,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.6,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.7": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.7,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     },
+     "friction_x0.5": {
+      "min_force_N": 2.0,
+      "nominal": null,
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.7,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       },
+       "4.0": {
+        "success": true,
+        "rise_mm": 99.7,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       },
+       "3.0": {
+        "success": true,
+        "rise_mm": 99.7,
+        "hold_offset_mm": 0.4,
+        "neighbour_moved_mm": 0.0
+       },
+       "2.0": {
+        "success": true,
+        "rise_mm": 99.7,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.4,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     }
+    }
+   },
+   "segmented": true,
+   "plan_recon": {
+    "yaw_deg": 129.0,
+    "centre_xy_mm": [
+     1.2086871035898312,
+     -77.09758599754777
+    ],
+    "planned_width_mm": 25.243063702241145,
+    "pad_centre_height_mm": 74.0,
+    "top_mm": 94.0,
+    "transit_height_mm": 149.0,
+    "open_to_mm": 55.243063702241145,
+    "clearance_to_neighbours_mm": 10.763826266242159,
+    "feasible": true
+   },
+   "plan_error": {
+    "centre_along_closing_mm": -1.2813012889004176,
+    "centre_across_closing_mm": 0.245574096624119,
+    "true_width_along_planned_direction_mm": 22.641131160765582,
+    "width_error_mm": 2.60193254147556,
+    "top_error_mm": 3.0000000000000027,
+    "closing_yaw_vs_truth_plan_deg": 2.999999999999986
+   },
+   "recon_plan_on_recon_nominal": {
+    "success": true,
+    "rise_mm": 99.5
+   }
+  },
+  "tennis_ball": {
+   "true_pose": {
+    "xy_m": [
+     -0.08717495212294117,
+     -0.006843165069757393
+    ],
+    "yaw_deg": 0.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.7152779429550717,
+    "max_yaw_dev_deg": null
+   },
+   "plan_truth": {
+    "yaw_deg": 93.0,
+    "centre_xy_mm": [
+     -86.98276552238744,
+     -6.81101286674581
+    ],
+    "planned_width_mm": 66.53981145561414,
+    "pad_centre_height_mm": 46.641973291628034,
+    "top_mm": 66.64197329162803,
+    "transit_height_mm": 146.0,
+    "open_to_mm": 96.53981145561414,
+    "clearance_to_neighbours_mm": 47.50093489705764,
+    "feasible": true
+   },
+   "on_truth": {
+    "truth": {
+     "friction_x1": {
+      "min_force_N": 0.5,
+      "nominal": {
+       "success": true,
+       "rise_m": 0.099621730026281,
+       "max_hold_offset_m": 0.00019480405889095396,
+       "final_finger_gap_m": 0.06653656544002098,
+       "max_neighbour_displacement_m": 3.250192155317419e-07
+      },
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 99.5,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": true,
+        "rise_mm": 99.5,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.35": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     },
+     "friction_x0.5": {
+      "min_force_N": 1.0,
+      "nominal": null,
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 99.5,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.0": {
+        "success": true,
+        "rise_mm": 99.5,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.7": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.2,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     }
+    },
+    "recon": {
+     "friction_x1": {
+      "min_force_N": 0.5,
+      "nominal": {
+       "success": true,
+       "rise_m": 0.09962173488727061,
+       "max_hold_offset_m": 0.0002655349905851978,
+       "final_finger_gap_m": 0.06653656544002101,
+       "max_neighbour_displacement_m": 3.250192155303075e-07
+      },
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 99.5,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": true,
+        "rise_mm": 99.5,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.35": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     },
+     "friction_x0.5": {
+      "min_force_N": 1.0,
+      "nominal": null,
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.6,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 99.5,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.0": {
+        "success": true,
+        "rise_mm": 99.5,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.7": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": false,
+        "rise_mm": -0.0,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     }
+    }
+   },
+   "segmented": true,
+   "plan_recon": {
+    "yaw_deg": 93.0,
+    "centre_xy_mm": [
+     -86.91002220082714,
+     -6.862299088488578
+    ],
+    "planned_width_mm": 69.91536669077567,
+    "pad_centre_height_mm": 45.42330176290718,
+    "top_mm": 65.42330176290719,
+    "transit_height_mm": 149.0,
+    "open_to_mm": 99.91536669077567,
+    "clearance_to_neighbours_mm": 45.14092937758872,
+    "feasible": true
+   },
+   "plan_error": {
+    "centre_along_closing_mm": -0.032973157034715025,
+    "centre_across_closing_mm": -0.26356544769622336,
+    "true_width_along_planned_direction_mm": 66.52125105208073,
+    "width_error_mm": 3.3941156386949336,
+    "top_error_mm": -1.2186715287208494,
+    "closing_yaw_vs_truth_plan_deg": 0.0
+   },
+   "recon_plan_on_recon_nominal": {
+    "success": true,
+    "rise_mm": 99.7
+   }
+  },
+  "tuna_can": {
+   "true_pose": {
+    "xy_m": [
+     0.008006562066691472,
+     0.009670119250345886
+    ],
+    "yaw_deg": 0.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 1.023144551327476,
+    "max_yaw_dev_deg": null
+   },
+   "plan_truth": {
+    "yaw_deg": 138.0,
+    "centre_xy_mm": [
+     7.603116114694298,
+     9.227556894058438
+    ],
+    "planned_width_mm": 87.26598866355239,
+    "pad_centre_height_mm": 27.000000000000004,
+    "top_mm": 33.0,
+    "transit_height_mm": 146.0,
+    "open_to_mm": 117.26598866355239,
+    "clearance_to_neighbours_mm": 23.163754584761605,
+    "feasible": true
+   },
+   "on_truth": {
+    "truth": {
+     "friction_x1": {
+      "min_force_N": 1.5,
+      "nominal": {
+       "success": true,
+       "rise_m": 0.09921054653337363,
+       "max_hold_offset_m": 0.0005988578924495824,
+       "final_finger_gap_m": 0.08710441186770514,
+       "max_neighbour_displacement_m": 3.250192155317419e-07
+      },
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.2,
+        "hold_offset_mm": 0.6,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 98.4,
+        "hold_offset_mm": 0.6,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.0": {
+        "success": false,
+        "rise_mm": 0.0,
+        "hold_offset_mm": 0.6,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": false,
+        "rise_mm": 0.0,
+        "hold_offset_mm": 0.6,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     },
+     "friction_x0.5": {
+      "min_force_N": 3.0,
+      "nominal": null,
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.2,
+        "hold_offset_mm": 0.6,
+        "neighbour_moved_mm": 0.0
+       },
+       "4.0": {
+        "success": true,
+        "rise_mm": 99.2,
+        "hold_offset_mm": 0.6,
+        "neighbour_moved_mm": 0.0
+       },
+       "3.0": {
+        "success": true,
+        "rise_mm": 98.5,
+        "hold_offset_mm": 0.6,
+        "neighbour_moved_mm": 0.0
+       },
+       "2.0": {
+        "success": false,
+        "rise_mm": 0.0,
+        "hold_offset_mm": 0.6,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": false,
+        "rise_mm": 0.0,
+        "hold_offset_mm": 0.6,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     }
+    },
+    "recon": {
+     "friction_x1": {
+      "min_force_N": 1.5,
+      "nominal": {
+       "success": true,
+       "rise_m": 0.09921055860540239,
+       "max_hold_offset_m": 0.0004799533158538206,
+       "final_finger_gap_m": 0.08710441186770476,
+       "max_neighbour_displacement_m": 3.250192155317419e-07
+      },
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.2,
+        "hold_offset_mm": 0.5,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": true,
+        "rise_mm": 98.3,
+        "hold_offset_mm": 0.4,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.0": {
+        "success": false,
+        "rise_mm": 0.0,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "0.5": {
+        "success": false,
+        "rise_mm": 0.0,
+        "hold_offset_mm": 0.4,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     },
+     "friction_x0.5": {
+      "min_force_N": 3.0,
+      "nominal": null,
+      "trials": {
+       "10.0": {
+        "success": true,
+        "rise_mm": 99.2,
+        "hold_offset_mm": 0.4,
+        "neighbour_moved_mm": 0.0
+       },
+       "4.0": {
+        "success": true,
+        "rise_mm": 99.2,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "3.0": {
+        "success": true,
+        "rise_mm": 98.5,
+        "hold_offset_mm": 0.4,
+        "neighbour_moved_mm": 0.0
+       },
+       "2.0": {
+        "success": false,
+        "rise_mm": 0.0,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       },
+       "1.5": {
+        "success": false,
+        "rise_mm": 0.0,
+        "hold_offset_mm": 0.3,
+        "neighbour_moved_mm": 0.0
+       }
+      }
+     }
+    }
+   },
+   "segmented": true,
+   "plan_recon": {
+    "yaw_deg": 138.0,
+    "centre_xy_mm": [
+     8.517629442921873,
+     9.660847904497233
+    ],
+    "planned_width_mm": 90.0180925356482,
+    "pad_centre_height_mm": 27.000000000000004,
+    "top_mm": 33.0,
+    "transit_height_mm": 149.0,
+    "open_to_mm": 120.0180925356482,
+    "clearance_to_neighbours_mm": 21.222688743896537,
+    "feasible": true
+   },
+   "plan_error": {
+    "centre_along_closing_mm": -0.3860008173854035,
+    "centre_across_closing_mm": -0.3350808706546412,
+    "true_width_along_planned_direction_mm": 87.26598866355239,
+    "width_error_mm": 2.752103872095804,
+    "top_error_mm": 0.0,
+    "closing_yaw_vs_truth_plan_deg": 0.0
+   },
+   "recon_plan_on_recon_nominal": {
+    "success": true,
+    "rise_mm": 99.3
+   }
+  }
+ }
+}

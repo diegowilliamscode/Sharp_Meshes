@@ -1,0 +1,49 @@
+# Crops for the deck's "sharper pictures are not sharper meshes" slide (pilot/sharper_figure.py): scene 1, 30 ms,
+# frame 560, each restorer's frame and OpenMVS mesh, plus the 3DGS render and 3DGS-TSDF mesh, from one camera.
+# Code: figs_20261206/code/; output: figs_20261206/sharper_T30_560/.
+#   kubectl --context nautilus create -f sim/cluster/job_sharper_figure.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: sm-sharper-figure-
+  namespace: ucsdarclab
+  labels: {app: sharp-meshes, owner: ddw004, stage: figure}
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: sharp-meshes, owner: ddw004, stage: figure}
+    spec:
+      restartPolicy: Never
+      activeDeadlineSeconds: 3600
+      automountServiceAccountToken: false
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: kubernetes.io/hostname, operator: NotIn, values: [node-2-3.sdsc.optiputer.net]}
+      containers:
+        - name: render
+          image: pytorch/pytorch:2.4.1-cuda12.1-cudnn9-devel
+          env:
+            - {name: OMP_NUM_THREADS, value: "4"}
+          command:
+            - bash
+            - -lc
+            - |
+              set -euo pipefail
+              D=/data/sharp_meshes/heldout_20261202
+              F=$D/figs_20261206
+              nvidia-smi --query-gpu=name,memory.total --format=csv
+              $D/envs/splat2/bin/python -u $F/code/sharper_figure.py $D/group1/T30 $F/sharper_T30_560 \
+                --frame frame_000560.png --box 520,240,1320,690 2>&1 | tee $F/sharper_T30_560.log
+          resources:
+            requests: {cpu: "4", memory: 16Gi, nvidia.com/gpu: 1}
+            limits: {cpu: "4", memory: 19Gi, nvidia.com/gpu: 1}
+          volumeMounts:
+            - {name: datasets, mountPath: /data}
+      volumes:
+        - name: datasets
+          persistentVolumeClaim: {claimName: ddw004-datasets}

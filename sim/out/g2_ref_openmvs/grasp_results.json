@@ -1,0 +1,71 @@
+{
+ "assets": "sim/out/g2_ref_openmvs/assets",
+ "properties_source": "hand-filled in a Claude Code session (Claude Opus 5.5) from the same crops and prompts, because no API credentials were available; rerun estimate_properties.py without --crops-only to get API estimates",
+ "gripper": {
+  "max_opening_mm": 130.0,
+  "grip_force_N_per_finger": 10.0,
+  "pad_mm": [
+   8.0,
+   24.0,
+   50.0
+  ]
+ },
+ "results": {
+  "tennis_ball": {
+   "plan": {
+    "yaw_deg": 93.0,
+    "planned_width_mm": 68.4825038819834,
+    "pad_centre_height_mm": 45.0,
+    "open_to_mm": 98.4825038819834,
+    "clearance_to_neighbours_mm": 44.91488971223758,
+    "feasible": true
+   },
+   "success": true,
+   "rise_m": 0.0962507162705088,
+   "max_hold_offset_m": 0.0006841722719499551,
+   "final_finger_gap_m": 0.06920405173707815
+  },
+  "tuna_can": {
+   "plan": {
+    "yaw_deg": 141.0,
+    "planned_width_mm": 89.64215920077886,
+    "pad_centre_height_mm": 27.000000000000004,
+    "open_to_mm": 119.64215920077886,
+    "clearance_to_neighbours_mm": 20.692829088145704,
+    "feasible": true
+   },
+   "success": true,
+   "rise_m": 0.09920739170226237,
+   "max_hold_offset_m": 0.0005897714280456999,
+   "final_finger_gap_m": 0.0898649623668547
+  },
+  "card_deck_box": {
+   "plan": {
+    "yaw_deg": 129.0,
+    "planned_width_mm": 25.658557329914267,
+    "pad_centre_height_mm": 74.0,
+    "open_to_mm": 55.65855732991427,
+    "clearance_to_neighbours_mm": 9.38277955273451,
+    "feasible": true
+   },
+   "success": true,
+   "rise_m": 0.09949499655888921,
+   "max_hold_offset_m": 0.0009382360140768307,
+   "final_finger_gap_m": 0.023060567399972358
+  },
+  "bic_lighter": {
+   "plan": {
+    "yaw_deg": 63.0,
+    "planned_width_mm": 19.619118007434814,
+    "pad_centre_height_mm": 62.0,
+    "open_to_mm": 49.619118007434814,
+    "clearance_to_neighbours_mm": 15.81240205023052,
+    "feasible": true
+   },
+   "success": true,
+   "rise_m": 0.09978226166075516,
+   "max_hold_offset_m": 0.0005377021811770972,
+   "final_finger_gap_m": 0.016724027964957762
+  }
+ }
+}

@@ -1,0 +1,63 @@
+# MuJoCo transfer video for scene 1 (sim/transfer_video.py): die 1 planned on the 8ms_run2 BM3D mesh, the same plan on
+# the true objects, the control, then every other object. CPU pod; MuJoCo renders offscreen with OSMesa.
+# Code: sim_20261205/code_splat2/; assets from job_splat_video_g1.yaml; video: sim_20261205/videos/$TAG.mp4.
+#   kubectl --context nautilus create -f sim/cluster/job_transfer_video_g1.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: sm-transfer-video-g1-
+  namespace: ucsdarclab
+  labels: {app: sharp-meshes, owner: ddw004, stage: transfer-video}
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: sharp-meshes, owner: ddw004, stage: transfer-video}
+    spec:
+      restartPolicy: Never
+      activeDeadlineSeconds: 3600
+      automountServiceAccountToken: false
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: kubernetes.io/hostname, operator: NotIn, values: [node-2-3.sdsc.optiputer.net]}
+      containers:
+        - name: render
+          image: pytorch/pytorch:2.4.1-cuda12.1-cudnn9-devel
+          env:
+            - {name: TAG, value: "g1_8ms_run2_bm3d_transfer_die1"}
+            - {name: OMP_NUM_THREADS, value: "4"}
+            - {name: MUJOCO_GL, value: osmesa}
+            - {name: PYOPENGL_PLATFORM, value: osmesa}
+            - {name: DEBIAN_FRONTEND, value: noninteractive}
+          command:
+            - bash
+            - -lc
+            - |
+              set -euo pipefail
+              D=/data/sharp_meshes/heldout_20261202
+              S=$D/sim_20261205
+              E=$D/envs/sim
+              test -f $E/READY_v2
+              apt-get update -qq && apt-get install -y -qq libosmesa6 ffmpeg > /dev/null
+              P=$S/pylibs_gl
+              test -d $P/OpenGL || $E/bin/pip install -q --target $P PyOpenGL==3.1.7
+              export PYTHONPATH=$P
+              mkdir -p $S/videos $S/logs_splat
+              rm -f $S/videos/$TAG.mp4
+              cd $S/code_splat2
+              $E/bin/python -u sim/transfer_video.py $S/out_g1/8ms_run2__bm3d/assets 8ms_run2 $S/videos/$TAG.mp4 \
+                --focus die_1 --label "Scene 1, BM3D" --follow --cam-distance 0.30 \
+                --properties $S/inputs_g1/properties.json --true-poses $S/inputs_g1/true_poses_group1.json \
+                --layout-dir $S/inputs_g1 2>&1 | tee $S/logs_splat/$TAG.log
+          resources:
+            requests: {cpu: "4", memory: 8Gi}
+            limits: {cpu: "4", memory: 9830Mi}  # Nautilus caps limit/request at 1.2
+          volumeMounts:
+            - {name: datasets, mountPath: /data}
+      volumes:
+        - name: datasets
+          persistentVolumeClaim: {claimName: ddw004-datasets}

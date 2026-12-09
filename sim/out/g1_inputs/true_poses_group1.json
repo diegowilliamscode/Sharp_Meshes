@@ -1,0 +1,665 @@
+{
+ "source": "pilot/results/score_objects_tests/group1/runs_v2",
+ "method": "pilot/score_objects.py fits each known shape (cylinder, box, sphere, lighter model) to every reconstruction and stores T_board_from_model (yaw + in-plane translation, resting on the board). A single fit inherits that mesh's errors (an OpenMVS lighter fit shifts ~4 mm toward its surviving side), so the pose used as truth for a pass is the consensus over every scored run of that pass: all restoration chains and all three backends (OpenMVS, 3DGS-TSDF, 3DGS-TSDF opaque). Translation: per-axis median. Yaw: mean direction modulo the shape's symmetry period. The spread over runs is written alongside as the pose uncertainty. The board frame is fixed by the printed markers, so the pose is independent of the particular mesh a grasp is planned on.",
+ "passes": {
+  "T02": {
+   "baseball": {
+    "xy_m": [
+     0.07155786008789067,
+     0.005188565783421645
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 1.0731925790165797,
+    "median_xy_dev_mm": 0.446142623828793,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 73.8
+    }
+   },
+   "die_1": {
+    "xy_m": [
+     -0.008303729725971523,
+     -0.08559171980777378
+    ],
+    "yaw_deg": 20.93053532072116,
+    "yaw_period_deg": 90.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.3497871251048743,
+    "median_xy_dev_mm": 0.3389479222189778,
+    "max_yaw_dev_deg": 0.967316360707656,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "die_2": {
+    "xy_m": [
+     -0.000716986271363232,
+     0.07927050565931945
+    ],
+    "yaw_deg": 27.427894807292628,
+    "yaw_period_deg": 90.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.22666730283304196,
+    "median_xy_dev_mm": 0.1538186970802238,
+    "max_yaw_dev_deg": 0.7837541413424489,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "golf_ball": {
+    "xy_m": [
+     -0.09719962331421327,
+     -0.0038445326408214193
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.6084765804506083,
+    "median_xy_dev_mm": 0.232344973584622,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 42.67
+    }
+   },
+   "rubiks_cube": {
+    "xy_m": [
+     -0.017992989170353798,
+     -0.000949806838904328
+    ],
+    "yaw_deg": 1.2808781655960253,
+    "yaw_period_deg": 90.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 1.2790970900941936,
+    "median_xy_dev_mm": 0.08734988227706089,
+    "max_yaw_dev_deg": 0.1224956111694695,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      57.0,
+      57.0,
+      57.0
+     ]
+    }
+   }
+  },
+  "T04": {
+   "baseball": {
+    "xy_m": [
+     0.07200075721412799,
+     0.005275365627293633
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 12,
+    "max_xy_dev_mm": 1.7879838979891147,
+    "median_xy_dev_mm": 0.23331115693257382,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 73.8
+    }
+   },
+   "die_1": {
+    "xy_m": [
+     -0.008369373093431503,
+     -0.08573932899049014
+    ],
+    "yaw_deg": 19.707318729539292,
+    "yaw_period_deg": 90.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 1.7463960552452464,
+    "median_xy_dev_mm": 0.5013835367925142,
+    "max_yaw_dev_deg": 19.597391565648607,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "die_2": {
+    "xy_m": [
+     -0.000984467033885524,
+     0.07948191406955858
+    ],
+    "yaw_deg": 28.18131671401405,
+    "yaw_period_deg": 90.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.9774202466884747,
+    "median_xy_dev_mm": 0.15221835233491401,
+    "max_yaw_dev_deg": 4.281314949650557,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "golf_ball": {
+    "xy_m": [
+     -0.09479350124193033,
+     -0.007223293959037214
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 15,
+    "max_xy_dev_mm": 2.199632752107066,
+    "median_xy_dev_mm": 0.2518785375812298,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 42.67
+    }
+   },
+   "rubiks_cube": {
+    "xy_m": [
+     -0.017889763735598696,
+     -0.000685956354484651
+    ],
+    "yaw_deg": 0.8957051981966101,
+    "yaw_period_deg": 90.0,
+    "n_fits": 12,
+    "max_xy_dev_mm": 1.6072626329104867,
+    "median_xy_dev_mm": 0.48674408646692624,
+    "max_yaw_dev_deg": 0.5937737762812461,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      57.0,
+      57.0,
+      57.0
+     ]
+    }
+   }
+  },
+  "8ms_run2": {
+   "baseball": {
+    "xy_m": [
+     0.07244556568833631,
+     0.005292671040432239
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 21,
+    "max_xy_dev_mm": 0.7336991002697633,
+    "median_xy_dev_mm": 0.18862932957373815,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 73.8
+    }
+   },
+   "die_1": {
+    "xy_m": [
+     -0.008750866855253864,
+     -0.08688331843074261
+    ],
+    "yaw_deg": 22.408350847095864,
+    "yaw_period_deg": 90.0,
+    "n_fits": 21,
+    "max_xy_dev_mm": 0.9070592412425416,
+    "median_xy_dev_mm": 0.25425746991250897,
+    "max_yaw_dev_deg": 8.363138076559913,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "die_2": {
+    "xy_m": [
+     -0.0013803539269669925,
+     0.07961885381658967
+    ],
+    "yaw_deg": 26.27061307198018,
+    "yaw_period_deg": 90.0,
+    "n_fits": 21,
+    "max_xy_dev_mm": 0.8932505421090169,
+    "median_xy_dev_mm": 0.5820749441530567,
+    "max_yaw_dev_deg": 5.251707929291868,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "golf_ball": {
+    "xy_m": [
+     -0.0979105708784031,
+     -0.003452963371289225
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 21,
+    "max_xy_dev_mm": 0.7349787931269617,
+    "median_xy_dev_mm": 0.44906748651755146,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 42.67
+    }
+   },
+   "rubiks_cube": {
+    "xy_m": [
+     -0.017967697879682797,
+     -0.0008480059503143215
+    ],
+    "yaw_deg": 0.7097268016240272,
+    "yaw_period_deg": 90.0,
+    "n_fits": 21,
+    "max_xy_dev_mm": 0.31448385719943167,
+    "median_xy_dev_mm": 0.13393671121880152,
+    "max_yaw_dev_deg": 0.5254775772385685,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      57.0,
+      57.0,
+      57.0
+     ]
+    }
+   }
+  },
+  "T16": {
+   "baseball": {
+    "xy_m": [
+     0.07243204160702593,
+     0.005181048005974678
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.5430503635658659,
+    "median_xy_dev_mm": 0.09380741487389893,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 73.8
+    }
+   },
+   "die_1": {
+    "xy_m": [
+     -0.008950170644322696,
+     -0.08650206358238305
+    ],
+    "yaw_deg": 19.56228370599054,
+    "yaw_period_deg": 90.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.36465371792931967,
+    "median_xy_dev_mm": 0.29671007636426,
+    "max_yaw_dev_deg": 3.312497927327584,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "die_2": {
+    "xy_m": [
+     -0.001382445243125923,
+     0.07960246477405349
+    ],
+    "yaw_deg": 25.24052591485009,
+    "yaw_period_deg": 90.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 1.3404578493465378,
+    "median_xy_dev_mm": 0.14390726848244328,
+    "max_yaw_dev_deg": 0.8601256461186537,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "golf_ball": {
+    "xy_m": [
+     -0.09523698772322299,
+     -0.006502029158079529
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.30771697663705705,
+    "median_xy_dev_mm": 0.3036828593075814,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 42.67
+    }
+   },
+   "rubiks_cube": {
+    "xy_m": [
+     -0.017836972932025234,
+     -0.0010252338611261376
+    ],
+    "yaw_deg": 0.5843039139200841,
+    "yaw_period_deg": 90.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.3985496882861067,
+    "median_xy_dev_mm": 0.2531247081211748,
+    "max_yaw_dev_deg": 0.06325565132235766,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      57.0,
+      57.0,
+      57.0
+     ]
+    }
+   }
+  },
+  "T30": {
+   "baseball": {
+    "xy_m": [
+     0.07246229090235619,
+     0.005584802177272547
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.30405176354250135,
+    "median_xy_dev_mm": 0.17362774038915546,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 73.8
+    }
+   },
+   "die_1": {
+    "xy_m": [
+     -0.008537827613688587,
+     -0.08670495608700944
+    ],
+    "yaw_deg": 18.780148703387866,
+    "yaw_period_deg": 90.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 1.6429271022377097,
+    "median_xy_dev_mm": 0.5175087170355693,
+    "max_yaw_dev_deg": 6.575655752670173,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "die_2": {
+    "xy_m": [
+     -0.0016591370070259792,
+     0.07892880790104129
+    ],
+    "yaw_deg": 28.425161720348147,
+    "yaw_period_deg": 90.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 24.643488914282553,
+    "median_xy_dev_mm": 0.8013687330763342,
+    "max_yaw_dev_deg": 22.468360481033596,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "golf_ball": {
+    "xy_m": [
+     -0.0954061377336845,
+     -0.007161456090703769
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 15,
+    "max_xy_dev_mm": 1.3046162067744362,
+    "median_xy_dev_mm": 0.4040989952135278,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 42.67
+    }
+   },
+   "rubiks_cube": {
+    "xy_m": [
+     -0.018285158189514625,
+     -0.0011809863627793831
+    ],
+    "yaw_deg": 1.1603437779052674,
+    "yaw_period_deg": 90.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.6193973285929356,
+    "median_xy_dev_mm": 0.3521327704829817,
+    "max_yaw_dev_deg": 0.231833865115874,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      57.0,
+      57.0,
+      57.0
+     ]
+    }
+   }
+  },
+  "dim_8ms_1600": {
+   "baseball": {
+    "xy_m": [
+     0.07203906952118772,
+     0.005116620885430255
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.46290518995786717,
+    "median_xy_dev_mm": 0.1661577139251944,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 73.8
+    }
+   },
+   "die_1": {
+    "xy_m": [
+     -0.008353555946099153,
+     -0.08623432852405487
+    ],
+    "yaw_deg": 19.29178528534776,
+    "yaw_period_deg": 90.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 1.4578991419042666,
+    "median_xy_dev_mm": 0.09552821275674635,
+    "max_yaw_dev_deg": 2.753994813398606,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "die_2": {
+    "xy_m": [
+     -0.0007623758479869613,
+     0.07898607168265372
+    ],
+    "yaw_deg": 27.292066140060317,
+    "yaw_period_deg": 90.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.7498546887913251,
+    "median_xy_dev_mm": 0.17256331145257078,
+    "max_yaw_dev_deg": 2.765492662469228,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "golf_ball": {
+    "xy_m": [
+     -0.10449156246796588,
+     -0.006743971747217124
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.6524563743441579,
+    "median_xy_dev_mm": 0.30567060399228857,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 42.67
+    }
+   },
+   "rubiks_cube": {
+    "xy_m": [
+     -0.017911447353696968,
+     -0.0011504150317526735
+    ],
+    "yaw_deg": 1.194165056901845,
+    "yaw_period_deg": 90.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 1.098612481522993,
+    "median_xy_dev_mm": 0.18525977036920546,
+    "max_yaw_dev_deg": 0.5862860642184984,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      57.0,
+      57.0,
+      57.0
+     ]
+    }
+   }
+  },
+  "4ms_400_slow": {
+   "baseball": {
+    "xy_m": [
+     0.0722926070552346,
+     0.005643911379619346
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.5318904807646756,
+    "median_xy_dev_mm": 0.4683253031833062,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 73.8
+    }
+   },
+   "die_1": {
+    "xy_m": [
+     -0.008888483434384756,
+     -0.08607532749875636
+    ],
+    "yaw_deg": 19.251188239951883,
+    "yaw_period_deg": 90.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 1.253472171595446,
+    "median_xy_dev_mm": 0.27140025295292575,
+    "max_yaw_dev_deg": 0.9731026446400506,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "die_2": {
+    "xy_m": [
+     -0.0009733404756896223,
+     0.07927668397487737
+    ],
+    "yaw_deg": 28.71442232285527,
+    "yaw_period_deg": 90.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.5115881517387334,
+    "median_xy_dev_mm": 0.24838147855637355,
+    "max_yaw_dev_deg": 1.0009105703549324,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      16.0,
+      16.0,
+      16.0
+     ]
+    }
+   },
+   "golf_ball": {
+    "xy_m": [
+     -0.10394760088283746,
+     -0.006734229234597757
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 1.2616753690564813,
+    "median_xy_dev_mm": 0.6858561368678464,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 42.67
+    }
+   },
+   "rubiks_cube": {
+    "xy_m": [
+     -0.018437797097099064,
+     -0.0008203819495438603
+    ],
+    "yaw_deg": 0.6247817174943723,
+    "yaw_period_deg": 90.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.7556038902646502,
+    "median_xy_dev_mm": 0.2870435975081791,
+    "max_yaw_dev_deg": 0.37673291624778216,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      57.0,
+      57.0,
+      57.0
+     ]
+    }
+   }
+  }
+ },
+ "layout_dir": "/Users/diegowilliams/Sharp_Meshes/pilot/results/score_objects_tests/group1"
+}

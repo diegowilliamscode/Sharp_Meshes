@@ -1,0 +1,57 @@
+# Scoring step for job_bad_gaussians.yaml: score both fused BAD-Gaussians meshes per pass (12 tasks, CPU only), after job_bad_mesh.yaml.
+# Code: bad_20261205/code/pilot/{mesh_score_bad.sh,colab/fuse_gsplat_depth.py,score_objects.py}; inputs: bad_20261205/inputs/.
+#   kubectl --context nautilus create -f sim/cluster/job_bad_score.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: sm-bad-score-
+  namespace: ucsdarclab
+  labels: {app: sharp-meshes, owner: ddw004, stage: bad-score}
+spec:
+  completionMode: Indexed
+  completions: 12
+  parallelism: 12
+  backoffLimitPerIndex: 1
+  maxFailedIndexes: 12
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: sharp-meshes, owner: ddw004, stage: bad-score}
+    spec:
+      restartPolicy: Never
+      activeDeadlineSeconds: 7200
+      automountServiceAccountToken: false
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: kubernetes.io/hostname, operator: NotIn, values: [node-2-3.sdsc.optiputer.net]}
+      containers:
+        - name: score
+          image: pytorch/pytorch:2.4.1-cuda12.1-cudnn9-devel
+          env:
+            - {name: OMP_NUM_THREADS, value: "4"}
+            - {name: DEBIAN_FRONTEND, value: noninteractive}
+          command:
+            - bash
+            - -lc
+            - |
+              set -euo pipefail
+              TASKS=(group1:T02 group1:T04 group1:8ms_run2 group1:T16 group1:T30 group1:dim_8ms_1600
+                     group2:T02 group2:T04 group2:T08 group2:T16 group2:T30 group2:dim_8ms_1600)
+              T=${TASKS[$JOB_COMPLETION_INDEX]}
+              export D=/data/sharp_meshes/heldout_20261202
+              export B=$D/bad_20261205 C=$D/bad_20261205/code
+              bash $C/pilot/mesh_score_bad.sh ${T%%:*} ${T##*:} score
+          resources:
+            requests: {cpu: "4", memory: 16Gi}
+            limits: {cpu: "4", memory: 19Gi}  # Nautilus caps limit/request at 1.2
+          volumeMounts:
+            - {name: datasets, mountPath: /data}
+            - {name: shm, mountPath: /dev/shm}
+      volumes:
+        - name: datasets
+          persistentVolumeClaim: {claimName: ddw004-datasets}
+        - name: shm
+          emptyDir: {medium: Memory, sizeLimit: 4Gi}

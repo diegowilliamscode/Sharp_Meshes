@@ -1,0 +1,525 @@
+{
+ "source": "pilot/results/score_objects_tests/group2/runs",
+ "method": "pilot/score_objects.py fits each known shape (cylinder, box, sphere, lighter model) to every reconstruction and stores T_board_from_model (yaw + in-plane translation, resting on the board). A single fit inherits that mesh's errors (an OpenMVS lighter fit shifts ~4 mm toward its surviving side), so the pose used as truth for a pass is the consensus over every scored run of that pass: all restoration chains and all three backends (OpenMVS, 3DGS-TSDF, 3DGS-TSDF opaque). Translation: per-axis median. Yaw: mean direction modulo the shape's symmetry period. The spread over runs is written alongside as the pose uncertainty. The board frame is fixed by the printed markers, so the pose is independent of the particular mesh a grasp is planned on.",
+ "passes": {
+  "T02": {
+   "bic_lighter": {
+    "xy_m": [
+     0.08408699421295172,
+     0.0007418731754207828
+    ],
+    "yaw_deg": 120.3458716111075,
+    "yaw_period_deg": 180.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 4.707667002745781,
+    "median_xy_dev_mm": 0.5011748440885593,
+    "max_yaw_dev_deg": 20.494290310390056,
+    "reference": {
+     "type": "mesh",
+     "path": "refs/bic_j26_lighter.ply",
+     "units": "mm",
+     "up_axis": "+z",
+     "yaw_symmetry_deg": 180
+    }
+   },
+   "card_deck_box": {
+    "xy_m": [
+     0.0005931849928362379,
+     -0.07594728308894999
+    ],
+    "yaw_deg": 35.72197303238847,
+    "yaw_period_deg": 180.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.28641859161886163,
+    "median_xy_dev_mm": 0.15303490233539657,
+    "max_yaw_dev_deg": 0.19738699021624484,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      66.0,
+      19.0,
+      91.0
+     ]
+    }
+   },
+   "tennis_ball": {
+    "xy_m": [
+     -0.08717495212294117,
+     -0.006843165069757393
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.7152779429550717,
+    "median_xy_dev_mm": 0.40791050084116015,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 67.0
+    }
+   },
+   "tuna_can": {
+    "xy_m": [
+     0.008006562066691472,
+     0.009670119250345886
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 1.023144551327476,
+    "median_xy_dev_mm": 0.2014624896743639,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "cylinder",
+     "diameter_mm": 87.3,
+     "height_mm": 33.0
+    }
+   }
+  },
+  "T04": {
+   "bic_lighter": {
+    "xy_m": [
+     0.08426060074651527,
+     0.0008898418118786041
+    ],
+    "yaw_deg": 129.40209013412453,
+    "yaw_period_deg": 180.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 2.1674830672116516,
+    "median_xy_dev_mm": 0.21896336034000935,
+    "max_yaw_dev_deg": 17.57790455201632,
+    "reference": {
+     "type": "mesh",
+     "path": "refs/bic_j26_lighter.ply",
+     "units": "mm",
+     "up_axis": "+z",
+     "yaw_symmetry_deg": 180
+    }
+   },
+   "card_deck_box": {
+    "xy_m": [
+     0.00036492510111126004,
+     -0.07588189444348101
+    ],
+    "yaw_deg": 35.757827235494155,
+    "yaw_period_deg": 180.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 1.1518790445315263,
+    "median_xy_dev_mm": 0.12745025465145388,
+    "max_yaw_dev_deg": 0.28370319723765647,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      66.0,
+      19.0,
+      91.0
+     ]
+    }
+   },
+   "tennis_ball": {
+    "xy_m": [
+     -0.08660620389749506,
+     -0.007577199042399166
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 12,
+    "max_xy_dev_mm": 0.9552397614565874,
+    "median_xy_dev_mm": 0.5966907361378259,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 67.0
+    }
+   },
+   "tuna_can": {
+    "xy_m": [
+     0.008226254566876007,
+     0.009456780246616125
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 12,
+    "max_xy_dev_mm": 1.0469483041369998,
+    "median_xy_dev_mm": 0.47084735805708905,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "cylinder",
+     "diameter_mm": 87.3,
+     "height_mm": 33.0
+    }
+   }
+  },
+  "T08": {
+   "bic_lighter": {
+    "xy_m": [
+     0.08624664591098344,
+     0.00016540287877948488
+    ],
+    "yaw_deg": 137.61539298671553,
+    "yaw_period_deg": 180.0,
+    "n_fits": 21,
+    "max_xy_dev_mm": 3.4039547405682486,
+    "median_xy_dev_mm": 0.37187917114817015,
+    "max_yaw_dev_deg": 17.830428594220223,
+    "reference": {
+     "type": "mesh",
+     "path": "refs/bic_j26_lighter.ply",
+     "units": "mm",
+     "up_axis": "+z",
+     "yaw_symmetry_deg": 180
+    }
+   },
+   "card_deck_box": {
+    "xy_m": [
+     0.0010857498014135549,
+     -0.07721172579683283
+    ],
+    "yaw_deg": 35.129999284923194,
+    "yaw_period_deg": 180.0,
+    "n_fits": 12,
+    "max_xy_dev_mm": 0.45656603328983336,
+    "median_xy_dev_mm": 0.06425206068680424,
+    "max_yaw_dev_deg": 0.21702288553004223,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      66.0,
+      19.0,
+      91.0
+     ]
+    }
+   },
+   "tennis_ball": {
+    "xy_m": [
+     -0.08765169922564402,
+     -0.007326843600699447
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 21,
+    "max_xy_dev_mm": 0.7351171261604363,
+    "median_xy_dev_mm": 0.37471587150285374,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 67.0
+    }
+   },
+   "tuna_can": {
+    "xy_m": [
+     0.008228444809667852,
+     0.009777812067665391
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 12,
+    "max_xy_dev_mm": 3.32634338725334,
+    "median_xy_dev_mm": 0.056533195739143005,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "cylinder",
+     "diameter_mm": 87.3,
+     "height_mm": 33.0
+    }
+   }
+  },
+  "T16": {
+   "bic_lighter": {
+    "xy_m": [
+     0.0848079016472877,
+     0.0014280178355906956
+    ],
+    "yaw_deg": 126.87465190629771,
+    "yaw_period_deg": 180.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 2.104284416905858,
+    "median_xy_dev_mm": 0.7669453773115628,
+    "max_yaw_dev_deg": 10.65674528175694,
+    "reference": {
+     "type": "mesh",
+     "path": "refs/bic_j26_lighter.ply",
+     "units": "mm",
+     "up_axis": "+z",
+     "yaw_symmetry_deg": 180
+    }
+   },
+   "card_deck_box": {
+    "xy_m": [
+     0.000796016375753965,
+     -0.0763985351365265
+    ],
+    "yaw_deg": 35.86563147940026,
+    "yaw_period_deg": 180.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.038580511984292506,
+    "median_xy_dev_mm": 0.03253806092144533,
+    "max_yaw_dev_deg": 0.04250474286070016,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      66.0,
+      19.0,
+      91.0
+     ]
+    }
+   },
+   "tennis_ball": {
+    "xy_m": [
+     -0.08775648702486406,
+     -0.007884674128868624
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.5723577391274661,
+    "median_xy_dev_mm": 0.47484947399167077,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 67.0
+    }
+   },
+   "tuna_can": {
+    "xy_m": [
+     0.006858927026410747,
+     0.009565338922814791
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 1.047819475095932,
+    "median_xy_dev_mm": 0.8561561412377429,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "cylinder",
+     "diameter_mm": 87.3,
+     "height_mm": 33.0
+    }
+   }
+  },
+  "T30": {
+   "bic_lighter": {
+    "xy_m": [
+     0.08512919118572358,
+     0.001012659680743966
+    ],
+    "yaw_deg": 131.06396137567887,
+    "yaw_period_deg": 180.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.493746122953528,
+    "median_xy_dev_mm": 0.21396523103495801,
+    "max_yaw_dev_deg": 3.6229112427799635,
+    "reference": {
+     "type": "mesh",
+     "path": "refs/bic_j26_lighter.ply",
+     "units": "mm",
+     "up_axis": "+z",
+     "yaw_symmetry_deg": 180
+    }
+   },
+   "card_deck_box": {
+    "xy_m": [
+     0.0008127416153360963,
+     -0.07721657269917039
+    ],
+    "yaw_deg": 35.9547343470801,
+    "yaw_period_deg": 180.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.16155449497472155,
+    "median_xy_dev_mm": 0.08954981587625474,
+    "max_yaw_dev_deg": 0.33918705138555083,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      66.0,
+      19.0,
+      91.0
+     ]
+    }
+   },
+   "tennis_ball": {
+    "xy_m": [
+     -0.08852987389987932,
+     -0.007901241170202031
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.6912078029451779,
+    "median_xy_dev_mm": 0.5000682880052876,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 67.0
+    }
+   },
+   "tuna_can": {
+    "xy_m": [
+     0.007498968187508507,
+     0.009363146010898566
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.8013512689262909,
+    "median_xy_dev_mm": 0.33437846910554814,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "cylinder",
+     "diameter_mm": 87.3,
+     "height_mm": 33.0
+    }
+   }
+  },
+  "dim_8ms_1600": {
+   "bic_lighter": {
+    "xy_m": [
+     0.08491551807354847,
+     0.0016125036352874099
+    ],
+    "yaw_deg": 128.9569541187635,
+    "yaw_period_deg": 180.0,
+    "n_fits": 10,
+    "max_xy_dev_mm": 1.396959123128434,
+    "median_xy_dev_mm": 0.3507232245638017,
+    "max_yaw_dev_deg": 7.842550508836524,
+    "reference": {
+     "type": "mesh",
+     "path": "refs/bic_j26_lighter.ply",
+     "units": "mm",
+     "up_axis": "+z",
+     "yaw_symmetry_deg": 180
+    }
+   },
+   "card_deck_box": {
+    "xy_m": [
+     0.00126292210040242,
+     -0.07568280400005892
+    ],
+    "yaw_deg": 35.78734017090834,
+    "yaw_period_deg": 180.0,
+    "n_fits": 15,
+    "max_xy_dev_mm": 0.7197785445740007,
+    "median_xy_dev_mm": 0.324068043428541,
+    "max_yaw_dev_deg": 0.456166151774994,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      66.0,
+      19.0,
+      91.0
+     ]
+    }
+   },
+   "tennis_ball": {
+    "xy_m": [
+     -0.08642054112224265,
+     -0.007370527517777229
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 10,
+    "max_xy_dev_mm": 0.6866415673026373,
+    "median_xy_dev_mm": 0.5161596238520623,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 67.0
+    }
+   },
+   "tuna_can": {
+    "xy_m": [
+     0.007680275390316054,
+     0.009583320139890293
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 10,
+    "max_xy_dev_mm": 0.9343949756423527,
+    "median_xy_dev_mm": 0.6765969903637801,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "cylinder",
+     "diameter_mm": 87.3,
+     "height_mm": 33.0
+    }
+   }
+  },
+  "4ms_400_long": {
+   "bic_lighter": {
+    "xy_m": [
+     0.08441009067773483,
+     0.001194848151693491
+    ],
+    "yaw_deg": 137.71645748012094,
+    "yaw_period_deg": 180.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 2.4926784335793855,
+    "median_xy_dev_mm": 0.42867216346171866,
+    "max_yaw_dev_deg": 13.413074052637342,
+    "reference": {
+     "type": "mesh",
+     "path": "refs/bic_j26_lighter.ply",
+     "units": "mm",
+     "up_axis": "+z",
+     "yaw_symmetry_deg": 180
+    }
+   },
+   "card_deck_box": {
+    "xy_m": [
+     0.0004306319026506074,
+     -0.07559249465770888
+    ],
+    "yaw_deg": 35.403240830887725,
+    "yaw_period_deg": 180.0,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.46636353188138907,
+    "median_xy_dev_mm": 0.029937096053617163,
+    "max_yaw_dev_deg": 0.08041233571223927,
+    "reference": {
+     "type": "box",
+     "dims_mm": [
+      66.0,
+      19.0,
+      91.0
+     ]
+    }
+   },
+   "tennis_ball": {
+    "xy_m": [
+     -0.08680558253053652,
+     -0.007059163802293631
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.5950710907634705,
+    "median_xy_dev_mm": 0.4726953056876046,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "sphere",
+     "diameter_mm": 67.0
+    }
+   },
+   "tuna_can": {
+    "xy_m": [
+     0.007666318001924972,
+     0.009735699882741266
+    ],
+    "yaw_deg": 0.0,
+    "yaw_period_deg": null,
+    "n_fits": 3,
+    "max_xy_dev_mm": 0.9778925589462707,
+    "median_xy_dev_mm": 0.3584205440636135,
+    "max_yaw_dev_deg": null,
+    "reference": {
+     "type": "cylinder",
+     "diameter_mm": 87.3,
+     "height_mm": 33.0
+    }
+   }
+  }
+ },
+ "layout_dir": "/Users/diegowilliams/Sharp_Meshes/pilot/results/score_objects_tests/group2"
+}

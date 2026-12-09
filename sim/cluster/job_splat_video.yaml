@@ -1,0 +1,64 @@
+# Grasp episodes rendered inside the 3D Gaussian splat (sim/splat_video.py), physics and rendering in one GPU pod.
+# Code: sim_20261205/code_splat2/; videos: sim_20261205/videos/; logs: sim_20261205/logs_splat/.
+# EXTRA is appended to the command line: "--frames 40,356,440" for a check run (PNGs), empty for the full videos.
+#   sed 's/value: "EXTRA_ARGS"/value: "--frames 40,356,440"/' sim/cluster/job_splat_video.yaml | kubectl --context nautilus create -f -
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: sm-splat-video-
+  namespace: ucsdarclab
+  labels: {app: sharp-meshes, owner: ddw004, stage: splat-video}
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: sharp-meshes, owner: ddw004, stage: splat-video}
+    spec:
+      restartPolicy: Never
+      activeDeadlineSeconds: 10800
+      automountServiceAccountToken: false
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: kubernetes.io/hostname, operator: NotIn, values: [node-2-3.sdsc.optiputer.net]}
+      containers:
+        - name: render
+          image: pytorch/pytorch:2.4.1-cuda12.1-cudnn9-devel
+          env:
+            - {name: EXTRA, value: "EXTRA_ARGS"}
+            - {name: TAG, value: "T08_bm3d_splat_v2"}
+            - {name: OMP_NUM_THREADS, value: "4"}
+          command:
+            - bash
+            - -lc
+            - |
+              set -euo pipefail
+              D=/data/sharp_meshes/heldout_20261202
+              S=$D/sim_20261205
+              E=$D/envs/splat2
+              flock $E.lock bash -c "test -f $E/READY || ( (test -x $E/bin/python || python -m venv --system-site-packages $E) && \
+                timeout 1200 $E/bin/pip install -q mujoco==4.1.0 pycolmap==4.2.1 trimesh==5.2.1 fast-simplification \
+                opencv-python-headless==4.10.0.84 scipy matplotlib pillow imageio-ffmpeg && \
+                $E/bin/python -c 'import torch, mujoco, pycolmap, trimesh, cv2, fast_simplification, imageio_ffmpeg; print(\"splat env ok\", torch.__version__, torch.cuda.is_available())' && \
+                touch $E/READY)"
+              nvidia-smi --query-gpu=name,memory.total --format=csv
+              mkdir -p $S/videos $S/logs_splat
+              cd $S/code_splat2
+              $E/bin/python -u sim/splat_video.py $S/out_v3/T08__bm3d/assets T08 \
+                $D/group2/T08/recon/bm3d/gs3d/model/ply/point_cloud_29999.ply $D/group2/T08/metric/sparse/0 \
+                $D/group2/T08/metric/scale.json $S/videos/$TAG.mp4 \
+                --layout-dir $S/inputs --properties $S/inputs/properties.json --true-poses $S/inputs/true_poses_group2.json \
+                --mesh $D/group2/T08/recon/bm3d/openmvs/scene_dense_mesh.ply --label "T08, BM3D" \
+                --image frame_001000.png --focus tennis_ball $EXTRA \
+                2>&1 | tee $S/logs_splat/$TAG.log
+          resources:
+            requests: {cpu: "4", memory: 16Gi, nvidia.com/gpu: 1}
+            limits: {cpu: "4", memory: 19Gi, nvidia.com/gpu: 1}  # Nautilus caps limit/request at 1.2
+          volumeMounts:
+            - {name: datasets, mountPath: /data}
+      volumes:
+        - name: datasets
+          persistentVolumeClaim: {claimName: ddw004-datasets}

@@ -1,0 +1,51 @@
+{
+ "model": "claude-opus-5-5",
+ "system": "You estimate physical properties of real household objects for a physics simulator. You get one photo crop of the object, taken with a phone, and its size as measured from a metric 3D reconstruction (which can be off by a few millimetres and may miss glossy surfaces). Use what the object appears to be, typical product specifications you know, and the measured size. Prefer the mass of the actual product over density times volume when you recognise it; the reconstructed volume treats the object as solid down to the table. Give calibrated ranges rather than false precision.",
+ "source": "crops-only",
+ "objects": {
+  "tennis_ball": {
+   "crop": "tennis_ball/crop.jpg",
+   "frame": "frame_001800.png",
+   "crop_box_px": [
+    167,
+    0,
+    684,
+    497
+   ],
+   "prompt": "Measured from the 3D reconstruction (object standing on a table):\n- height above the table: 66.0 mm\n- footprint area: 3735 mm^2\n- solid volume if filled down to the table: 200.5 cm^3\n- horizontal width at half height: 65.0 mm (narrowest) to 69.4 mm (widest)\nThe object is in the centre of the crop. Estimate its physical properties."
+  },
+  "tuna_can": {
+   "crop": "tuna_can/crop.jpg",
+   "frame": "frame_000600.png",
+   "crop_box_px": [
+    306,
+    116,
+    832,
+    477
+   ],
+   "prompt": "Measured from the 3D reconstruction (object standing on a table):\n- height above the table: 33.8 mm\n- footprint area: 6324 mm^2\n- solid volume if filled down to the table: 192.0 cm^3\n- horizontal width at half height: 86.7 mm (narrowest) to 87.9 mm (widest)\nThe object is in the centre of the crop. Estimate its physical properties."
+  },
+  "card_deck_box": {
+   "crop": "card_deck_box/crop.jpg",
+   "frame": "frame_000600.png",
+   "crop_box_px": [
+    342,
+    0,
+    652,
+    340
+   ],
+   "prompt": "Measured from the 3D reconstruction (object standing on a table):\n- height above the table: 94.9 mm\n- footprint area: 1711 mm^2\n- solid volume if filled down to the table: 144.4 cm^3\n- horizontal width at half height: 20.5 mm (narrowest) to 70.7 mm (widest)\nThe object is in the centre of the crop. Estimate its physical properties."
+  },
+  "bic_lighter": {
+   "crop": "bic_lighter/crop.jpg",
+   "frame": "frame_000600.png",
+   "crop_box_px": [
+    258,
+    20,
+    411,
+    442
+   ],
+   "prompt": "Measured from the 3D reconstruction (object standing on a table):\n- height above the table: 83.2 mm\n- footprint area: 357 mm^2\n- solid volume if filled down to the table: 26.5 cm^3\n- horizontal width at half height: 9.7 mm (narrowest) to 23.1 mm (widest)\nThe object is in the centre of the crop. Estimate its physical properties."
+  }
+ }
+}
