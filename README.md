@@ -7,7 +7,6 @@ ECE 253 final project (UC San Diego, Fall 2026), Diego Williams.
 **Answer.** On this phone, rarely. Keep the shutter short and accept a high ISO. Restoration helped only on the most blurred pass of one scene (30 ms, ~10 px blur): NAFNet-SIDD brought mean Chamfer from 1.16 to 0.93 mm. Everywhere else it stayed within the ±0.1 mm run-to-run variation. The phone's HEVC encoder already removes 83–95 % of temporal noise. The reconstruction backend (OpenMVS 1.18 mm vs. 3DGS-TSDF 1.66 mm) and specular materials matter more than any restorer.
 
 - Final report (ICASSP format): [`report/main.pdf`](report/main.pdf), source in [`report/`](report/)
-- Detailed results log: [`REPORT.md`](REPORT.md)
 - Proposal: [`ECE253_Proposal_Sharp_Meshes.pdf`](ECE253_Proposal_Sharp_Meshes.pdf)
 
 ## What is compared
@@ -36,7 +35,7 @@ pilot/                  pipeline code
   matrix.py               plans and runs every (scene, pass, chain, backend) task as indexed Kubernetes jobs
   heldout/dataset.json    dataset manifest; heldout/jobs*/ the exact job manifests that were run
   results/                metrics, reports and calibration (frames, meshes and models are not versioned)
-sim/                    reconstruction -> MuJoCo: segmentation, properties, grasp transfer, splat rendering (see sim/README.md)
+sim/                    reconstruction -> MuJoCo: segmentation, properties, grasp transfer, splat rendering
 env/                    pinned versions: container image, packages, vendored commits, weight hashes
 report/                 LaTeX source and figures of the final report
 ```
@@ -66,10 +65,16 @@ The raw exports (~750 MB) are too large for git. They are listed in `pilot/heldo
    python pilot/matrix.py run --root <root> --stage <stage> --index <i>
    ```
 4. **Score** the meshes with `pilot/score_objects.py`. Layouts and nominal sizes are in `pilot/results/score_objects_tests/group{1,2}/layout_*.json`.
-5. **Grasp transfer.** Follow `sim/README.md`.
+5. **Grasp transfer** (scene 2, one task per OpenMVS mesh on the cluster; packages in `sim/requirements.txt`):
+   ```bash
+   kubectl create -f sim/cluster/job_transfer_v3.yaml   # tasks: sim/cluster/tasks_group2_v3.json
+   python sim/summarise_transfer.py <transfer_results_dir> <out_prefix>
+   python sim/transfer_video.py <mesh_assets_dir> T08 <out.mp4> --label "T08, BM3D"
+   ```
+   The true object poses come from `sim/true_poses.py`; splat-rendered episodes from `sim/splat_video.py` (`sim/cluster/job_splat_video.yaml`).
 6. **Build the report:**
    ```bash
    cd report && latexmk -pdf main.tex
    ```
 
-Every run is keyed by dataset version, scene, pass, chain, pose mode, backend and config hash `b198dc02935b`. OpenMVS is not bit-deterministic: a rerun of the same job varies mean Chamfer by about 0.1 mm. `REPORT.md` §5 documents a full reproduction of one comparison.
+Every run is keyed by dataset version, scene, pass, chain, pose mode, backend and config hash `b198dc02935b`. OpenMVS is not bit-deterministic: a rerun of the same job varies mean Chamfer by about 0.1 mm.

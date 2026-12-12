@@ -40,3 +40,7 @@ report/*.fdb_latexmk
 report/*.out
 report/*.blg
 report/*.bbl
+
+# Markdown notes stay local; only the root README is published
+*.md
+!/README.md
