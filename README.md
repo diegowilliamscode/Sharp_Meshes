@@ -6,7 +6,6 @@ ECE 253 final project (UC San Diego, Fall 2026), Diego Williams.
 
 **Answer.** On this phone, rarely. Keep the shutter short and accept a high ISO. Restoration helped only on the most blurred pass of one scene (30 ms, ~10 px blur): NAFNet-SIDD brought mean Chamfer from 1.16 to 0.93 mm. Everywhere else it stayed within the ±0.1 mm run-to-run variation. The phone's HEVC encoder already removes 83–95 % of temporal noise. The reconstruction backend (OpenMVS 1.18 mm vs. 3DGS-TSDF 1.66 mm) and specular materials matter more than any restorer.
 
-- Final report (ICASSP format): [`report/main.pdf`](report/main.pdf), source in [`report/`](report/)
 - Proposal: [`ECE253_Proposal_Sharp_Meshes.pdf`](ECE253_Proposal_Sharp_Meshes.pdf)
 
 ## What is compared
@@ -37,7 +36,6 @@ pilot/                  pipeline code
   results/                metrics, reports and calibration (frames, meshes and models are not versioned)
 sim/                    reconstruction -> MuJoCo: segmentation, properties, grasp transfer, splat rendering
 env/                    pinned versions: container image, packages, vendored commits, weight hashes
-report/                 LaTeX source and figures of the final report
 ```
 
 ## Dataset
@@ -72,9 +70,5 @@ The raw exports (~750 MB) are too large for git. They are listed in `pilot/heldo
    python sim/transfer_video.py <mesh_assets_dir> T08 <out.mp4> --label "T08, BM3D"
    ```
    The true object poses come from `sim/true_poses.py`; splat-rendered episodes from `sim/splat_video.py` (`sim/cluster/job_splat_video.yaml`).
-6. **Build the report:**
-   ```bash
-   cd report && latexmk -pdf main.tex
-   ```
 
 Every run is keyed by dataset version, scene, pass, chain, pose mode, backend and config hash `b198dc02935b`. OpenMVS is not bit-deterministic: a rerun of the same job varies mean Chamfer by about 0.1 mm.

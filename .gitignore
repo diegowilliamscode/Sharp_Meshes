@@ -44,3 +44,6 @@ report/*.bbl
 # Markdown notes stay local; only the root README is published
 *.md
 !/README.md
+
+# Final report (LaTeX source and PDF) is kept local
+/report/
